@@ -33,11 +33,12 @@ const i18n = {
         work_desc: 'فروشگاه‌های اینترنتی، پلتفرم‌های اختصاصی و پروژه‌های واقعی. روی هر تصویر بزنید تا نمای کامل صفحه باز شود.',
         filter_all: 'همه',
         filter_shop: 'فروشگاهی',
-        filter_ai: 'اختصاصی و AI',
+        filter_custom: 'اختصاصی',
         filter_prelaunch: 'دمو و پیش‌لانچ',
 
         status_live: 'پروژه فعال',
         status_demo: 'نسخه دمو',
+        status_offline: 'آفلاین · پیش‌لانچ',
         shot_zoom: 'بزرگ‌نمایی',
         shot_zoom_full: 'لمس برای دیدن تمام صفحه',
         cta_view_live: 'باز کردن سایت',
@@ -48,6 +49,10 @@ const i18n = {
         w_bakhtiari_meta: 'طراحی و قالب اختصاصی · کدنویسی‌شده از صفر',
         w_bakhtiari_title: 'بختیاری کالا',
         w_bakhtiari_desc: 'طراحی و پیاده‌سازی کامل فروشگاه لوازم خانگی با قالب اختصاصی کدنویسی‌شده از صفر (بدون قالب آماده). پروژه کامل شده و فعلاً در مرحله دمو پیش از لانچ رسمی است.',
+
+        w_pousta_meta: 'طراحی و قالب اختصاصی · فروشگاه و AI',
+        w_pousta_title: 'پوستا',
+        w_pousta_desc: 'فروشگاه مراقبت پوستی کلینیک زیبایی با طراحی و قالب اختصاصی از صفر، چت هوشمند، تولید خودکار محتوا و اتصال به ترب، ایمالز و باسلام. فعلاً آفلاین و بدون لینک عمومی است.',
 
         w_gvest_meta: 'پلتفرم طلای آب‌شده · طراحی UI و المنتور',
         w_gvest_title: 'جی وست (Gvest Gold)',
@@ -209,11 +214,12 @@ const i18n = {
         work_desc: 'Online stores, custom builds, and real client platforms. Tap any preview to inspect the full page.',
         filter_all: 'All',
         filter_shop: 'E-Commerce',
-        filter_ai: 'Custom & AI',
+        filter_custom: 'Custom',
         filter_prelaunch: 'Demo & Offline',
 
         status_live: 'Live',
         status_demo: 'Demo build',
+        status_offline: 'Offline · Pre-launch',
         shot_zoom: 'Zoom',
         shot_zoom_full: 'Tap for full page',
         cta_view_live: 'Open live site',
@@ -224,6 +230,10 @@ const i18n = {
         w_bakhtiari_meta: 'Custom design & theme · Coded from scratch',
         w_bakhtiari_title: 'Bakhtiari Kala',
         w_bakhtiari_desc: 'Full custom design and theme coded from scratch (no ready-made template) for a home appliances store. Complete and currently running in demo stage ahead of launch.',
+
+        w_pousta_meta: 'Custom design & theme · Store & AI',
+        w_pousta_title: 'Poosta',
+        w_pousta_desc: 'Skincare store for a beauty clinic with custom design and theme coded from scratch, AI support chat, automated AI content, and Torob/Emalls/Basalam integrations. Currently offline (image preview only).',
 
         w_gvest_meta: 'Melted Gold Platform · UI & Elementor',
         w_gvest_title: 'Gvest Gold',

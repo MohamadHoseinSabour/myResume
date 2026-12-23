@@ -127,13 +127,13 @@
                 <div class="filter-bar" role="tablist" aria-label="فیلتر نمونه‌کارها">
                     <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true" data-i18n="filter_all">همه</button>
                     <button type="button" class="filter-pill" data-filter="shop" role="tab" aria-selected="false" data-i18n="filter_shop">فروشگاهی</button>
-                    <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false" data-i18n="filter_ai">اختصاصی و AI</button>
+                    <button type="button" class="filter-pill" data-filter="custom" role="tab" aria-selected="false" data-i18n="filter_custom">اختصاصی</button>
                     <button type="button" class="filter-pill" data-filter="prelaunch" role="tab" aria-selected="false" data-i18n="filter_prelaunch">دمو و پیش‌لانچ</button>
                 </div>
 
                 <div class="work-list" id="work-list">
-                    <!-- Bakhtiari Kala (Demo) -->
-                    <article class="work-card" data-tags="shop prelaunch">
+                    <!-- Bakhtiari Kala (Demo / Custom) -->
+                    <article class="work-card" data-tags="shop custom prelaunch">
                         <button type="button" class="work-shot btn-lightbox" data-img="../assets/images/bakhtiarikala.webp" data-title-key="w_bakhtiari_title" aria-label="مشاهده تصویر کامل بختیاری کالا">
                             <img src="../assets/images/thumbs/bakhtiarikala.webp" alt="بختیاری کالا" width="760" height="546" loading="lazy" decoding="async">
                             <span class="shot-badge status-demo" data-i18n="status_demo">نسخه دمو</span>
@@ -150,8 +150,8 @@
                         </div>
                     </article>
 
-                    <!-- Gvest Gold (Live) -->
-                    <article class="work-card" data-tags="shop">
+                    <!-- Gvest Gold (Live / Custom) -->
+                    <article class="work-card" data-tags="shop custom">
                         <button type="button" class="work-shot btn-lightbox" data-img="../assets/images/gvestgold.webp" data-title-key="w_gvest_title" aria-label="مشاهده تصویر کامل جی وست">
                             <img src="../assets/images/thumbs/gvestgold.webp" alt="جی وست" width="760" height="546" loading="lazy" decoding="async">
                             <span class="shot-badge status-live" data-i18n="status_live">پروژه فعال</span>
@@ -164,6 +164,23 @@
                             <div class="work-actions">
                                 <a href="https://gvest.gold/" target="_blank" rel="noopener noreferrer" class="text-btn primary" data-i18n="cta_view_live">باز کردن سایت</a>
                                 <button type="button" class="text-btn btn-lightbox" data-img="../assets/images/gvestgold.webp" data-title-key="w_gvest_title" data-i18n="cta_full_image">دیدن کل صفحه</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Poosta (Offline / Custom — Image Only, No External Link) -->
+                    <article class="work-card" data-tags="shop custom prelaunch">
+                        <button type="button" class="work-shot btn-lightbox" data-img="../assets/images/pousta.webp" data-title-key="w_pousta_title" aria-label="مشاهده تصویر کامل پوستا">
+                            <img src="../assets/images/thumbs/pousta.webp" alt="پوستا" width="820" height="918" loading="lazy" decoding="async">
+                            <span class="shot-badge status-offline" data-i18n="status_offline">آفلاین · پیش‌لانچ</span>
+                            <span class="shot-hint" data-i18n="shot_zoom">بزرگ‌نمایی</span>
+                        </button>
+                        <div class="work-body">
+                            <p class="work-meta" data-i18n="w_pousta_meta">طراحی و قالب اختصاصی · فروشگاه و AI</p>
+                            <h3 class="work-title" data-i18n="w_pousta_title">پوستا</h3>
+                            <p class="work-text" data-i18n="w_pousta_desc">فروشگاه مراقبت پوستی کلینیک زیبایی با طراحی و قالب اختصاصی از صفر، چت هوشمند، تولید خودکار محتوا و اتصال به ترب، ایمالز و باسلام. فعلاً آفلاین و بدون لینک عمومی است.</p>
+                            <div class="work-actions">
+                                <button type="button" class="text-btn primary btn-lightbox" data-img="../assets/images/pousta.webp" data-title-key="w_pousta_title" data-i18n="cta_full_image">دیدن کل صفحه</button>
                             </div>
                         </div>
                     </article>
@@ -505,7 +522,6 @@
 
                     <div class="utility-row">
                         <button type="button" class="chip-btn lg" id="copy-phone-btn" data-i18n="btn_copy_phone">کپی شماره تماس</button>
-                        <a href="https://instagram.com/mohmadhoseins" target="_blank" rel="noopener noreferrer" class="chip-link lg">Instagram @mohmadhoseins</a>
                         <a href="https://github.com/MohamadHoseinSabour" target="_blank" rel="noopener noreferrer" class="chip-link lg">GitHub</a>
                     </div>
 
@@ -577,6 +593,6 @@
     <!-- Toast -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/app.js?v=2026.6"></script>
+    <script type="module" src="./js/app.js?v=2026.7"></script>
 </body>
 </html>
