@@ -17,6 +17,8 @@ const translations = {
         nav_experience: "سوابق کاری",
         nav_portfolio: "پورتفولیو",
         nav_contact: "تماس",
+        nav_v2: "نسخه ۲",
+        drawer_v2_cta: "تجربه نسخه ۲ (روشن و سه‌بعدی)",
         btn_call_direct: "تماس مستقیم",
 
         // Hero
@@ -28,6 +30,7 @@ const translations = {
         hero_desc: "طراح گرافیک و توسعه‌دهنده وب، متمرکز بر خلق رابط‌های کاربری مدرن، مینیمال و کاربرپسند. تبدیل ایده‌های پیچیده به تجربیات دیجیتال فراموش‌نشدنی با تلفیق هنر بصری و استانداردهای مهندسی وب.",
         hero_cta_projects: "مشاهده نمونه‌کارها",
         hero_cta_contact: "همکاری با من",
+        hero_cta_v2: "نسخه ۲ (روشن و سه‌بعدی)",
         about_metric_exp: "سال سابقه تخصصی",
         about_metric_proj: "پروژه موفق وب",
         stat_satisfaction: "تعهد و کیفیت تحویل",
@@ -47,8 +50,9 @@ const translations = {
         lang_english: "انگلیسی (فنی و مستندات)",
         lang_technical: "روان و کاری",
         about_connect_title: "آماده شروع همکاری هستید؟",
-        about_connect_desc: "می‌توانید نسخه خلاصه رزومه من را دریافت کنید یا بلافاصله پیام بفرستید.",
+        about_connect_desc: "برای مشاوره کوتاه درباره پروژه یا شروع همکاری، مستقیم در واتساپ یا تماس با من در ارتباط باشید.",
         about_cta_hire: "دعوت به همکاری",
+        about_cta_v2: "دیدن نسخه ۲",
         about_cta_cv: "دانلود رزومه",
 
         // Skills
@@ -101,11 +105,15 @@ const translations = {
         filter_ai: "افزونه و هوش مصنوعی",
         filter_web: "توسعه وب و فروشگاهی",
         badge_live: "پروژه فعال",
+        badge_demo: "نسخه دمو",
+        badge_offline: "آفلاین · پیش‌لانچ",
         hint_touch_scroll: "لمس و اسکرول برای مشاهده کل صفحه",
         btn_autoscroll: "اسکرول خودکار",
         btn_autoscroll_stop: "توقف اسکرول",
         btn_fullscreen: "نمای کامل",
         view_project: "مشاهده آنلاین",
+        view_demo: "مشاهده دمو",
+        status_offline_only: "فقط پیش‌نمایش تصویری",
         lightbox_scroll_hint: "برای مشاهده کل پروژه به پایین اسکرول کنید",
         
         proj1_cat: "افزونه وردپرس و هوش مصنوعی",
@@ -128,6 +136,18 @@ const translations = {
         proj5_title: "فروشگاه اینترنتی نخل مارکت",
         proj5_desc: "همکاری در تیم طراحی پلتفرم نخل مارکت به عنوان یکی از مرجع‌های اصلی و بزرگ فروشگاه‌های اینترنتی کنسول، بازی و تجهیزات گیمینگ در ایران (۲ سال پیش). طراحی المان‌های گرافیکی، هویت بصری صفحات و ارتقای تعامل کاربران در پلتفرم.",
 
+        proj6_cat: "فروشگاه اینترنتی / قالب اختصاصی",
+        proj6_title: "فروشگاه لوازم خانگی بختیاری کالا",
+        proj6_desc: "طراحی و توسعه فروشگاه اینترنتی لوازم خانگی بختیاری کالا با قالب اختصاصی کدنویسی‌شده از صفر. پروژه در حال حاضر در مرحله دمو قرار دارد و پیش از لانچ رسمی آماده بررسی کامل امکانات، ساختار دسته‌بندی و تجربه خرید موبایل است.",
+
+        proj7_cat: "قالب اختصاصی / فروشگاه و AI",
+        proj7_title: "فروشگاه مراقبت پوستی پوستا",
+        proj7_desc: "طراحی و پیاده‌سازی کامل فروشگاه لوازم مراقبت پوستی برای کلینیک زیبایی با قالب اختصاصی از صفر. مجهز به چت پشتیبان هوشمند، تولید خودکار محتوا و محصول با هوش مصنوعی و اتصال به ترب، ایمالز و باسلام. این پروژه فعلاً در محیط آفلاین است و هنوز لانچ عمومی نشده است.",
+
+        proj8_cat: "فین‌تک / UI و وردپرس المنتور",
+        proj8_title: "پلتفرم طلای آب‌شده جی وست",
+        proj8_desc: "همکاری تیمی در طراحی رابط کاربری، تعریف زبان بصری و بخشی از پیاده‌سازی صفحات وردپرس با المنتور برای پلتفرم خرید و فروش آنلاین طلای آب‌شده ۱۸ عیار جی وست با تمرکز بر اعتمادسازی، شفافیت اطلاعات و خوانایی روی موبایل.",
+
         // Contact
         contact_title: "تماس با من",
         contact_subtitle: "بیایید گفتگوی خلاقانه را شروع کنیم؛ آماده همکاری و اجرای پروژه‌های نو",
@@ -147,11 +167,12 @@ const translations = {
         form_name_lbl: "نام و نام‌خانوادگی",
         form_email_lbl: "آدرس ایمیل",
         form_subject_lbl: "موضوع پیام",
-        form_message_lbl: "متن پیام",
+        form_message_lbl: "توضیح کوتاه پروژه",
         form_submit: "ارسال پیام",
+        form_submit_wa: "ادامه گفتگو در واتساپ",
         form_name_placeholder: "نام شما",
         form_email_placeholder: "email@example.com",
-        form_subject_placeholder: "موضوع گفتگو",
+        form_subject_placeholder: "مثلاً طراحی فروشگاه اینترنتی",
         form_message_placeholder: "پیام خود را بنویسید...",
 
         // Footer
@@ -167,6 +188,8 @@ const translations = {
         nav_experience: "Experience",
         nav_portfolio: "Portfolio",
         nav_contact: "Contact",
+        nav_v2: "Version 2",
+        drawer_v2_cta: "Try V2 (Light & 3D)",
         btn_call_direct: "Direct Call",
 
         // Hero
@@ -178,6 +201,7 @@ const translations = {
         hero_desc: "Web Developer and Graphic Designer focusing on crafting clean, minimal, and user-centric interfaces. Turning complex concepts into memorable digital experiences by combining visual artistry with web engineering standards.",
         hero_cta_projects: "View My Works",
         hero_cta_contact: "Let's Connect",
+        hero_cta_v2: "V2 (Light & 3D)",
         about_metric_exp: "Years Experience",
         about_metric_proj: "Completed Web Projects",
         stat_satisfaction: "Commitment & Quality Delivery",
@@ -197,8 +221,9 @@ const translations = {
         lang_english: "English (Technical & Docs)",
         lang_technical: "Professional & Fluent",
         about_connect_title: "Ready to Start Collaboration?",
-        about_connect_desc: "Feel free to download my CV summary or drop me a line right away.",
+        about_connect_desc: "Reach out directly on WhatsApp or phone for a quick chat about your project or role.",
         about_cta_hire: "Hire Me",
+        about_cta_v2: "Explore V2",
         about_cta_cv: "Download CV",
 
         // Skills
@@ -251,11 +276,15 @@ const translations = {
         filter_ai: "AI & Plugins",
         filter_web: "Web & E-Commerce",
         badge_live: "Live Project",
+        badge_demo: "Demo Build",
+        badge_offline: "Offline · Pre-launch",
         hint_touch_scroll: "Touch & scroll to explore full page",
         btn_autoscroll: "Auto Scroll",
         btn_autoscroll_stop: "Stop Scroll",
         btn_fullscreen: "Fullscreen",
         view_project: "View Live",
+        view_demo: "View Demo",
+        status_offline_only: "Image preview only",
         lightbox_scroll_hint: "Scroll down to view entire project preview",
         
         proj1_cat: "WordPress Plugin & AI",
@@ -278,6 +307,18 @@ const translations = {
         proj5_title: "Nakhl Market Gaming E-Commerce",
         proj5_desc: "Collaboration with the design team of Nakhl Market (2 years ago), one of Iran's premier e-commerce destinations for gaming consoles and accessories. Created visual graphic elements, UI banners, and user interaction touchpoints for high-volume store traffic.",
 
+        proj6_cat: "E-Commerce / Custom Theme",
+        proj6_title: "Bakhtiari Kala Home Appliances",
+        proj6_desc: "Custom-coded e-commerce storefront for home appliances built from scratch. Currently live as a complete demo build ahead of official launch, showcasing mobile-ready category navigation and shopping flow.",
+
+        proj7_cat: "Custom Theme / Store & AI",
+        proj7_title: "Poosta Skincare Clinic Store",
+        proj7_desc: "End-to-end team build of a skincare e-commerce platform for a doctor-led beauty clinic with a fully custom theme. Includes an AI support chat assistant, automated AI content & product generation, and Torob, Emalls, and Basalam marketplace integrations. Currently offline / pre-launch (image preview only).",
+
+        proj8_cat: "Fintech / UI & Elementor",
+        proj8_title: "Gvest Gold Trading Platform",
+        proj8_desc: "Collaborated as part of the team on UI design, visual language, and partial WordPress/Elementor implementation for an online 18k melted-gold trading platform focused on clarity, trust, and mobile legibility.",
+
         // Contact
         contact_title: "Get In Touch",
         contact_subtitle: "Let's start a creative discussion; open for collaboration & fresh projects",
@@ -297,11 +338,12 @@ const translations = {
         form_name_lbl: "Full Name",
         form_email_lbl: "Email Address",
         form_subject_lbl: "Subject",
-        form_message_lbl: "Message",
+        form_message_lbl: "Short Project Brief",
         form_submit: "Send Message",
+        form_submit_wa: "Continue on WhatsApp",
         form_name_placeholder: "Your Name",
         form_email_placeholder: "email@example.com",
-        form_subject_placeholder: "Subject of conversation",
+        form_subject_placeholder: "e.g. Custom Online Store",
         form_message_placeholder: "Write your message here...",
 
         // Footer
@@ -862,7 +904,7 @@ function showToast(message) {
 }
 
 /* ==========================================================================
-   CONTACT FORM & FALLBACK MODAL
+   CONTACT FORM -> DIRECT WHATSAPP COMPOSER (GitHub Pages compatible)
    ========================================================================== */
 function initContactForm() {
     const form = document.getElementById('contact-form');
@@ -871,25 +913,25 @@ function initContactForm() {
     form.addEventListener('submit', (e) => {
         e.preventDefault();
 
-        const submitBtn = form.querySelector('.submit-btn');
-        const span = submitBtn ? submitBtn.querySelector('span') : null;
-        const originalText = span ? span.textContent : "";
+        const name = (document.getElementById('form-name')?.value || '').trim();
+        const subject = (document.getElementById('form-subject')?.value || '').trim();
+        const message = (document.getElementById('form-message')?.value || '').trim();
 
-        if (span) span.textContent = currentLang === 'fa' ? 'درحال پردازش...' : 'Processing...';
-        if (submitBtn) {
-            submitBtn.style.opacity = '0.7';
-            submitBtn.disabled = true;
-        }
-
-        setTimeout(() => {
-            if (span) span.textContent = originalText;
-            if (submitBtn) {
-                submitBtn.style.opacity = '1';
-                submitBtn.disabled = false;
-            }
-            showContactModal();
-            form.reset();
-        }, 500);
+        const isFa = currentLang === 'fa';
+        const lines = isFa
+            ? [
+                `سلام محمدحسین عزیز، من ${name} هستم.`,
+                subject ? `موضوع: ${subject}` : '',
+                message ? `\n${message}` : ''
+              ]
+            : [
+                `Hi MohamadHosein, I'm ${name}.`,
+                subject ? `Subject: ${subject}` : '',
+                message ? `\n${message}` : ''
+              ];
+        const composed = encodeURIComponent(lines.filter(Boolean).join('\n'));
+        window.open(`https://wa.me/989039238316?text=${composed}`, '_blank', 'noopener,noreferrer');
+        showToast(isFa ? 'پیام در واتساپ باز شد.' : 'Opening your draft in WhatsApp.');
     });
 }
 

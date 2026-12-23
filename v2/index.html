@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>محمدحسین صبور | طراحی و توسعه وب و فروشگاه اینترنتی (نسخه ۲)</title>
+    <meta name="description" content="طراحی و توسعه فروشگاه‌های اینترنتی اختصاصی، لندینگ‌پیج‌های سریع و ابزارهای هوشمند وردپرسی — نسخه موبایل‌فرست روشن با همراه سه‌بعدی تعاملی.">
+    <meta name="theme-color" content="#F3F6F6">
+
+    <!-- Fonts: completely distinct editorial pairing from v1 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/style.css?v=2026.1">
+
+    <!-- Local vendored Three.js (zero external CDN required for GitHub Pages / mobile reliability) -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/three.module.min.js",
+            "three/addons/": "./vendor/three/"
+        }
+    }
+    </script>
+</head>
+<body class="rtl" data-active-section="hero">
+
+    <!-- Fixed 3D Companion Layer (Frosted-Spirit.glb) -->
+    <div class="spirit-layer" id="spirit-layer" aria-hidden="true">
+        <canvas id="spirit-canvas"></canvas>
+        <div class="spirit-fallback" id="spirit-fallback">
+            <div class="fallback-orb">
+                <span class="fallback-eye left"></span>
+                <span class="fallback-eye right"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive hit target synced to the 3D companion's screen position -->
+    <button class="spirit-hotspot" id="spirit-hotspot" type="button" aria-label="تعامل با همراه سه‌بعدی">
+        <span class="spirit-bubble" id="spirit-bubble" aria-live="polite"></span>
+    </button>
+
+    <!-- Minimal Sticky Top Bar -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <a href="#hero" class="brand" aria-label="صفحه اصلی">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-name" data-i18n="brand_name">محمدحسین صبور</span>
+            </a>
+
+            <nav class="topbar-nav" aria-label="ناوبری اصلی">
+                <a href="#work" data-i18n="nav_work">نمونه‌کارها</a>
+                <a href="#services" data-i18n="nav_services">خدمات</a>
+                <a href="#experience" data-i18n="nav_exp">سوابق</a>
+                <a href="#faq" data-i18n="nav_faq">سوالات</a>
+            </nav>
+
+            <div class="topbar-actions">
+                <a href="../" class="chip-link" data-i18n="nav_v1">نسخه ۱</a>
+                <button type="button" class="chip-btn" id="lang-toggle" aria-label="تغییر زبان">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO (Public Opening — 3-second clarity + 3D Companion Stage) -->
+        <section id="hero" class="section hero-section" data-spirit-section="hero">
+            <div class="wrap hero-layout">
+                <!-- Reserved stage where Frosted-Spirit enters front-and-center -->
+                <div class="hero-spirit-stage" id="hero-spirit-stage" aria-hidden="true">
+                    <div class="stage-ring"></div>
+                    <div class="stage-shadow"></div>
+                </div>
+
+                <div class="hero-copy">
+                    <p class="availability-line">
+                        <span class="dot-live" aria-hidden="true"></span>
+                        <span data-i18n="hero_status">آماده همکاری در پروژه‌های فروشگاهی و طراحی رابط کاربری</span>
+                    </p>
+
+                    <h1 class="hero-title" data-i18n="hero_title">
+                        وب‌سایت و فروشگاه اینترنتی می‌سازم که روی موبایل سریع، شفاف و آماده فروش است.
+                    </h1>
+
+                    <p class="hero-lead" data-i18n="hero_lead">
+                        من محمدحسین صبور هستم؛ طراح رابط کاربری و توسعه‌دهنده وب با تمرکز بر قالب‌های اختصاصی، وردپرس و ابزارهای هوش مصنوعی کاربردی.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#work" class="btn btn-primary" data-i18n="hero_cta_work">دیدن نمونه‌کارها</a>
+                        <a href="https://wa.me/989039238316" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="hero_cta_wa">پیام در واتساپ</a>
+                    </div>
+
+                    <p class="hero-note" data-i18n="spirit_hint">همراه یخی بالا با اسکرول شما در صفحه حرکت می‌کند؛ رویش بزنید.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proof Strip -->
+        <section class="proof-strip" aria-label="آمار کلیدی">
+            <div class="wrap proof-grid">
+                <div class="proof-item">
+                    <strong class="proof-num" data-i18n="proof_1_num">+۳ سال</strong>
+                    <span class="proof-label" data-i18n="proof_1_lbl">تجربه طراحی وب و گرافیک</span>
+                </div>
+                <div class="proof-item">
+                    <strong class="proof-num" data-i18n="proof_2_num">۸ پروژه</strong>
+                    <span class="proof-label" data-i18n="proof_2_lbl">نمونه‌کار فعال، دمو و آفلاین</span>
+                </div>
+                <div class="proof-item">
+                    <strong class="proof-num" data-i18n="proof_3_num">موبایل‌فرست</strong>
+                    <span class="proof-label" data-i18n="proof_3_lbl">سرعت، خوانایی و مسیر خرید ساده</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SELECTED WORK (Case-study cards, mobile-first, zero scroll-trap) -->
+        <section id="work" class="section work-section" data-spirit-section="work">
+            <div class="wrap">
+                <div class="section-head with-spirit-pad">
+                    <h2 class="section-title" data-i18n="work_title">نمونه‌کارهای منتخب</h2>
+                    <p class="section-desc" data-i18n="work_desc">فروشگاه‌های اینترنتی، پلتفرم‌های اختصاصی و افزونه‌های هوش مصنوعی. روی هر تصویر بزنید تا نمای کامل صفحه باز شود.</p>
+                </div>
+
+                <div class="filter-bar" role="tablist" aria-label="فیلتر نمونه‌کارها">
+                    <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true" data-i18n="filter_all">همه</button>
+                    <button type="button" class="filter-pill" data-filter="shop" role="tab" aria-selected="false" data-i18n="filter_shop">فروشگاهی</button>
+                    <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false" data-i18n="filter_ai">اختصاصی و AI</button>
+                    <button type="button" class="filter-pill" data-filter="prelaunch" role="tab" aria-selected="false" data-i18n="filter_prelaunch">دمو و پیش‌لانچ</button>
+                </div>
+
+                <div class="work-list" id="work-list">
+                    <!-- Bakhtiari Kala (Demo) -->
+                    <article class="work-card" data-tags="shop prelaunch">
+                        <button type="button" class="work-shot btn-lightbox" data-img="../assets/images/bakhtiarikala.webp" data-title-key="w_bakhtiari_title" aria-label="مشاهده تصویر کامل بختیاری کالا">
+                            <img src="../assets/images/bakhtiarikala.webp" alt="بختیاری کالا" loading="lazy" decoding="async">
+                            <span class="shot-badge status-demo" data-i18n="status_demo">نسخه دمو</span>
+                            <span class="shot-hint" data-i18n="shot_zoom">بزرگ‌نمایی</span>
+                        </button>
+                        <div class="work-body">
+                            <p class="work-meta" data-i18n="w_bakhtiari_meta">فروشگاه لوازم خانگی · قالب اختصاصی از صفر</p>
+                            <h3 class="work-title" data-i18n="w_bakhtiari_title">بختیاری کالا</h3>
+                            <p class="work-text" data-i18n="w_bakhtiari_desc">قالب فروشگاهی اختصاصی کدنویسی‌شده از صفر با چیدمان دسته‌بندی روشن و مسیر خرید ساده روی موبایل. پروژه کامل شده و فعلاً در مرحله دمو پیش از لانچ رسمی قرار دارد.</p>
+                            <div class="work-actions">
+                                <a href="https://bakhtiariikala.ir/" target="_blank" rel="noopener noreferrer" class="text-btn primary" data-i18n="cta_view_demo">باز کردن نسخه دمو</a>
+                                <button type="button" class="text-btn btn-lightbox" data-img="../assets/images/bakhtiarikala.webp" data-title-key="w_bakhtiari_title" data-i18n="cta_full_image">دیدن کل صفحه</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Gvest Gold (Live) -->
+                    <article class="work-card" data-tags="shop">
+                        <button type="button" class="work-shot btn-lightbox" data-img="../assets/images/gvestgold.webp" data-title-key="w_gvest_title" aria-label="مشاهده تصویر کامل جی وست">
+                            <img src="../assets/images/gvestgold.webp" alt="جی وست" loading="lazy" decoding="async">
+                            <span class="shot-badge status-live" data-i18n="status_live">پروژه فعال</span>
+                            <span class="shot-hint" data-i18n="shot_zoom">بزرگ‌نمایی</span>
+                        </button>
+                        <div class="work-body">
+                            <p class="work-meta" data-i18n="w_gvest_meta">پلتفرم طلای آب‌شده · طراحی UI و المنتور</p>
+                            <h3 class="work-title" data-i18n="w_gvest_title">جی وست (Gvest Gold)</h3>
+                            <p class="work-text" data-i18n="w_gvest_desc">همکاری به‌عنوان عضو تیم در طراحی رابط کاربری و زبان بصری، به‌همراه بخشی از پیاده‌سازی صفحات در وردپرس با المنتور؛ با تمرکز بر خوانایی قیمت‌ها و ایجاد حس اعتماد.</p>
+                            <div class="work-actions">
+                                <a href="https://gvest.gold/" target="_blank" rel="noopener noreferrer" class="text-btn primary" data-i18n="cta_view_live">باز کردن سایت</a>
+                                <button type="button" class="text-btn btn-lightbox" data-img="../assets/images/gvestgold.webp" data-title-key="w_gvest_title" data-i18n="cta_full_image">دیدن کل صفحه</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Hosseiny Kala (Live) -->
+                    <article class="work-card" data-tags="shop">
+                        <button type="button" class="work-shot btn-lightbox" data-img="../assets/images/hosseinykala.webp" data-title-key="w_hosseiny_title" aria-label="مشاهده تصویر کامل حسینی کالا">
+                            <img src="../assets/images/hosseinykala.webp" alt="حسینی کالا" loading="lazy" decoding="async">
+                            <span class="shot-badge status-live" data-i18n="status_live">پروژه فعال</span>
+                            <span class="shot-hint" data-i18n="shot_zoom">بزرگ‌نمایی</span>
+                        </button>
+                        <div class="work-body">
+                            <p class="work-meta" data-i18n="w_hosseiny_meta">فروشگاه لوازم خانگی و اقساطی</p>
+                            <h3 class="work-title" data-i18n="w_hosseiny_title">حسینی کالا</h3>
+                            <p class="work-text" data-i18n="w_hosseiny_desc">طراحی چیدمان بصری، بنرهای تبلیغاتی و بهینه‌سازی مسیر خرید کاربر در فروشگاه فروش اقساطی لوازم خانگی و محصولات الکترونیکی.</p>
+                            <div class="work-actions">
+                                <a href="https://hosseinykala.ir/" target="_blank" rel="noopener noreferrer" class="text-btn primary" data-i18n="cta_view_live">باز کردن سایت</a>
+                                <button type="button" class="text-btn btn-lightbox" data-img="../assets/images/hosseinykala.webp" data-title-key="w_hosseiny_title" data-i18n="cta_full_image">دیدن کل صفحه</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Nakhl Market (Live) -->
+                    <article class="work-card" data-tags="shop">
+                        <button type="button" class="work-shot btn-lightbox" data-img="../assets/images/nakhlmarket.webp" data-title-key="w_nakhl_title" aria-label="مشاهده تصویر کامل نخل مارکت">
+                            <img src="../assets/images/nakhlmarket.webp" alt="نخل مارکت" loading="lazy" decoding="async">
+                            <span class="shot-badge status-live" data-i18n="status_live">پروژه فعال</span>
+                            <span class="shot-hint" data-i18n="shot_zoom">بزرگ‌نمایی</span>
+                        </button>
+                        <div class="work-body">
+                            <p class="work-meta" data-i18n="w_nakhl_meta">فروشگاه گیمینگ · طراحی گرافیک وب</p>
+                            <h3 class="work-title" data-i18n="w_nakhl_title">نخل مارکت</h3>
+                            <p class="work-text" data-i18n="w_nakhl_desc">همکاری در تیم طراحی یکی از فروشگاه‌های مرجع کنسول، بازی و تجهیزات گیمینگ؛ خلق المان‌های بصری، بنرها و یکپارچگی صفحات پرمخاطب.</p>
+                            <div class="work-actions">
+                                <a href="https://nakhlmarket.com/" target="_blank" rel="noopener noreferrer" class="text-btn primary" data-i18n="cta_view_live">باز کردن سایت</a>
+                                <button type="button" class="text-btn btn-lightbox" data-img="../assets/images/nakhlmarket.webp" data-title-key="w_nakhl_title" data-i18n="cta_full_image">دیدن کل صفحه</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SPOTLIGHT CASE STUDY: POUSTA (Offline / Pre-launch — NO outbound link!) -->
+        <section id="spotlight-pousta" class="section spotlight-section" data-spirit-section="spotlight">
+            <div class="wrap spotlight-layout">
+                <div class="spotlight-copy">
+                    <span class="status-inline offline" data-i18n="pousta_status">آفلاین · هنوز لانچ نشده · فقط پیش‌نمایش تصویری</span>
+                    <h2 class="section-title" data-i18n="pousta_title">پوستا: فروشگاه اختصاصی یک کلینیک زیبایی</h2>
+                    <p class="section-desc" data-i18n="pousta_desc">
+                        یک فروشگاه کامل لوازم مراقبت پوستی که تماماً توسط تیم خودمان و از صفر طراحی و پیاده‌سازی شده است. این پروژه فعلاً روی محیط آفلاین قرار دارد و لینک عمومی ندارد.
+                    </p>
+
+                    <ul class="feature-list">
+                        <li data-i18n="pousta_f1">قالب اختصاصی وردپرس و ووکامرس از صفر برای کلینیک زیبایی</li>
+                        <li data-i18n="pousta_f2">چت پشتیبان آنلاین هوشمند مصنوعی برای راهنمایی خریداران</li>
+                        <li data-i18n="pousta_f3">تولید خودکار محتوا و معرفی محصول با هوش مصنوعی</li>
+                        <li data-i18n="pousta_f4">اتصال مستقیم به ترب، ایمالز و باسلام</li>
+                    </ul>
+
+                    <div class="spotlight-actions">
+                        <button type="button" class="btn btn-primary btn-lightbox" data-img="../assets/images/pousta.webp" data-title-key="pousta_title" data-i18n="pousta_cta_img">مشاهده تصویر کامل صفحه</button>
+                    </div>
+                </div>
+
+                <button type="button" class="spotlight-shot btn-lightbox" data-img="../assets/images/pousta.webp" data-title-key="pousta_title" aria-label="پیش‌نمایش تمام‌صفحه فروشگاه پوستا">
+                    <img src="../assets/images/pousta.webp" alt="پیش‌نمایش صفحه اصلی فروشگاه پوستا" loading="lazy" decoding="async">
+                    <span class="shot-hint" data-i18n="shot_zoom_full">لمس برای دیدن تمام صفحه</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. AI PLUGINS & INTERACTIVE BUILDS -->
+        <section id="ai-builds" class="section ai-section" data-spirit-section="ai">
+            <div class="wrap">
+                <div class="section-head with-spirit-pad">
+                    <h2 class="section-title" data-i18n="ai_title">افزونه‌های هوش مصنوعی و پروژه‌های وب</h2>
+                    <p class="section-desc" data-i18n="ai_desc">ابزارهایی که برای پاسخ‌گویی سریع‌تر، تولید محتوای سئو و کاهش کار تکراری در سایت‌های وردپرسی ساخته شده‌اند.</p>
+                </div>
+
+                <div class="compact-list">
+                    <article class="compact-card">
+                        <button type="button" class="compact-thumb btn-lightbox" data-img="../assets/images/chatnegar.webp" data-title-key="w_chat_title" aria-label="پیش‌نمایش چت‌نگار">
+                            <img src="../assets/images/chatnegar.webp" alt="چت‌نگار" loading="lazy" decoding="async">
+                        </button>
+                        <div class="compact-body">
+                            <p class="work-meta" data-i18n="w_chat_meta">افزونه وردپرس و هوش مصنوعی · فعال</p>
+                            <h3 class="work-title" data-i18n="w_chat_title">چت‌نگار</h3>
+                            <p class="work-text" data-i18n="w_chat_desc">طراحی لندینگ‌پیج و توسعه افزونه چت‌بات هوشمند وردپرس برای پاسخ‌گویی خودکار ۲۴ ساعته و راهنمایی خریداران.</p>
+                            <div class="work-actions">
+                                <a href="https://mohamadhoseinsabour.github.io/ChatNegar-site/docs/" target="_blank" rel="noopener noreferrer" class="text-btn primary" data-i18n="cta_view_docs">مشاهده مستندات</a>
+                                <button type="button" class="text-btn btn-lightbox" data-img="../assets/images/chatnegar.webp" data-title-key="w_chat_title" data-i18n="cta_full_image">دیدن کل صفحه</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="compact-card">
+                        <button type="button" class="compact-thumb btn-lightbox" data-img="../assets/images/maghalenegar.webp" data-title-key="w_maghale_title" aria-label="پیش‌نمایش مقاله‌نگار">
+                            <img src="../assets/images/maghalenegar.webp" alt="مقاله‌نگار" loading="lazy" decoding="async">
+                        </button>
+                        <div class="compact-body">
+                            <p class="work-meta" data-i18n="w_maghale_meta">افزونه تولید محتوای AI · فعال</p>
+                            <h3 class="work-title" data-i18n="w_maghale_title">مقاله‌نگار</h3>
+                            <p class="work-text" data-i18n="w_maghale_desc">ساخت افزونه تولید خودکار مقالات سئو‌شده، متا دسکریپشن و توضیحات محصول در وردپرس همراه با صفحه معرفی اختصاصی.</p>
+                            <div class="work-actions">
+                                <a href="https://mohamadhoseinsabour.github.io/MaghaleNegarSite/" target="_blank" rel="noopener noreferrer" class="text-btn primary" data-i18n="cta_view_live">باز کردن سایت</a>
+                                <button type="button" class="text-btn btn-lightbox" data-img="../assets/images/maghalenegar.webp" data-title-key="w_maghale_title" data-i18n="cta_full_image">دیدن کل صفحه</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="compact-card">
+                        <button type="button" class="compact-thumb btn-lightbox" data-img="../assets/images/myresume.webp" data-title-key="w_resume_title" aria-label="پیش‌نمایش رزومه نسخه ۱">
+                            <img src="../assets/images/myresume.webp" alt="رزومه شخصی نسخه ۱" loading="lazy" decoding="async">
+                        </button>
+                        <div class="compact-body">
+                            <p class="work-meta" data-i18n="w_resume_meta">پورتفولیو دوزبانه · نسخه اول</p>
+                            <h3 class="work-title" data-i18n="w_resume_title">رزومه آنلاین (نسخه تاریک)</h3>
+                            <p class="work-text" data-i18n="w_resume_desc">نسخه اول همین رزومه با طراحی تاریک گلس‌مورفیسم و پشتیبانی کامل فارسی و انگلیسی.</p>
+                            <div class="work-actions">
+                                <a href="../" class="text-btn primary" data-i18n="cta_open_v1">باز کردن نسخه ۱</a>
+                                <button type="button" class="text-btn btn-lightbox" data-img="../assets/images/myresume.webp" data-title-key="w_resume_title" data-i18n="cta_full_image">دیدن کل صفحه</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SERVICES (Outcomes, not tool list) -->
+        <section id="services" class="section services-section" data-spirit-section="services">
+            <div class="wrap">
+                <div class="section-head with-spirit-pad">
+                    <h2 class="section-title" data-i18n="srv_title">چه کمکی می‌توانم به کسب‌وکار شما بکنم؟</h2>
+                    <p class="section-desc" data-i18n="srv_desc">تمرکز من فقط روی زیبایی ظاهری نیست؛ صفحه باید روی گوشی راحت خوانده شود و کاربر را بدون سردرگمی به اقدام برساند.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-row">
+                        <h3 data-i18n="srv_1_t">فروشگاه اینترنتی اختصاصی و وردپرسی</h3>
+                        <p data-i18n="srv_1_d">از قالب کدنویسی‌شده از صفر تا پیاده‌سازی حرفه‌ای با ووکامرس، دسته‌بندی شفاف، اتصال به ترب، ایمالز و باسلام.</p>
+                    </div>
+                    <div class="service-row">
+                        <h3 data-i18n="srv_2_t">طراحی رابط کاربری موبایل‌فرست (UI/UX)</h3>
+                        <p data-i18n="srv_2_d">طراحی در فیگما و تبدیل آن به صفحات تمیز و سریع که روی صفحه‌های کوچک گوشی عالی کار می‌کنند.</p>
+                    </div>
+                    <div class="service-row">
+                        <h3 data-i18n="srv_3_t">ابزارها و اتوماسیون هوش مصنوعی</h3>
+                        <p data-i18n="srv_3_d">راه‌اندازی چت پشتیبان هوشمند و ابزار تولید محتوا و محصول خودکار برای صرفه‌جویی در زمان تیم شما.</p>
+                    </div>
+                    <div class="service-row">
+                        <h3 data-i18n="srv_4_t">هویت بصری و گرافیک وب</h3>
+                        <p data-i18n="srv_4_d">طراحی بنرهای فروشگاهی، المان‌های گرافیکی هماهنگ با برند و ادیت ویدیوهای معرفی.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PROCESS -->
+        <section id="process" class="section process-section" data-spirit-section="process">
+            <div class="wrap">
+                <div class="section-head with-spirit-pad">
+                    <h2 class="section-title" data-i18n="proc_title">روند همکاری در ۴ گام ساده</h2>
+                    <p class="section-desc" data-i18n="proc_desc">بدانید از پیام اول تا تحویل نهایی دقیقاً چه اتفاقی می‌افتد.</p>
+                </div>
+
+                <ol class="process-steps">
+                    <li>
+                        <span class="step-mark" aria-hidden="true"></span>
+                        <h3 data-i18n="proc_1_t">گفتگوی کوتاه و شناخت هدف</h3>
+                        <p data-i18n="proc_1_d">درباره مخاطب، نوع محصول، صفحات موردنیاز و وضعیت فعلی سایت صحبت می‌کنیم.</p>
+                    </li>
+                    <li>
+                        <span class="step-mark" aria-hidden="true"></span>
+                        <h3 data-i18n="proc_2_t">چیدمان و تایید ظاهر موبایل</h3>
+                        <p data-i18n="proc_2_d">قبل از کدنویسی نهایی، ساختار صفحه و حس بصری را روی موبایل هماهنگ می‌کنیم.</p>
+                    </li>
+                    <li>
+                        <span class="step-mark" aria-hidden="true"></span>
+                        <h3 data-i18n="proc_3_t">پیاده‌سازی و بررسی دقیق</h3>
+                        <p data-i18n="proc_3_d">کدنویسی تمیز، بهینه‌سازی تصاویر و تست واقعی روی اندازه‌های مختلف موبایل و دسکتاپ.</p>
+                    </li>
+                    <li>
+                        <span class="step-mark" aria-hidden="true"></span>
+                        <h3 data-i18n="proc_4_t">تحویل شفاف و همراهی بعدی</h3>
+                        <p data-i18n="proc_4_d">تحویل منظم پروژه همراه با راهنمای استفاده و امکان ادامه همکاری برای توسعه بعدی.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 7. EXPERIENCE & EDUCATION -->
+        <section id="experience" class="section exp-section" data-spirit-section="experience">
+            <div class="wrap">
+                <div class="section-head with-spirit-pad">
+                    <h2 class="section-title" data-i18n="exp_title">سوابق کاری و تحصیلات</h2>
+                </div>
+
+                <div class="exp-list">
+                    <div class="exp-row">
+                        <span class="exp-date" data-i18n="exp1_date">۱۴۰۴ تا اکنون</span>
+                        <div class="exp-info">
+                            <h3 data-i18n="exp1_title">فریلنسر بین‌المللی — طراحی سایت، برنامه‌نویسی و ادیت ویدیو</h3>
+                            <p data-i18n="exp1_sub">همکاری دورکاری در پروژه‌های وب و محتوای چندرسانه‌ای</p>
+                        </div>
+                    </div>
+                    <div class="exp-row">
+                        <span class="exp-date" data-i18n="exp2_date">۱۴۰۳ تا اکنون</span>
+                        <div class="exp-info">
+                            <h3 data-i18n="exp2_title">طراح و توسعه‌دهنده وب (فریلنسر تخصصی)</h3>
+                            <p data-i18n="exp2_sub">فروشگاه‌های اینترنتی، قالب‌های اختصاصی وردپرس و فرانت‌اند</p>
+                        </div>
+                    </div>
+                    <div class="exp-row">
+                        <span class="exp-date" data-i18n="exp3_date">۱۴۰۳ تا ۱۴۰۴</span>
+                        <div class="exp-info">
+                            <h3 data-i18n="exp3_title">گرافیست وب — فروشگاه نخل مارکت</h3>
+                            <p data-i18n="exp3_sub">طراحی هویت بصری صفحات فروشگاهی و بنرهای تعاملی</p>
+                        </div>
+                    </div>
+                    <div class="exp-row">
+                        <span class="exp-date" data-i18n="exp4_date">۱۴۰۱ تا ۱۴۰۴</span>
+                        <div class="exp-info">
+                            <h3 data-i18n="exp4_title">متخصص محتوای بصری و هوش مصنوعی — اینتاپاسو</h3>
+                            <p data-i18n="exp4_sub">۳ سال همکاری در تولید محتوای هوش مصنوعی، گرافیک و تدوین ویدیو</p>
+                        </div>
+                    </div>
+                    <div class="exp-row edu">
+                        <span class="exp-date" data-i18n="edu1_date">۱۴۰۲ تا اکنون</span>
+                        <div class="exp-info">
+                            <h3 data-i18n="edu1_title">کارشناسی مهندسی برق</h3>
+                            <p data-i18n="edu1_sub">دانشگاه شهید چمران اهواز</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. FAQ (Objection handling) -->
+        <section id="faq" class="section faq-section" data-spirit-section="faq">
+            <div class="wrap">
+                <div class="section-head with-spirit-pad">
+                    <h2 class="section-title" data-i18n="faq_title">سوالات متداول</h2>
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary data-i18n="faq_1_q">برای شروع همکاری چه چیزی باید بفرستم؟</summary>
+                        <p data-i18n="faq_1_a">کافی است در یک پیام کوتاه بگویید سایت یا فروشگاه برای چه کاری است، الان لینک دارید یا از صفر شروع می‌شود و اگر نمونه الهام‌بخش دارید بفرستید.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary data-i18n="faq_2_q">آیا پروژه‌ها به‌صورت دورکاری انجام می‌شوند؟</summary>
+                        <p data-i18n="faq_2_a">بله. من در اهواز هستم و با تیم‌ها و کارفرماهای سراسر ایران و خارج از کشور به‌صورت دورکاری همکاری می‌کنم.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary data-i18n="faq_3_q">قالب اختصاصی می‌سازید یا با المنتور کار می‌کنید؟</summary>
+                        <p data-i18n="faq_3_a">بسته به نیاز و بودجه پروژه، هم قالب اختصاصی کدنویسی‌شده از صفر (مثل پوستا و بختیاری کالا) و هم پیاده‌سازی استاندارد با وردپرس و المنتور انجام می‌شود.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary data-i18n="faq_4_q">چرا برای «پوستا» لینک سایت نگذاشته‌اید؟</summary>
+                        <p data-i18n="faq_4_a">فروشگاه پوستا هنوز در مرحله آفلاین و پیش‌لانچ است و به‌صورت عمومی منتشر نشده؛ به همین دلیل فعلاً فقط پیش‌نمایش تصویری باکیفیت آن نمایش داده می‌شود.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. DIRECT CONTACT / FINAL CTA -->
+        <section id="contact" class="section contact-section" data-spirit-section="contact">
+            <div class="wrap contact-layout">
+                <div class="contact-spirit-stage" id="contact-spirit-stage" aria-hidden="true"></div>
+
+                <div class="contact-copy">
+                    <h2 class="section-title" data-i18n="contact_title">آماده گفتگو درباره پروژه بعدی شما هستم</h2>
+                    <p class="section-desc" data-i18n="contact_desc">سریع‌ترین راه تماس واتساپ، تلگرام یا تماس مستقیم است. اگر ترجیح می‌دهید، پیش‌نویس پیام را همین‌جا آماده کنید تا در واتساپ باز شود.</p>
+
+                    <div class="direct-grid">
+                        <a href="https://wa.me/989039238316" target="_blank" rel="noopener noreferrer" class="direct-card">
+                            <span class="direct-lbl" data-i18n="lbl_wa">واتساپ</span>
+                            <strong dir="ltr">0903 923 8316</strong>
+                        </a>
+                        <a href="https://t.me/N_blood_9" target="_blank" rel="noopener noreferrer" class="direct-card">
+                            <span class="direct-lbl" data-i18n="lbl_tg">تلگرام</span>
+                            <strong dir="ltr">@N_blood_9</strong>
+                        </a>
+                        <a href="tel:09039238316" class="direct-card email-card">
+                            <span class="direct-lbl" data-i18n="lbl_phone">تماس مستقیم</span>
+                            <strong dir="ltr">09039238316</strong>
+                        </a>
+                        <a href="mailto:mmhhss1384@gmail.com" class="direct-card email-card">
+                            <span class="direct-lbl" data-i18n="lbl_email">ایمیل</span>
+                            <strong dir="ltr">mmhhss1384@gmail.com</strong>
+                        </a>
+                    </div>
+
+                    <div class="utility-row">
+                        <button type="button" class="chip-btn lg" id="copy-phone-btn" data-i18n="btn_copy_phone">کپی شماره تماس</button>
+                        <a href="https://instagram.com/mohmadhoseins" target="_blank" rel="noopener noreferrer" class="chip-link lg">Instagram @mohmadhoseins</a>
+                        <a href="https://github.com/MohamadHoseinSabour" target="_blank" rel="noopener noreferrer" class="chip-link lg">GitHub</a>
+                    </div>
+
+                    <form class="wa-draft" id="wa-draft-form">
+                        <label for="wa-subject" data-i18n="draft_label">پیش‌نویس سریع پیام (در واتساپ باز می‌شود)</label>
+                        <input id="wa-subject" type="text" placeholder="مثلاً: طراحی فروشگاه اینترنتی لوازم خانگی">
+                        <textarea id="wa-body" rows="3" placeholder="توضیح کوتاه یا لینک سایت فعلی..."></textarea>
+                        <button type="submit" class="btn btn-primary" data-i18n="draft_btn">باز کردن پیش‌نویس در واتساپ</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <p data-i18n="footer_copy">© ۲۰۲۶ محمدحسین صبور — اهواز، ایران (دورکاری)</p>
+            <div class="footer-links">
+                <a href="../" data-i18n="footer_v1">نسخه ۱ (تاریک)</a>
+                <a href="#hero" data-i18n="footer_top">بازگشت به بالا</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Mobile Quick-Action Bar -->
+    <div class="mobile-dock" id="mobile-dock" aria-label="دسترسی سریع تماس">
+        <a href="https://wa.me/989039238316" target="_blank" rel="noopener noreferrer" class="dock-btn primary" data-i18n="dock_wa">واتساپ</a>
+        <a href="https://t.me/N_blood_9" target="_blank" rel="noopener noreferrer" class="dock-btn" data-i18n="dock_tg">تلگرام</a>
+        <a href="tel:09039238316" class="dock-btn" data-i18n="dock_call">تماس</a>
+    </div>
+
+    <!-- Fullscreen Image Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="پیش‌نمایش تمام‌صفحه">
+        <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+        <div class="lightbox-panel">
+            <div class="lightbox-bar">
+                <h3 id="lightbox-title">پیش‌نمایش</h3>
+                <button type="button" class="lightbox-close" id="lightbox-close" aria-label="بستن">&times;</button>
+            </div>
+            <div class="lightbox-scroll">
+                <img id="lightbox-img" src="" alt="">
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/app.js?v=2026.1"></script>
+</body>
+</html>
