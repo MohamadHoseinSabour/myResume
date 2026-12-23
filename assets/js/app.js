@@ -74,8 +74,8 @@ const translations = {
         
         exp1_title: "فریلنسر بین‌المللی در Freelancer.com (برنامه‌نویس، ادیتور و موشن‌گرافیست)",
         exp1_company: "پروژه‌های دلاری و بین‌المللی",
-        exp1_d1: "یک سال فعالیت پیوسته در وب‌سایت Freelancer.com به‌عنوان برنامه‌نویس، ادیتور و موشن‌گرافیست با درآمد دلاری از چندین اکانت.",
-        exp1_d2: "پروژه شاخص: رفع باگ و تحویل نرم‌افزار سی‌شارپ (C#) مرتبط با دولت فدرال آمریکا برای رأی‌دهندگان نابینا (راهنمای صوتی با فقط دو کلیک موس).",
+        exp1_d1: "یک سال فعالیت پیوسته در Freelancer.com با درآمد دلاری از چندین اکانت: چندین وب‌سایت، چند برنامه تحت ویندوز و تعداد زیادی ویدیوی تدوین‌شده و موشن‌گرافی.",
+        exp1_d2: "نمونه شاخص: رفع باگ و تحویل نرم‌افزار سی‌شارپ (C#) مرتبط با دولت فدرال آمریکا برای رأی‌دهندگان نابینا (راهنمای صوتی با فقط دو کلیک موس).",
         exp1_d3: "ارائه خدمات تخصصی توسعه نرم‌افزار، طراحی وب و تولید محتوای ویدیویی به‌صورت دورکاری.",
         
         exp2_title: "طراح و توسعه‌دهنده وب (فریلنسر تخصصی)",
@@ -245,8 +245,8 @@ const translations = {
 
         exp1_title: "International Freelancer on Freelancer.com (Developer, Editor & Motion Designer)",
         exp1_company: "USD & International Contracts",
-        exp1_d1: "1 year of continuous monetized USD work on Freelancer.com across multiple accounts as a developer, video editor, and motion designer.",
-        exp1_d2: "Highlight project: debugged and delivered a C# voice-guided accessibility voting application for blind voters tied to a U.S. federal initiative (two-click voting flow).",
+        exp1_d1: "1 year of continuous USD work on Freelancer.com across multiple accounts: several websites, Windows desktop apps, and numerous edited videos and motion graphics.",
+        exp1_d2: "One highlight: debugged and delivered a C# voice-guided accessibility voting application for blind voters tied to a U.S. federal initiative (two-click voting flow).",
         exp1_d3: "Delivering remote software development, web design, and motion graphics globally.",
         
         exp2_title: "Web Designer & Developer (Specialized Freelancer)",

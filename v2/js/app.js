@@ -15,9 +15,9 @@ const i18n = {
         nav_faq: 'سوالات',
         nav_contact_cta: 'شروع گفتگو',
 
-        hero_status: 'آماده همکاری در پروژه‌های وب و نرم‌افزار',
-        hero_title: 'وب‌سایت و فروشگاه اینترنتی می‌سازم که روی موبایل سریع، شفاف و آماده فروش است.',
-        hero_lead: 'من محمدحسین صبور هستم؛ طراح رابط کاربری و توسعه‌دهنده وب با تجربه قالب‌های اختصاصی، وردپرس، ابزارهای هوش مصنوعی و پروژه‌های بین‌المللی در Freelancer.com.',
+        hero_status: 'رزومه شخصی · همکاری با یک تیم حرفه‌ای برنامه‌نویسی',
+        hero_title: 'ایده‌های کسب‌وکار را به محصولات دیجیتال واقعی، سریع و ماندگار تبدیل می‌کنیم.',
+        hero_lead: 'من محمدحسین صبور هستم؛ برنامه‌نویس، طراح رابط کاربری و عضو یک تیم حرفه‌ای نرم‌افزار. از وب‌سایت و فروشگاه اختصاصی تا ابزارهای هوش مصنوعی، نرم‌افزار ویندوز و تدوین ویدیو برای رشد کسب‌وکارها.',
         hero_cta_work: 'دیدن نمونه‌کارها',
         hero_cta_wa: 'پیام در واتساپ',
         spirit_hint: 'همراه یخی بالا با اسکرول در صفحه حرکت می‌کند؛ رویش بزنید.',
@@ -45,9 +45,9 @@ const i18n = {
         cta_view_docs: 'مشاهده مستندات',
         cta_full_image: 'دیدن کل صفحه',
 
-        w_bakhtiari_meta: 'فروشگاه لوازم خانگی · قالب اختصاصی از صفر',
+        w_bakhtiari_meta: 'طراحی و قالب اختصاصی · کدنویسی‌شده از صفر',
         w_bakhtiari_title: 'بختیاری کالا',
-        w_bakhtiari_desc: 'قالب فروشگاهی اختصاصی کدنویسی‌شده از صفر با دسته‌بندی روشن و مسیر خرید ساده روی موبایل. پروژه کامل شده و فعلاً در مرحله دمو پیش از لانچ رسمی قرار دارد.',
+        w_bakhtiari_desc: 'طراحی و پیاده‌سازی کامل فروشگاه لوازم خانگی با قالب اختصاصی کدنویسی‌شده از صفر (بدون قالب آماده). پروژه کامل شده و فعلاً در مرحله دمو پیش از لانچ رسمی است.',
 
         w_gvest_meta: 'پلتفرم طلای آب‌شده · طراحی UI و المنتور',
         w_gvest_title: 'جی وست (Gvest Gold)',
@@ -63,7 +63,7 @@ const i18n = {
 
         pousta_status: 'آفلاین · پیش‌لانچ · فقط تصویر',
         pousta_title: 'پوستا: فروشگاه اختصاصی یک کلینیک زیبایی',
-        pousta_desc: 'یک فروشگاه کامل لوازم مراقبت پوستی برای کلینیک زیبایی یک خانم دکتر که تماماً توسط تیم خودمان و از صفر طراحی و پیاده‌سازی شده است. این پروژه فعلاً روی محیط آفلاین قرار دارد و لینک عمومی ندارد.',
+        pousta_desc: 'فروشگاه کامل لوازم مراقبت پوستی برای کلینیک زیبایی یک خانم دکتر که هم طراحی و هم قالب آن کاملاً اختصاصی و با کدنویسی از صفر توسط تیم ما ساخته شده است. پروژه فعلاً آفلاین است و لینک عمومی ندارد.',
         pousta_f1: 'قالب اختصاصی وردپرس و ووکامرس از صفر برای کلینیک زیبایی',
         pousta_f2: 'چت پشتیبان آنلاین هوشمند مصنوعی برای راهنمایی خریداران',
         pousta_f3: 'تولید خودکار محتوا و معرفی محصول با هوش مصنوعی',
@@ -71,18 +71,18 @@ const i18n = {
         pousta_cta_img: 'مشاهده تصویر کامل صفحه',
 
         feat_section_title: 'تجربه بین‌المللی و پروژه شاخص',
-        feat_section_desc: 'یک سال فعالیت پیوسته در Freelancer.com به‌عنوان برنامه‌نویس، ادیتور و موشن‌گرافیست با پروژه‌های دلاری.',
+        feat_section_desc: 'یک سال فعالیت پیوسته در Freelancer.com روی چندین اکانت: تحویل چندین سایت، چند نرم‌افزار تحت ویندوز و تعداد زیادی ویدیوی تدوین‌شده و موشن‌گرافی.',
         feat_tag_1: 'Freelancer.com',
-        feat_tag_2: 'C# · Accessibility',
+        feat_tag_2: 'وب · ویندوز · ویدیو · C#',
         feat_tag_3: 'سال جاری',
-        feat_title: 'رفع باگ سامانه رأی‌گیری صوتی نابینایان (پروژه دولت فدرال آمریکا)',
-        feat_desc: 'یکی از برجسته‌ترین پروژه‌های من در سال جاری، همکاری روی یک نرم‌افزار سی‌شارپ (C#) مرتبط با دولت فدرال آمریکا برای رأی‌دهندگان نابینا بود. این سیستم با راهنمایی صوتی و تنها دو کلیک موس به افراد نابینا کمک می‌کرد رأی خود را مستقل ثبت کنند؛ باگ‌های فنی نرم‌افزار بررسی، برطرف و نسخه سالم به کارفرما تحویل داده شد.',
-        feat_s1_n: '۱ سال',
-        feat_s1_l: 'درآمد دلاری در Freelancer.com',
-        feat_s2_n: '۲ کلیک',
-        feat_s2_l: 'رأی‌گیری صوتی دسترس‌پذیر',
-        feat_s3_n: 'چند اکانت',
-        feat_s3_l: 'کدنویسی، ادیت و موشن‌گرافی',
+        feat_title: 'نمونه شاخص: سامانه رأی‌گیری صوتی نابینایان (دولت فدرال آمریکا)',
+        feat_desc: 'در کنار ده‌ها پروژه وب، نرم‌افزار ویندوز و تدوین ویدیو، یکی از برجسته‌ترین کارهای امسال من رفع باگ و تحویل یک نرم‌افزار سی‌شارپ (C#) مرتبط با دولت فدرال آمریکا بود که با راهنمای صوتی و فقط دو کلیک موس به رأی‌دهندگان نابینا کمک می‌کرد رأی خود را مستقل ثبت کنند.',
+        feat_s1_n: 'چندین سایت',
+        feat_s1_l: 'طراحی، توسعه و رفع باگ',
+        feat_s2_n: 'ویندوز و C#',
+        feat_s2_l: 'شامل پروژه رأی‌دهی ۲ کلیکی',
+        feat_s3_n: 'ویدیو و موشن',
+        feat_s3_l: 'تدوین ده‌ها پروژه دلاری',
 
         ai_title: 'افزونه‌های هوش مصنوعی و پروژه‌های وب',
         ai_desc: 'ابزارهایی که برای پاسخ‌گویی سریع‌تر، تولید محتوای سئو و کاهش کار تکراری در سایت‌های وردپرسی ساخته شده‌اند.',
@@ -121,7 +121,7 @@ const i18n = {
         exp_title: 'سوابق کاری و تحصیلات',
         exp1_date: '۱۴۰۴ تا اکنون',
         exp1_title: 'فریلنسر بین‌المللی در Freelancer.com — برنامه‌نویس، ادیتور و موشن‌گرافیست',
-        exp1_sub: 'یک سال کسب درآمد دلاری با چند اکانت؛ شامل رفع باگ پروژه C# دولت فدرال آمریکا برای رأی‌دهی صوتی نابینایان با دو کلیک موس',
+        exp1_sub: 'یک سال پروژه‌های دلاری با چند اکانت: چندین وب‌سایت، چند برنامه تحت ویندوز، تدوین ویدیو و رفع باگ پروژه C# دولت فدرال آمریکا',
         exp2_date: '۱۴۰۳ تا اکنون',
         exp2_title: 'طراح و توسعه‌دهنده وب (فریلنسر تخصصی)',
         exp2_sub: 'فروشگاه‌های اینترنتی، قالب‌های اختصاصی وردپرس و فرانت‌اند',
@@ -191,9 +191,9 @@ const i18n = {
         nav_faq: 'FAQ',
         nav_contact_cta: 'Let’s talk',
 
-        hero_status: 'Open for e-commerce, UI/UX & engineering projects',
-        hero_title: 'I build websites and online stores that feel clear, fast, and ready to sell on phones.',
-        hero_lead: 'I’m MohamadHosein Sabour — a web developer and UI designer focused on custom WordPress themes, practical AI tools, and international Freelancer.com projects.',
+        hero_status: 'Personal portfolio · Part of a dedicated dev team',
+        hero_title: 'We turn business ideas into fast, reliable digital products built to last.',
+        hero_lead: 'I’m MohamadHosein Sabour — a developer, UI designer, and member of a professional software team helping businesses grow through custom websites, AI tools, Windows apps, and video production.',
         hero_cta_work: 'See selected work',
         hero_cta_wa: 'Message on WhatsApp',
         spirit_hint: 'The frosted 3D companion glides with your scroll — tap it.',
@@ -221,9 +221,9 @@ const i18n = {
         cta_view_docs: 'Open docs',
         cta_full_image: 'Full preview',
 
-        w_bakhtiari_meta: 'Home Appliances Store · Custom Theme',
+        w_bakhtiari_meta: 'Custom design & theme · Coded from scratch',
         w_bakhtiari_title: 'Bakhtiari Kala',
-        w_bakhtiari_desc: 'Custom-coded home appliances storefront built from scratch with clear category browsing and a simple mobile purchase flow. Complete and currently live in demo stage ahead of launch.',
+        w_bakhtiari_desc: 'Full custom design and theme coded from scratch (no ready-made template) for a home appliances store. Complete and currently running in demo stage ahead of launch.',
 
         w_gvest_meta: 'Melted Gold Platform · UI & Elementor',
         w_gvest_title: 'Gvest Gold',
@@ -239,7 +239,7 @@ const i18n = {
 
         pousta_status: 'Offline · Pre-launch · Image only',
         pousta_title: 'Poosta: Custom store for a beauty clinic',
-        pousta_desc: 'A skincare e-commerce store built from scratch by our team for a doctor-led beauty clinic. It is still running offline ahead of launch, so only full-page visual previews are shown.',
+        pousta_desc: 'A complete skincare store for a doctor-led beauty clinic — both design and theme custom-coded from scratch by our team. Currently offline ahead of launch (image preview only).',
         pousta_f1: 'Custom WordPress & WooCommerce theme built from scratch',
         pousta_f2: 'AI online support chat assistant to guide shoppers',
         pousta_f3: 'Automated AI content & product description generator',
@@ -247,18 +247,18 @@ const i18n = {
         pousta_cta_img: 'Open full-page preview',
 
         feat_section_title: 'Global freelancing & standout project',
-        feat_section_desc: 'One year working continuously on Freelancer.com as a developer, video editor, and motion designer on USD-paid contracts.',
+        feat_section_desc: 'One continuous year on Freelancer.com across multiple accounts: delivering several websites, Windows desktop apps, and numerous edited videos and motion graphics.',
         feat_tag_1: 'Freelancer.com',
-        feat_tag_2: 'C# · Accessibility',
+        feat_tag_2: 'Web · Windows · Video · C#',
         feat_tag_3: 'This year',
-        feat_title: 'Debugging a voice-guided voting app for blind voters (U.S. federal project)',
-        feat_desc: 'One of my standout projects this year involved fixing technical bugs in a C# software system built for a U.S. federal accessibility initiative, helping blind voters cast ballots independently using voice guidance and just two mouse clicks. Delivered bug-free to the client.',
-        feat_s1_n: '1 year',
-        feat_s1_l: 'USD contracts on Freelancer.com',
-        feat_s2_n: '2 clicks',
-        feat_s2_l: 'Accessible voice-guided voting',
-        feat_s3_n: 'Multi-account',
-        feat_s3_l: 'Coding, editing & motion graphics',
+        feat_title: 'Highlight: Voice-guided blind-voter app (U.S. federal project)',
+        feat_desc: 'Alongside numerous websites, Windows applications, and video edits, one standout highlight this year was debugging and delivering a C# software project tied to a U.S. federal initiative — helping blind voters cast ballots independently via voice prompts and just two mouse clicks.',
+        feat_s1_n: 'Websites',
+        feat_s1_l: 'Multiple builds & fixes',
+        feat_s2_n: 'Windows & C#',
+        feat_s2_l: 'Includes 2-click voting app',
+        feat_s3_n: 'Video & Motion',
+        feat_s3_l: 'Dozens of edited deliveries',
 
         ai_title: 'AI plugins & web builds',
         ai_desc: 'WordPress tools created to answer customer questions faster, draft SEO content, and remove repetitive manual work.',
@@ -297,7 +297,7 @@ const i18n = {
         exp_title: 'Experience & Education',
         exp1_date: '2025 – Present',
         exp1_title: 'International Freelancer on Freelancer.com — Developer, Editor & Motion Designer',
-        exp1_sub: '1 year of monetized USD contracts across multiple accounts, including debugging a C# U.S. federal voice-guided blind-voter app',
+        exp1_sub: '1 year of monetized USD contracts across multiple accounts: websites, Windows apps, video editing, and debugging a C# U.S. federal blind-voter app',
         exp2_date: '2024 – Present',
         exp2_title: 'Web Designer & Developer (Freelance)',
         exp2_sub: 'E-commerce storefronts, custom WordPress themes, and front-end engineering',
@@ -539,30 +539,35 @@ function initScrollSpy() {
     const bar = document.getElementById('scroll-progress');
     if (!sections.length) return;
 
+    let spyTimer = null;
     const onScroll = () => {
         const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         if (bar) bar.style.width = `${Math.min(100, (window.scrollY / docH) * 100)}%`;
 
-        const focusY = window.innerHeight * 0.36;
-        let winner = sections[0];
-        let bestDist = Infinity;
-        for (const sec of sections) {
-            const r = sec.getBoundingClientRect();
-            if (r.top <= focusY && r.bottom >= focusY) {
-                winner = sec;
-                break;
+        // Debounce section switch slightly so rapid mobile scrolling never flickers lanes!
+        clearTimeout(spyTimer);
+        spyTimer = setTimeout(() => {
+            const focusY = window.innerHeight * 0.36;
+            let winner = sections[0];
+            let bestDist = Infinity;
+            for (const sec of sections) {
+                const r = sec.getBoundingClientRect();
+                if (r.top <= focusY && r.bottom >= focusY) {
+                    winner = sec;
+                    break;
+                }
+                const dist = Math.min(Math.abs(r.top - focusY), Math.abs(r.bottom - focusY));
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    winner = sec;
+                }
             }
-            const dist = Math.min(Math.abs(r.top - focusY), Math.abs(r.bottom - focusY));
-            if (dist < bestDist) {
-                bestDist = dist;
-                winner = sec;
+            const key = winner.getAttribute('data-spirit-section');
+            if (key && document.body.getAttribute('data-active-section') !== key) {
+                document.body.setAttribute('data-active-section', key);
+                companion?.setActiveSection(key);
             }
-        }
-        const key = winner.getAttribute('data-spirit-section');
-        if (key && document.body.getAttribute('data-active-section') !== key) {
-            document.body.setAttribute('data-active-section', key);
-            companion?.setActiveSection(key);
-        }
+        }, 120);
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -584,7 +589,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Defer Three.js + GLB load until right after first paint for instant load speed
     const boot3D = () => {
-        import('./companion-3d.js?v=2026.5')
+        import('./companion-3d.js?v=2026.6')
             .then(({ FrostedSpiritCompanion }) => {
                 companion = new FrostedSpiritCompanion({
                     canvasId: 'spirit-canvas',

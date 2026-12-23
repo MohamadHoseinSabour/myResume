@@ -1,11 +1,10 @@
 /* ==========================================================================
-   FROSTED-SPIRIT 3D COMPANION CONTROLLER (v3 — Zero-Jitter + S-Curve Flow)
-   - Critically-damped smoothing eliminates ALL scroll & mouse jitter
-   - Alternating S-curve choreography across sections (left/right/center)
-     instead of parking repetitively at top-left
-   - Cached section offsets (recomputed only on resize, never per-frame DOM thrash)
-   - True YXZ atan2 gaze relative to companion's own live screen center
-   - Glacier ice-blue material harmony matching Frosted-Spirit.glb
+   FROSTED-SPIRIT 3D COMPANION CONTROLLER (v4 — Zero-Wobble Monotonic Ease)
+   - Pure monotonic exponential smoothing (mathematically zero overshoot/shake)
+   - Touch pointer filtering: mobile scroll swipes NEVER hijack 3D gaze
+   - Deadzone locking once settled so docked icon sits rock-solid still
+   - Ignores mobile URL-bar height-only resize jitter
+   - Alternating smooth S-curve waypoints across sections (no mid-section snap)
    ========================================================================== */
 
 import * as THREE from 'three';
@@ -18,42 +17,37 @@ const SECTION_TIPS = {
     fa: {
         hero: 'سلام! اسکرول کن تا باهم بگردیم.',
         work: 'روی هر پروژه بزن تا نمای کاملش باز شه.',
-        spotlight: 'پوستا هنوز آفلاینه؛ فقط تصویرش اینجاست.',
-        featured: 'یکی از حساس‌ترین پروژه‌های امسال!',
+        spotlight: 'پوستا قالب اختصاصی از صفره؛ فعلاً آفلاینه.',
+        featured: 'یکی از ده‌ها پروژه بین‌المللی امسال!',
         ai: 'ابزارهای هوشمند برای حذف کارهای تکراری.',
-        services: 'تمرکز روی سرعت، وضوح و نتیجه واقعی.',
+        services: 'تمرکز ما: رشد کسب‌وکار با فناوری واقعی.',
         process: '۴ قدم ساده و شفاف تا تحویل.',
-        experience: 'ترکیب مهندسی برق، وب و پروژه‌های بین‌المللی.',
+        experience: 'ترکیب مهندسی برق، وب و نرم‌افزار.',
         faq: 'جواب سوال‌های رایج اینجاست.',
         contact: 'بیا پروژه بعدی رو با هم بسازیم.'
     },
     en: {
         hero: 'Hi! Scroll and I’ll travel with you.',
         work: 'Tap any project for a full-page preview.',
-        spotlight: 'Poosta is offline — image preview only.',
-        featured: 'One of this year’s standout engineering fixes.',
-        ai: 'Smart tools that cut repetitive manual work.',
-        services: 'Focused on speed, clarity, and outcomes.',
+        spotlight: 'Poosta is custom-coded from scratch (offline).',
+        featured: 'Just one highlight among many global projects.',
+        ai: 'Smart tools built to cut manual work.',
+        services: 'Helping businesses grow with real tech.',
         process: 'Four clear steps from brief to delivery.',
-        experience: 'Electrical engineering, web, and global freelancing.',
+        experience: 'Electrical engineering, web, and software.',
         faq: 'Quick answers before we start.',
         contact: 'Let’s build your next project.'
     }
 };
 
-// Natural soft limits so extreme cursor angles never look strained or flipped
-const MAX_YAW = 0.44;   // ~25°
-const MAX_PITCH = 0.26; // ~15°
+const MAX_YAW = 0.42;   // ~24° natural horizontal limit
+const MAX_PITCH = 0.24; // ~14° natural vertical limit
 
-/* Smooth critically-damped 1D spring step (frame-rate independent, zero jitter) */
-function damp(current, target, smoothTime, dt, state, key) {
-    const omega = 2 / Math.max(0.02, smoothTime);
-    const x = omega * dt;
-    const exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
-    let change = current - target;
-    const temp = (state[key] + omega * change) * dt;
-    state[key] = (state[key] - omega * temp) * exp;
-    return target + (change + temp) * exp;
+/* Pure monotonic exponential approach — NEVER overshoots, oscillates, or shakes */
+function approach(current, target, rate, dt, epsilon = 0.0005) {
+    const diff = target - current;
+    if (Math.abs(diff) <= epsilon) return target;
+    return current + diff * (1 - Math.exp(-rate * dt));
 }
 
 export class FrostedSpiritCompanion {
@@ -67,22 +61,22 @@ export class FrostedSpiritCompanion {
         this.activeSection = document.body.getAttribute('data-active-section') || 'hero';
         this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Smoothed pointer coordinates (eliminates jitter from sudden mouse flicks)
-        this.rawPointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5, lastMoveAt: 0 };
-        this.smoothPointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
-        this.vel = { x: 0, y: 0, size: 0, yaw: 0, pitch: 0, roll: 0, px: 0, py: 0 };
+        // Track ONLY real mouse pointers so mobile scroll swipes never shake gaze
+        this.mousePointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5, lastMoveAt: 0 };
+        this.smoothMouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
 
-        // Current & target screen poses
-        this.current = { x: window.innerWidth * 0.5, y: 185, size: 175, yaw: 0, pitch: 0, roll: 0 };
-        this.targetPos = { x: window.innerWidth * 0.5, y: 185, size: 175, roll: 0 };
+        this.current = { x: window.innerWidth * 0.5, y: 170, size: 170, yaw: 0, pitch: 0, roll: 0 };
+        this.targetPos = { x: window.innerWidth * 0.5, y: 170, size: 170, roll: 0 };
 
-        // Cached section document offsets (prevents getBoundingClientRect scroll stutter!)
+        this.lastWidth = window.innerWidth;
+        this.lastHeight = window.innerHeight;
         this.sectionMetrics = {};
         this.scrollY = window.scrollY;
         this.smoothScrollY = window.scrollY;
 
-        this.bounce = 0;
-        this.bounceVel = 0;
+        // Tap-only gentle vertical hop
+        this.hopT = 0;
+        this.isHopping = false;
         this.bubbleTimer = null;
 
         // Eye blink state
@@ -138,7 +132,6 @@ export class FrostedSpiritCompanion {
         this.scene.environment = this.envTex;
         pmrem.dispose();
 
-        // Crisp glacier studio lighting matching blue theme & frosted glass material
         const hemi = new THREE.HemisphereLight(0xf6fbff, 0x1360b2, 1.2);
         this.scene.add(hemi);
 
@@ -150,12 +143,10 @@ export class FrostedSpiritCompanion {
         rimLight.position.set(-5, -1, 3);
         this.scene.add(rimLight);
 
-        // YXZ order: clean horizontal yaw first, THEN local vertical pitch
         this.rig = new THREE.Group();
         this.rig.rotation.order = 'YXZ';
         this.scene.add(this.rig);
 
-        // Frosted ice ring
         const ringGeo = new THREE.TorusGeometry(0.96, 0.019, 14, 60);
         const ringMat = new THREE.MeshBasicMaterial({
             color: 0x1d94fa,
@@ -166,7 +157,6 @@ export class FrostedSpiritCompanion {
         this.haloMesh.position.set(0, -0.02, -0.45);
         this.rig.add(this.haloMesh);
 
-        // Orbiting glacier blue pearl
         const dotGeo = new THREE.SphereGeometry(0.064, 14, 14);
         const dotMat = new THREE.MeshStandardMaterial({
             color: 0x1360b2,
@@ -272,16 +262,17 @@ export class FrostedSpiritCompanion {
         window.addEventListener('resize', () => {
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => {
+                const nw = window.innerWidth;
+                const nh = window.innerHeight;
+                // Ignore mobile browser URL-bar height-only changes that cause scroll jitter!
+                if (Math.abs(nw - this.lastWidth) <= 2 && Math.abs(nh - this.lastHeight) < 140) {
+                    return;
+                }
+                this.lastWidth = nw;
+                this.lastHeight = nh;
                 this.onResize();
-                this.measureSections();
-            }, 80);
+            }, 120);
         }, { passive: true });
-
-        // Re-measure when images/accordions change document height
-        if ('ResizeObserver' in window) {
-            const ro = new ResizeObserver(() => this.measureSections());
-            ro.observe(document.body);
-        }
 
         window.addEventListener('scroll', () => {
             this.scrollY = window.scrollY;
@@ -295,17 +286,12 @@ export class FrostedSpiritCompanion {
             }
         });
 
-        // Smooth pointer tracking (zero twitch on sudden flicks)
+        // Strictly ignore touch pointers so scrolling on mobile never whips the gaze around!
         window.addEventListener('pointermove', (e) => {
-            this.rawPointer.x = e.clientX;
-            this.rawPointer.y = e.clientY;
-            this.rawPointer.lastMoveAt = performance.now();
-        }, { passive: true });
-
-        window.addEventListener('pointerdown', (e) => {
-            this.rawPointer.x = e.clientX;
-            this.rawPointer.y = e.clientY;
-            this.rawPointer.lastMoveAt = performance.now();
+            if (e.pointerType !== 'mouse') return;
+            this.mousePointer.x = e.clientX;
+            this.mousePointer.y = e.clientY;
+            this.mousePointer.lastMoveAt = performance.now();
         }, { passive: true });
 
         this.canvas.addEventListener('webglcontextlost', (e) => {
@@ -332,13 +318,13 @@ export class FrostedSpiritCompanion {
     setActiveSection(sectionKey) {
         if (this.activeSection === sectionKey) return;
         this.activeSection = sectionKey;
-        this.bounceVel = sectionKey === 'contact' ? 0.12 : 0.06;
         this.triggerBlink(sectionKey === 'contact' || sectionKey === 'featured');
         this.updateTargetPose();
     }
 
     onTap() {
-        this.bounceVel = 0.2;
+        this.isHopping = true;
+        this.hopT = 0;
         this.triggerBlink(true);
         const lang = this.getLang();
         const tips = SECTION_TIPS[lang] || SECTION_TIPS.fa;
@@ -359,8 +345,8 @@ export class FrostedSpiritCompanion {
         this.doubleBlink = double;
     }
 
-    /* Alternating S-curve choreography: LEFT -> RIGHT -> LEFT -> RIGHT -> CENTER!
-       Every coordinate uses smooth cached offsets so scrolling NEVER causes jitter. */
+    /* Stable alternating S-curve choreography:
+       Zero mid-section lane flipping, safe margins matching header padding. */
     updateTargetPose() {
         const w = window.innerWidth;
         const h = window.innerHeight;
@@ -369,14 +355,12 @@ export class FrostedSpiritCompanion {
 
         const leftLaneX = isDesktop ? Math.max(76, w * 0.065) : 40;
         const rightLaneX = isDesktop ? Math.min(w - 76, w * 0.935) : w - 40;
-
-        // Helper for semantic start/end lane swapping smoothly on RTL/LTR
         const startLane = isRtl ? rightLaneX : leftLaneX;
         const endLane = isRtl ? leftLaneX : rightLaneX;
 
         let x = endLane;
-        let y = isDesktop ? h * 0.44 : 108;
-        let size = isDesktop ? 132 : 66;
+        let y = isDesktop ? h * 0.44 : 112;
+        let size = isDesktop ? 130 : 62;
         let roll = 0;
 
         switch (this.activeSection) {
@@ -387,69 +371,64 @@ export class FrostedSpiritCompanion {
                     if (topInView + st.height > 70) {
                         x = st.left + st.width * 0.5;
                         y = Math.max(122, Math.min(h * 0.56, topInView + st.height * 0.48));
-                        size = isDesktop ? Math.min(266, st.height * 0.74) : Math.min(186, st.height * 0.8);
+                        size = isDesktop ? Math.min(266, st.height * 0.74) : Math.min(176, st.height * 0.8);
                     }
                 }
                 break;
             }
             case 'work':
                 x = endLane;
-                y = isDesktop ? h * 0.42 : 104;
-                size = isDesktop ? 132 : 62;
-                roll = isRtl ? -0.04 : 0.04;
+                y = isDesktop ? h * 0.40 : 110;
+                size = isDesktop ? 130 : 60;
+                roll = isRtl ? -0.035 : 0.035;
                 break;
             case 'spotlight':
-                // Cross diagonally to the opposite side!
                 x = startLane;
-                y = isDesktop ? h * 0.48 : 106;
-                size = isDesktop ? 140 : 64;
-                roll = isRtl ? 0.05 : -0.05;
+                y = isDesktop ? h * 0.46 : 112;
+                size = isDesktop ? 138 : 62;
+                roll = isRtl ? 0.04 : -0.04;
                 break;
             case 'featured':
-                // Float cleanly in upper open margin beside section header (above card on desktop)
                 x = endLane;
-                y = isDesktop ? h * 0.24 : 102;
+                y = isDesktop ? h * 0.25 : 110;
                 size = isDesktop ? 116 : 60;
-                roll = isRtl ? -0.04 : 0.04;
+                roll = isRtl ? -0.035 : 0.035;
                 break;
             case 'ai':
                 x = startLane;
-                y = isDesktop ? h * 0.42 : 104;
-                size = isDesktop ? 126 : 62;
+                y = isDesktop ? h * 0.42 : 110;
+                size = isDesktop ? 124 : 60;
                 roll = isRtl ? 0.03 : -0.03;
                 break;
             case 'services':
                 x = endLane;
-                y = isDesktop ? h * 0.46 : 106;
-                size = isDesktop ? 128 : 62;
+                y = isDesktop ? h * 0.45 : 112;
+                size = isDesktop ? 126 : 60;
                 break;
             case 'process': {
-                // Smooth diagonal S-arc following vertical progress through 4 steps
                 const pm = this.sectionMetrics.process;
                 let t = 0.5;
                 if (pm) {
                     const topInView = pm.top - this.smoothScrollY;
-                    t = Math.max(0, Math.min(1, (-topInView + h * 0.32) / Math.max(1, pm.height)));
+                    t = Math.max(0, Math.min(1, (-topInView + h * 0.34) / Math.max(1, pm.height)));
                 }
-                const wave = Math.sin(t * Math.PI); // Smooth arc across lane
-                x = isDesktop
-                    ? (startLane + (endLane - startLane) * wave)
-                    : (t < 0.5 ? endLane : startLane);
-                y = isDesktop ? h * (0.28 + t * 0.40) : 104 + t * 36;
-                size = isDesktop ? 126 : 60;
-                roll = (t - 0.5) * (isRtl ? -0.08 : 0.08);
+                // Smooth gentle diagonal ride without sudden left/right snapping
+                x = isDesktop ? (endLane + (startLane - endLane) * t) : startLane;
+                y = isDesktop ? h * (0.28 + t * 0.38) : 112 + t * 28;
+                size = isDesktop ? 124 : 58;
+                roll = (t - 0.5) * (isRtl ? 0.06 : -0.06);
                 break;
             }
             case 'experience':
                 x = startLane;
-                y = isDesktop ? h * 0.46 : 106;
-                size = isDesktop ? 120 : 60;
+                y = isDesktop ? h * 0.44 : 110;
+                size = isDesktop ? 118 : 58;
                 break;
             case 'faq':
                 x = endLane;
-                y = isDesktop ? h * 0.44 : 106;
-                size = isDesktop ? 126 : 64;
-                roll = isRtl ? 0.11 : -0.11; // Curious tilt while listening
+                y = isDesktop ? h * 0.42 : 112;
+                size = isDesktop ? 124 : 60;
+                roll = isRtl ? 0.09 : -0.09;
                 break;
             case 'contact': {
                 const ct = this.sectionMetrics._contactStage;
@@ -457,8 +436,8 @@ export class FrostedSpiritCompanion {
                     const topInView = ct.top - this.smoothScrollY;
                     if (topInView < h && topInView + ct.height > 0) {
                         x = ct.left + ct.width * 0.5;
-                        y = Math.max(115, Math.min(h - 150, topInView + ct.height * 0.5));
-                        size = isDesktop ? Math.min(220, ct.height * 0.78) : Math.min(146, ct.height * 0.85);
+                        y = Math.max(122, Math.min(h - 150, topInView + ct.height * 0.5));
+                        size = isDesktop ? Math.min(220, ct.height * 0.78) : Math.min(144, ct.height * 0.85);
                     }
                 }
                 break;
@@ -472,27 +451,25 @@ export class FrostedSpiritCompanion {
         const w = window.innerWidth;
         const h = window.innerHeight;
         const now = performance.now();
-        const isPointerRecent = this.rawPointer.lastMoveAt > 0 && (now - this.rawPointer.lastMoveAt < 4500);
+        const hasMouse = this.mousePointer.lastMoveAt > 0 && (now - this.mousePointer.lastMoveAt < 5000);
 
         let lookX, lookY;
-        if (isPointerRecent) {
-            lookX = this.smoothPointer.x;
-            lookY = this.smoothPointer.y;
+        if (hasMouse) {
+            lookX = this.smoothMouse.x;
+            lookY = this.smoothMouse.y;
         } else if (this.activeSection === 'hero' || this.activeSection === 'contact') {
             lookX = this.current.x;
-            lookY = this.current.y + 30;
+            lookY = this.current.y + 24;
         } else {
-            // Gently gaze toward the reading center of the screen
+            // Calm reading-column gaze on mobile & idle desktop (zero twitch!)
             lookX = w * 0.5;
-            lookY = this.current.y + 80;
+            lookY = this.current.y + 85;
         }
 
-        // Exact vector from the companion's OWN live position to look target
         const dx = lookX - this.current.x;
         const dy = lookY - this.current.y;
-        const zDist = Math.max(520, Math.min(w, h) * 1.0);
+        const zDist = Math.max(540, Math.min(w, h) * 1.05);
 
-        // Three.js YXZ right-handed +Z-front exact angles
         const rawYaw = Math.atan2(dx, zDist);
         const rawPitch = Math.atan2(dy, Math.hypot(dx, zDist));
 
@@ -529,61 +506,64 @@ export class FrostedSpiritCompanion {
         }
         this.rafId = requestAnimationFrame(() => this.loop());
 
-        const dt = Math.min(this.clock.getDelta(), 0.04);
+        const dt = Math.min(this.clock.getDelta(), 0.05);
         const t = this.clock.elapsedTime;
 
-        // Low-pass filter scrollY so hero/contact/process glides silkily with ZERO bounce/shake
-        this.smoothScrollY += (this.scrollY - this.smoothScrollY) * (1 - Math.pow(0.0008, dt));
-
-        // Low-pass filter mouse coordinates so rapid flicks NEVER shake the head
-        this.smoothPointer.x = damp(this.smoothPointer.x, this.rawPointer.x, 0.14, dt, this.vel, 'px');
-        this.smoothPointer.y = damp(this.smoothPointer.y, this.rawPointer.y, 0.14, dt, this.vel, 'py');
+        // Monotonic smoothing — zero overshoot, zero ringing, zero wobble!
+        this.smoothScrollY = approach(this.smoothScrollY, this.scrollY, 9.5, dt, 0.25);
+        this.smoothMouse.x = approach(this.smoothMouse.x, this.mousePointer.x, 8.5, dt, 0.4);
+        this.smoothMouse.y = approach(this.smoothMouse.y, this.mousePointer.y, 8.5, dt, 0.4);
 
         if (this.activeSection === 'hero' || this.activeSection === 'contact' || this.activeSection === 'process') {
             this.updateTargetPose();
         }
 
-        // Critically-damped spring interpolation (ultra-smooth cinema motion)
-        const stPos = this.reducedMotion ? 0.06 : 0.20;
-        const stSize = this.reducedMotion ? 0.06 : 0.20;
-        const stLook = this.reducedMotion ? 0.05 : 0.16;
+        const posRate = this.reducedMotion ? 16 : 6.2;
+        const sizeRate = this.reducedMotion ? 16 : 6.5;
+        const lookRate = this.reducedMotion ? 16 : 7.0;
 
-        this.current.x = damp(this.current.x, this.targetPos.x, stPos, dt, this.vel, 'x');
-        this.current.y = damp(this.current.y, this.targetPos.y, stPos, dt, this.vel, 'y');
-        this.current.size = damp(this.current.size, this.targetPos.size, stSize, dt, this.vel, 'size');
-        this.current.roll = damp(this.current.roll, this.targetPos.roll, 0.3, dt, this.vel, 'roll');
+        this.current.x = approach(this.current.x, this.targetPos.x, posRate, dt, 0.35);
+        this.current.y = approach(this.current.y, this.targetPos.y, posRate, dt, 0.35);
+        this.current.size = approach(this.current.size, this.targetPos.size, sizeRate, dt, 0.25);
+        this.current.roll = approach(this.current.roll, this.targetPos.roll, 5.5, dt, 0.001);
 
         const { yaw: targetYaw, pitch: targetPitch } = this.computeLookTarget();
-        this.current.yaw = damp(this.current.yaw, targetYaw, stLook, dt, this.vel, 'yaw');
-        this.current.pitch = damp(this.current.pitch, targetPitch, stLook, dt, this.vel, 'pitch');
+        this.current.yaw = approach(this.current.yaw, targetYaw, lookRate, dt, 0.001);
+        this.current.pitch = approach(this.current.pitch, targetPitch, lookRate, dt, 0.001);
 
-        // Gentle tap hop spring
-        this.bounceVel -= this.bounce * 88 * dt;
-        this.bounceVel *= Math.pow(0.04, dt);
-        this.bounce += this.bounceVel;
+        // Single clean tap hop arc (never oscillates)
+        let hopY = 0;
+        if (this.isHopping) {
+            this.hopT += dt * 3.8;
+            if (this.hopT >= Math.PI) {
+                this.isHopping = false;
+                hopY = 0;
+            } else {
+                hopY = Math.sin(this.hopT) * 0.22;
+            }
+        }
 
         const { x, y, vH } = this.screenToWorld(this.current.x, this.current.y);
-        const floatY = this.reducedMotion ? 0 : Math.sin(t * 1.65) * 0.055;
+        const floatY = this.reducedMotion ? 0 : Math.sin(t * 1.45) * 0.042;
         const unitScale = (this.current.size / window.innerHeight) * (vH / 1.55);
 
-        this.rig.position.set(x, y + (floatY + this.bounce) * unitScale, 0);
+        this.rig.position.set(x, y + (floatY + hopY) * unitScale, 0);
         this.rig.scale.setScalar(Math.max(0.01, unitScale));
 
-        // Clean YXZ rotation — NO raw scroll velocity injected into head pitch!
         this.rig.rotation.order = 'YXZ';
         this.rig.rotation.set(
             this.current.pitch,
             this.current.yaw,
-            this.current.roll + (this.reducedMotion ? 0 : Math.sin(t * 0.95) * 0.02)
+            this.current.roll + (this.reducedMotion ? 0 : Math.sin(t * 0.85) * 0.014)
         );
 
         if (this.haloMesh) {
-            this.haloMesh.rotation.z = t * 0.22;
-            this.haloMesh.rotation.x = Math.sin(t * 0.5) * 0.12;
+            this.haloMesh.rotation.z = t * 0.2;
+            this.haloMesh.rotation.x = Math.sin(t * 0.45) * 0.1;
         }
         if (this.satellite && !this.reducedMotion) {
-            const ang = t * 0.85;
-            this.satellite.position.set(Math.cos(ang) * 0.96, Math.sin(ang * 1.1) * 0.32, Math.sin(ang) * 0.72);
+            const ang = t * 0.82;
+            this.satellite.position.set(Math.cos(ang) * 0.96, Math.sin(ang * 1.1) * 0.3, Math.sin(ang) * 0.72);
         }
 
         if (!this.reducedMotion) {
@@ -591,11 +571,11 @@ export class FrostedSpiritCompanion {
         }
 
         if (this.hotspot) {
-            const hitSize = Math.max(60, Math.min(180, this.current.size));
-            this.hotspot.style.left = `${this.current.x}px`;
-            this.hotspot.style.top = `${this.current.y}px`;
-            this.hotspot.style.width = `${hitSize}px`;
-            this.hotspot.style.height = `${hitSize}px`;
+            const hitSize = Math.max(58, Math.min(180, this.current.size));
+            this.hotspot.style.left = `${Math.round(this.current.x)}px`;
+            this.hotspot.style.top = `${Math.round(this.current.y)}px`;
+            this.hotspot.style.width = `${Math.round(hitSize)}px`;
+            this.hotspot.style.height = `${Math.round(hitSize)}px`;
         }
 
         this.renderer.render(this.scene, this.camera);
@@ -606,8 +586,8 @@ export class FrostedSpiritCompanion {
         if (!this.isBlinking) {
             this.blinkTimer -= dt;
             if (this.blinkTimer <= 0) {
-                this.triggerBlink(Math.random() < 0.22);
-                this.blinkTimer = 3.0 + Math.random() * 2.8;
+                this.triggerBlink(Math.random() < 0.2);
+                this.blinkTimer = 3.2 + Math.random() * 2.8;
             }
             return;
         }

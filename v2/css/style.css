@@ -281,20 +281,38 @@ summary:focus-visible {
 }
 
 /* ==========================================================================
-   TOP BAR
+   FLOATING ISLAND TOP BAR (Rounded on all 4 sides)
    ========================================================================== */
 .topbar {
     position: sticky;
-    top: 0;
+    top: 10px;
     z-index: 50;
-    padding: 10px 14px;
-    background: rgba(244, 247, 251, 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(216, 227, 239, 0.82);
+    padding: 0 12px;
+    background: transparent;
+    border: none;
+    pointer-events: none;
 }
 
-/* Smooth glacier scroll progress bar */
+.topbar-inner {
+    position: relative;
+    max-width: 980px;
+    margin-inline: auto;
+    padding: 8px 10px 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(191, 208, 226, 0.85);
+    box-shadow: 0 10px 30px -16px rgba(20, 32, 41, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    overflow: hidden;
+    pointer-events: auto;
+}
+
+/* Smooth glacier scroll progress bar tucked neatly inside rounded pill */
 .scroll-progress {
     position: absolute;
     bottom: 0;
@@ -303,15 +321,6 @@ summary:focus-visible {
     width: 0%;
     background: linear-gradient(90deg, var(--accent) 0%, var(--frost-blue) 100%);
     transition: width 0.08s linear;
-}
-
-.topbar-inner {
-    max-width: 1080px;
-    margin-inline: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
 }
 
 .brand {
@@ -519,8 +528,8 @@ body.ltr .section-title {
    1. HERO
    ========================================================================== */
 .hero-section {
-    padding-top: 18px;
-    padding-bottom: 42px;
+    padding-top: 26px;
+    padding-bottom: 40px;
 }
 
 .hero-layout {
