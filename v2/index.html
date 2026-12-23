@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>محمدحسین صبور | طراحی و توسعه وب و فروشگاه اینترنتی (نسخه ۲)</title>
     <meta name="description" content="طراحی و توسعه فروشگاه‌های اینترنتی اختصاصی، لندینگ‌پیج‌های سریع و ابزارهای هوشمند وردپرسی — نسخه موبایل‌فرست روشن با همراه سه‌بعدی تعاملی.">
-    <meta name="theme-color" content="#F3F6F6">
+    <meta name="theme-color" content="#F4F7FB">
 
     <!-- Self-hosted Yekan Bakh font preload (zero external CDN latency) -->
     <link rel="preload" href="./fonts/YekanBakh-Regular.woff" as="font" type="font/woff" crossorigin>
     <link rel="preload" href="./fonts/YekanBakh-Bold.woff" as="font" type="font/woff" crossorigin>
 
-    <link rel="stylesheet" href="./css/style.css?v=2026.3">
+    <link rel="stylesheet" href="./css/style.css?v=2026.5">
 
     <!-- Local vendored Three.js (zero external CDN required for GitHub Pages / mobile reliability) -->
     <script type="importmap">
@@ -57,10 +57,11 @@
             </nav>
 
             <div class="topbar-actions">
-                <a href="../" class="chip-link" data-i18n="nav_v1">نسخه ۱</a>
+                <a href="#contact" class="chip-link accent-chip" data-i18n="nav_contact_cta">شروع گفتگو</a>
                 <button type="button" class="chip-btn" id="lang-toggle" aria-label="تغییر زبان">EN</button>
             </div>
         </div>
+        <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     </header>
 
     <main>
@@ -76,7 +77,7 @@
                 <div class="hero-copy">
                     <p class="availability-line">
                         <span class="dot-live" aria-hidden="true"></span>
-                        <span data-i18n="hero_status">آماده همکاری در پروژه‌های فروشگاهی و طراحی رابط کاربری</span>
+                        <span data-i18n="hero_status">آماده همکاری در پروژه‌های وب و نرم‌افزار</span>
                     </p>
 
                     <h1 class="hero-title" data-i18n="hero_title">
@@ -210,10 +211,12 @@
         <section id="spotlight-pousta" class="section spotlight-section" data-spirit-section="spotlight">
             <div class="wrap spotlight-layout">
                 <div class="spotlight-copy">
-                    <span class="status-inline offline" data-i18n="pousta_status">آفلاین · هنوز لانچ نشده · فقط پیش‌نمایش تصویری</span>
-                    <h2 class="section-title" data-i18n="pousta_title">پوستا: فروشگاه اختصاصی یک کلینیک زیبایی</h2>
+                    <div class="section-head with-spirit-start">
+                        <span class="status-inline offline" data-i18n="pousta_status">آفلاین · پیش‌لانچ · فقط تصویر</span>
+                        <h2 class="section-title" data-i18n="pousta_title">پوستا: فروشگاه اختصاصی یک کلینیک زیبایی</h2>
+                    </div>
                     <p class="section-desc" data-i18n="pousta_desc">
-                        یک فروشگاه کامل لوازم مراقبت پوستی که تماماً توسط تیم خودمان و از صفر طراحی و پیاده‌سازی شده است. این پروژه فعلاً روی محیط آفلاین قرار دارد و لینک عمومی ندارد.
+                        یک فروشگاه کامل لوازم مراقبت پوستی برای کلینیک زیبایی یک خانم دکتر که تماماً توسط تیم خودمان و از صفر طراحی و پیاده‌سازی شده است. این پروژه فعلاً روی محیط آفلاین قرار دارد و لینک عمومی ندارد.
                     </p>
 
                     <ul class="feature-list">
@@ -235,10 +238,46 @@
             </div>
         </section>
 
+        <!-- 3.5 FEATURED INTERNATIONAL ENGINEERING HIGHLIGHT -->
+        <section id="featured-global" class="section featured-section" data-spirit-section="featured">
+            <div class="wrap">
+                <div class="section-head with-spirit-pad">
+                    <h2 class="section-title" data-i18n="feat_section_title">تجربه بین‌المللی و پروژه شاخص</h2>
+                    <p class="section-desc" data-i18n="feat_section_desc">یک سال فعالیت پیوسته در Freelancer.com به‌عنوان برنامه‌نویس، ادیتور و موشن‌گرافیست با پروژه‌های دلاری.</p>
+                </div>
+
+                <article class="featured-card">
+                    <div class="featured-tags">
+                        <span class="tag-pill" data-i18n="feat_tag_1">Freelancer.com</span>
+                        <span class="tag-pill neutral" data-i18n="feat_tag_2">C# · Accessibility</span>
+                        <span class="tag-pill neutral" data-i18n="feat_tag_3">سال جاری</span>
+                    </div>
+                    <h3 class="work-title" data-i18n="feat_title">رفع باگ سامانه رأی‌گیری صوتی نابینایان (پروژه دولت فدرال آمریکا)</h3>
+                    <p class="work-text" data-i18n="feat_desc">
+                        یکی از برجسته‌ترین پروژه‌های من در سال جاری، همکاری روی یک نرم‌افزار سی‌شارپ (C#) مرتبط با دولت فدرال آمریکا برای رأی‌دهندگان نابینا بود. این سیستم با راهنمایی صوتی و تنها دو کلیک موس به افراد نابینا کمک می‌کرد رأی خود را مستقل ثبت کنند؛ باگ‌های فنی نرم‌افزار بررسی، برطرف و نسخه سالم به کارفرما تحویل داده شد.
+                    </p>
+                    <div class="featured-stats">
+                        <div class="f-stat">
+                            <strong data-i18n="feat_s1_n">۱ سال</strong>
+                            <span data-i18n="feat_s1_l">درآمد دلاری در Freelancer.com</span>
+                        </div>
+                        <div class="f-stat">
+                            <strong data-i18n="feat_s2_n">۲ کلیک</strong>
+                            <span data-i18n="feat_s2_l">رأی‌گیری صوتی دسترس‌پذیر</span>
+                        </div>
+                        <div class="f-stat">
+                            <strong data-i18n="feat_s3_n">چند اکانت</strong>
+                            <span data-i18n="feat_s3_l">کدنویسی، ادیت و موشن‌گرافی</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <!-- 4. AI PLUGINS & INTERACTIVE BUILDS -->
         <section id="ai-builds" class="section ai-section" data-spirit-section="ai">
             <div class="wrap">
-                <div class="section-head with-spirit-pad">
+                <div class="section-head with-spirit-start">
                     <h2 class="section-title" data-i18n="ai_title">افزونه‌های هوش مصنوعی و پروژه‌های وب</h2>
                     <p class="section-desc" data-i18n="ai_desc">ابزارهایی که برای پاسخ‌گویی سریع‌تر، تولید محتوای سئو و کاهش کار تکراری در سایت‌های وردپرسی ساخته شده‌اند.</p>
                 </div>
@@ -275,16 +314,15 @@
                     </article>
 
                     <article class="compact-card">
-                        <button type="button" class="compact-thumb btn-lightbox" data-img="../assets/images/myresume.webp" data-title-key="w_resume_title" aria-label="پیش‌نمایش رزومه نسخه ۱">
-                            <img src="../assets/images/thumbs/myresume.webp" alt="رزومه شخصی نسخه ۱" width="760" height="547" loading="lazy" decoding="async">
+                        <button type="button" class="compact-thumb btn-lightbox" data-img="../assets/images/myresume.webp" data-title-key="w_resume_title" aria-label="پیش‌نمایش آرشیو پورتفولیو">
+                            <img src="../assets/images/thumbs/myresume.webp" alt="آرشیو پورتفولیو" width="760" height="547" loading="lazy" decoding="async">
                         </button>
                         <div class="compact-body">
-                            <p class="work-meta" data-i18n="w_resume_meta">پورتفولیو دوزبانه · نسخه اول</p>
-                            <h3 class="work-title" data-i18n="w_resume_title">رزومه آنلاین (نسخه تاریک)</h3>
-                            <p class="work-text" data-i18n="w_resume_desc">نسخه اول همین رزومه با طراحی تاریک گلس‌مورفیسم و پشتیبانی کامل فارسی و انگلیسی.</p>
+                            <p class="work-meta" data-i18n="w_resume_meta">پورتفولیو دوزبانه · طراحی اختصاصی</p>
+                            <h3 class="work-title" data-i18n="w_resume_title">پورتفولیوی تعاملی شخصی</h3>
+                            <p class="work-text" data-i18n="w_resume_desc">طراحی فرانت‌اند دوزبانه با چیدمان Bento، انیمیشن‌های اسکرول و پیش‌نمایش تمام‌صفحه نمونه‌کارها.</p>
                             <div class="work-actions">
-                                <a href="../" class="text-btn primary" data-i18n="cta_open_v1">باز کردن نسخه ۱</a>
-                                <button type="button" class="text-btn btn-lightbox" data-img="../assets/images/myresume.webp" data-title-key="w_resume_title" data-i18n="cta_full_image">دیدن کل صفحه</button>
+                                <button type="button" class="text-btn primary btn-lightbox" data-img="../assets/images/myresume.webp" data-title-key="w_resume_title" data-i18n="cta_full_image">دیدن کل صفحه</button>
                             </div>
                         </div>
                     </article>
@@ -357,7 +395,7 @@
         <!-- 7. EXPERIENCE & EDUCATION -->
         <section id="experience" class="section exp-section" data-spirit-section="experience">
             <div class="wrap">
-                <div class="section-head with-spirit-pad">
+                <div class="section-head with-spirit-start">
                     <h2 class="section-title" data-i18n="exp_title">سوابق کاری و تحصیلات</h2>
                 </div>
 
@@ -365,8 +403,8 @@
                     <div class="exp-row">
                         <span class="exp-date" data-i18n="exp1_date">۱۴۰۴ تا اکنون</span>
                         <div class="exp-info">
-                            <h3 data-i18n="exp1_title">فریلنسر بین‌المللی — طراحی سایت، برنامه‌نویسی و ادیت ویدیو</h3>
-                            <p data-i18n="exp1_sub">همکاری دورکاری در پروژه‌های وب و محتوای چندرسانه‌ای</p>
+                            <h3 data-i18n="exp1_title">فریلنسر بین‌المللی در Freelancer.com — برنامه‌نویس، ادیتور و موشن‌گرافیست</h3>
+                            <p data-i18n="exp1_sub">یک سال کسب درآمد دلاری با چند اکانت؛ شامل رفع باگ پروژه C# دولت فدرال آمریکا برای رأی‌دهی صوتی نابینایان با دو کلیک موس</p>
                         </div>
                     </div>
                     <div class="exp-row">
@@ -422,8 +460,16 @@
                         <p data-i18n="faq_3_a">بسته به نیاز و بودجه پروژه، هم قالب اختصاصی کدنویسی‌شده از صفر (مثل پوستا و بختیاری کالا) و هم پیاده‌سازی استاندارد با وردپرس و المنتور انجام می‌شود.</p>
                     </details>
                     <details class="faq-item">
-                        <summary data-i18n="faq_4_q">چرا برای «پوستا» لینک سایت نگذاشته‌اید؟</summary>
-                        <p data-i18n="faq_4_a">فروشگاه پوستا هنوز در مرحله آفلاین و پیش‌لانچ است و به‌صورت عمومی منتشر نشده؛ به همین دلیل فعلاً فقط پیش‌نمایش تصویری باکیفیت آن نمایش داده می‌شود.</p>
+                        <summary data-i18n="faq_4_q">پروژه‌های بین‌المللی و دلاری هم می‌پذیرید؟</summary>
+                        <p data-i18n="faq_4_a">بله. در یک سال گذشته در Freelancer.com هم در برنامه‌نویسی (از جمله سی‌شارپ و وب) و هم در ادیت و موشن‌گرافی با کارفرماهای بین‌المللی کار کرده‌ام.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary data-i18n="faq_5_q">چرا برای فروشگاه «پوستا» لینک سایت نگذاشته‌اید؟</summary>
+                        <p data-i18n="faq_5_a">پوستا فعلاً در محیط آفلاین و پیش از لانچ عمومی است؛ به همین دلیل فقط پیش‌نمایش تصویری باکیفیت آن قرار داده شده تا بعد از راه‌اندازی رسمی لینک فعال شود.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary data-i18n="faq_6_q">بعد از تحویل پروژه پشتیبانی هم دارید؟</summary>
+                        <p data-i18n="faq_6_a">بله. پس از تحویل، رفع باگ‌های مرتبط و راهنمای کار با پنل انجام می‌شود و برای توسعه یا تغییرات بعدی هم در کنار تیم شما می‌مانم.</p>
                     </details>
                 </div>
             </div>
@@ -464,10 +510,31 @@
                     </div>
 
                     <form class="wa-draft" id="wa-draft-form">
-                        <label for="wa-subject" data-i18n="draft_label">پیش‌نویس سریع پیام (در واتساپ باز می‌شود)</label>
-                        <input id="wa-subject" type="text" placeholder="مثلاً: طراحی فروشگاه اینترنتی لوازم خانگی">
-                        <textarea id="wa-body" rows="3" placeholder="توضیح کوتاه یا لینک سایت فعلی..."></textarea>
-                        <button type="submit" class="btn btn-primary" data-i18n="draft_btn">باز کردن پیش‌نویس در واتساپ</button>
+                        <span class="draft-group-lbl" data-i18n="draft_type_lbl">نوع پروژه را انتخاب کنید:</span>
+                        <div class="choice-chips" id="type-chips">
+                            <button type="button" class="choice-chip is-selected" data-val-fa="فروشگاه اینترنتی" data-val-en="Online Store" data-i18n="chip_shop">فروشگاه اینترنتی</button>
+                            <button type="button" class="choice-chip" data-val-fa="طراحی رابط کاربری (UI/UX)" data-val-en="UI/UX Design" data-i18n="chip_ui">طراحی UI/UX</button>
+                            <button type="button" class="choice-chip" data-val-fa="ابزار AI یا افزونه وردپرس" data-val-en="AI Tool / WP Plugin" data-i18n="chip_ai">ابزار AI / وردپرس</button>
+                            <button type="button" class="choice-chip" data-val-fa="برنامه‌نویسی / رفع باگ" data-val-en="Development / Bug Fix" data-i18n="chip_dev">برنامه‌نویسی / باگ</button>
+                            <button type="button" class="choice-chip" data-val-fa="ادیت و موشن‌گرافی" data-val-en="Video & Motion" data-i18n="chip_motion">موشن و ادیت</button>
+                        </div>
+
+                        <span class="draft-group-lbl" data-i18n="draft_stage_lbl">وضعیت فعلی:</span>
+                        <div class="choice-chips" id="stage-chips">
+                            <button type="button" class="choice-chip is-selected" data-val-fa="شروع از صفر" data-val-en="Starting from scratch" data-i18n="stage_new">شروع از صفر</button>
+                            <button type="button" class="choice-chip" data-val-fa="بازطراحی سایت فعلی" data-val-en="Redesign existing site" data-i18n="stage_redesign">بازطراحی سایت فعلی</button>
+                            <button type="button" class="choice-chip" data-val-fa="رفع باگ یا توسعه امکانات" data-val-en="Bug fix / Feature upgrade" data-i18n="stage_fix">رفع باگ / توسعه</button>
+                        </div>
+
+                        <label for="wa-body" data-i18n="draft_label">توضیح کوتاه یا لینک (اختیاری)</label>
+                        <textarea id="wa-body" rows="2" placeholder="مثلاً لینک سایت فعلی، زمان‌بندی یا جزئیات کوتاه..."></textarea>
+
+                        <div class="draft-preview" id="draft-preview" aria-live="polite"></div>
+
+                        <div class="draft-btn-row">
+                            <button type="submit" class="btn btn-primary" data-i18n="draft_btn">ارسال این پیام در واتساپ</button>
+                            <button type="button" class="btn btn-secondary" id="copy-draft-btn" data-i18n="draft_copy_btn">کپی متن برای تلگرام</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -479,8 +546,9 @@
         <div class="wrap footer-inner">
             <p data-i18n="footer_copy">© ۲۰۲۶ محمدحسین صبور — اهواز، ایران (دورکاری)</p>
             <div class="footer-links">
-                <a href="../" data-i18n="footer_v1">نسخه ۱ (تاریک)</a>
+                <a href="#work" data-i18n="nav_work">نمونه‌کارها</a>
                 <a href="#hero" data-i18n="footer_top">بازگشت به بالا</a>
+                <a href="../" data-i18n="footer_archive">آرشیو قبلی</a>
             </div>
         </div>
     </footer>
@@ -509,6 +577,6 @@
     <!-- Toast -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/app.js?v=2026.2"></script>
+    <script type="module" src="./js/app.js?v=2026.5"></script>
 </body>
 </html>

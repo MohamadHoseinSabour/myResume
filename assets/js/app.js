@@ -72,11 +72,11 @@ const translations = {
         edu1_date: "1402 - اکنون",
         exp4_date: "1401 - 1404",
         
-        exp1_title: "فریلنسر بین‌المللی (طراحی سایت، برنامه‌نویسی و ادیت ویدیو)",
-        exp1_company: "پروژه‌های بین‌المللی و آزادکاری",
-        exp1_d1: "طراحی و پیاده‌سازی وب‌سایت‌های مدرن و برنامه‌نویسی تخصصی وب برای پروژه‌های بین‌المللی.",
-        exp1_d2: "ادیت و تدوین حرفه‌ای ویدیو، تولید محتوای چندرسانه‌ای و تیزرهای تبلیغاتی با استانداردهای جهانی.",
-        exp1_d3: "ارائه خدمات تخصصی فرانت‌اند، بک‌اند و طراحی دیجیتال به صورت دورکاری.",
+        exp1_title: "فریلنسر بین‌المللی در Freelancer.com (برنامه‌نویس، ادیتور و موشن‌گرافیست)",
+        exp1_company: "پروژه‌های دلاری و بین‌المللی",
+        exp1_d1: "یک سال فعالیت پیوسته در وب‌سایت Freelancer.com به‌عنوان برنامه‌نویس، ادیتور و موشن‌گرافیست با درآمد دلاری از چندین اکانت.",
+        exp1_d2: "پروژه شاخص: رفع باگ و تحویل نرم‌افزار سی‌شارپ (C#) مرتبط با دولت فدرال آمریکا برای رأی‌دهندگان نابینا (راهنمای صوتی با فقط دو کلیک موس).",
+        exp1_d3: "ارائه خدمات تخصصی توسعه نرم‌افزار، طراحی وب و تولید محتوای ویدیویی به‌صورت دورکاری.",
         
         exp2_title: "طراح و توسعه‌دهنده وب (فریلنسر تخصصی)",
         exp2_company: "پروژه‌های آزادکاری و مستقل",
@@ -243,11 +243,11 @@ const translations = {
         edu1_date: "2023 - Present",
         exp4_date: "2022 - 2025",
 
-        exp1_title: "International Freelancer (Web Design, Programming & Video Editing)",
-        exp1_company: "International & Remote Freelance Projects",
-        exp1_d1: "Modern web design and specialized programming (frontend & backend) for international clients.",
-        exp1_d2: "Professional video editing, multimedia content creation, and high-quality video production.",
-        exp1_d3: "Delivering remote digital services and managing end-to-end freelance contracts globally.",
+        exp1_title: "International Freelancer on Freelancer.com (Developer, Editor & Motion Designer)",
+        exp1_company: "USD & International Contracts",
+        exp1_d1: "1 year of continuous monetized USD work on Freelancer.com across multiple accounts as a developer, video editor, and motion designer.",
+        exp1_d2: "Highlight project: debugged and delivered a C# voice-guided accessibility voting application for blind voters tied to a U.S. federal initiative (two-click voting flow).",
+        exp1_d3: "Delivering remote software development, web design, and motion graphics globally.",
         
         exp2_title: "Web Designer & Developer (Specialized Freelancer)",
         exp2_company: "Freelance & Independent Projects",

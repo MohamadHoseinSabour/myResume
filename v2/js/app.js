@@ -1,7 +1,9 @@
 /* ==========================================================================
-   V2 APP CONTROLLER — Bilingual FA/EN, Filters, Lightbox, 3D Scroll Spy,
-   Direct WhatsApp Draft Builder, Copy Toast
-   Deferred Three.js import keeps first paint super fast on mobile.
+   V2 APP CONTROLLER (v3)
+   - Bilingual FA/EN dictionary with Freelancer.com & US Federal C# project
+   - Interactive chip-based Project Brief Builder with live preview + WhatsApp/Telegram actions
+   - Scroll progress bar + section spy feeding zero-jitter 3D companion
+   - Deferred Three.js dynamic import for instant first paint
    ========================================================================== */
 
 const i18n = {
@@ -11,24 +13,24 @@ const i18n = {
         nav_services: 'خدمات',
         nav_exp: 'سوابق',
         nav_faq: 'سوالات',
-        nav_v1: 'نسخه ۱',
+        nav_contact_cta: 'شروع گفتگو',
 
-        hero_status: 'آماده همکاری در پروژه‌های فروشگاهی و طراحی رابط کاربری',
+        hero_status: 'آماده همکاری در پروژه‌های وب و نرم‌افزار',
         hero_title: 'وب‌سایت و فروشگاه اینترنتی می‌سازم که روی موبایل سریع، شفاف و آماده فروش است.',
-        hero_lead: 'من محمدحسین صبور هستم؛ طراح رابط کاربری و توسعه‌دهنده وب با تمرکز بر قالب‌های اختصاصی، وردپرس و ابزارهای هوش مصنوعی کاربردی.',
+        hero_lead: 'من محمدحسین صبور هستم؛ طراح رابط کاربری و توسعه‌دهنده وب با تجربه قالب‌های اختصاصی، وردپرس، ابزارهای هوش مصنوعی و پروژه‌های بین‌المللی در Freelancer.com.',
         hero_cta_work: 'دیدن نمونه‌کارها',
         hero_cta_wa: 'پیام در واتساپ',
-        spirit_hint: 'همراه یخی بالا با اسکرول شما در صفحه حرکت می‌کند؛ رویش بزنید.',
+        spirit_hint: 'همراه یخی بالا با اسکرول در صفحه حرکت می‌کند؛ رویش بزنید.',
 
         proof_1_num: '+۳ سال',
         proof_1_lbl: 'تجربه طراحی وب و گرافیک',
         proof_2_num: '۸ پروژه',
-        proof_2_lbl: 'نمونه‌کار فعال، دمو و آفلاین',
-        proof_3_num: 'موبایل‌فرست',
-        proof_3_lbl: 'سرعت، خوانایی و مسیر خرید ساده',
+        proof_2_lbl: 'فروشگاهی، اختصاصی و هوش مصنوعی',
+        proof_3_num: '۱ سال',
+        proof_3_lbl: 'فریلنس دلاری در Freelancer.com',
 
         work_title: 'نمونه‌کارهای منتخب',
-        work_desc: 'فروشگاه‌های اینترنتی، پلتفرم‌های اختصاصی و افزونه‌های هوش مصنوعی. روی هر تصویر بزنید تا نمای کامل صفحه باز شود.',
+        work_desc: 'فروشگاه‌های اینترنتی، پلتفرم‌های اختصاصی و پروژه‌های واقعی. روی هر تصویر بزنید تا نمای کامل صفحه باز شود.',
         filter_all: 'همه',
         filter_shop: 'فروشگاهی',
         filter_ai: 'اختصاصی و AI',
@@ -41,16 +43,15 @@ const i18n = {
         cta_view_live: 'باز کردن سایت',
         cta_view_demo: 'باز کردن نسخه دمو',
         cta_view_docs: 'مشاهده مستندات',
-        cta_open_v1: 'باز کردن نسخه ۱',
         cta_full_image: 'دیدن کل صفحه',
 
         w_bakhtiari_meta: 'فروشگاه لوازم خانگی · قالب اختصاصی از صفر',
         w_bakhtiari_title: 'بختیاری کالا',
-        w_bakhtiari_desc: 'قالب فروشگاهی اختصاصی کدنویسی‌شده از صفر با چیدمان دسته‌بندی روشن و مسیر خرید ساده روی موبایل. پروژه کامل شده و فعلاً در مرحله دمو پیش از لانچ رسمی قرار دارد.',
+        w_bakhtiari_desc: 'قالب فروشگاهی اختصاصی کدنویسی‌شده از صفر با دسته‌بندی روشن و مسیر خرید ساده روی موبایل. پروژه کامل شده و فعلاً در مرحله دمو پیش از لانچ رسمی قرار دارد.',
 
         w_gvest_meta: 'پلتفرم طلای آب‌شده · طراحی UI و المنتور',
         w_gvest_title: 'جی وست (Gvest Gold)',
-        w_gvest_desc: 'همکاری به‌عنوان عضو تیم در طراحی رابط کاربری و زبان بصری، به‌همراه بخشی از پیاده‌سازی صفحات در وردپرس با المنتور؛ با تمرکز بر خوانایی قیمت‌ها و ایجاد حس اعتماد.',
+        w_gvest_desc: 'همکاری به‌عنوان عضو تیم در طراحی رابط کاربری و زبان بصری، به‌همراه بخشی از پیاده‌سازی صفحات در وردپرس با المنتور؛ با تمرکز بر خوانایی قیمت‌ها و حس اعتماد.',
 
         w_hosseiny_meta: 'فروشگاه لوازم خانگی و اقساطی',
         w_hosseiny_title: 'حسینی کالا',
@@ -60,7 +61,7 @@ const i18n = {
         w_nakhl_title: 'نخل مارکت',
         w_nakhl_desc: 'همکاری در تیم طراحی یکی از فروشگاه‌های مرجع کنسول، بازی و تجهیزات گیمینگ؛ خلق المان‌های بصری، بنرها و یکپارچگی صفحات پرمخاطب.',
 
-        pousta_status: 'آفلاین · هنوز لانچ نشده · فقط پیش‌نمایش تصویری',
+        pousta_status: 'آفلاین · پیش‌لانچ · فقط تصویر',
         pousta_title: 'پوستا: فروشگاه اختصاصی یک کلینیک زیبایی',
         pousta_desc: 'یک فروشگاه کامل لوازم مراقبت پوستی برای کلینیک زیبایی یک خانم دکتر که تماماً توسط تیم خودمان و از صفر طراحی و پیاده‌سازی شده است. این پروژه فعلاً روی محیط آفلاین قرار دارد و لینک عمومی ندارد.',
         pousta_f1: 'قالب اختصاصی وردپرس و ووکامرس از صفر برای کلینیک زیبایی',
@@ -68,6 +69,20 @@ const i18n = {
         pousta_f3: 'تولید خودکار محتوا و معرفی محصول با هوش مصنوعی',
         pousta_f4: 'اتصال مستقیم به ترب، ایمالز و باسلام',
         pousta_cta_img: 'مشاهده تصویر کامل صفحه',
+
+        feat_section_title: 'تجربه بین‌المللی و پروژه شاخص',
+        feat_section_desc: 'یک سال فعالیت پیوسته در Freelancer.com به‌عنوان برنامه‌نویس، ادیتور و موشن‌گرافیست با پروژه‌های دلاری.',
+        feat_tag_1: 'Freelancer.com',
+        feat_tag_2: 'C# · Accessibility',
+        feat_tag_3: 'سال جاری',
+        feat_title: 'رفع باگ سامانه رأی‌گیری صوتی نابینایان (پروژه دولت فدرال آمریکا)',
+        feat_desc: 'یکی از برجسته‌ترین پروژه‌های من در سال جاری، همکاری روی یک نرم‌افزار سی‌شارپ (C#) مرتبط با دولت فدرال آمریکا برای رأی‌دهندگان نابینا بود. این سیستم با راهنمایی صوتی و تنها دو کلیک موس به افراد نابینا کمک می‌کرد رأی خود را مستقل ثبت کنند؛ باگ‌های فنی نرم‌افزار بررسی، برطرف و نسخه سالم به کارفرما تحویل داده شد.',
+        feat_s1_n: '۱ سال',
+        feat_s1_l: 'درآمد دلاری در Freelancer.com',
+        feat_s2_n: '۲ کلیک',
+        feat_s2_l: 'رأی‌گیری صوتی دسترس‌پذیر',
+        feat_s3_n: 'چند اکانت',
+        feat_s3_l: 'کدنویسی، ادیت و موشن‌گرافی',
 
         ai_title: 'افزونه‌های هوش مصنوعی و پروژه‌های وب',
         ai_desc: 'ابزارهایی که برای پاسخ‌گویی سریع‌تر، تولید محتوای سئو و کاهش کار تکراری در سایت‌های وردپرسی ساخته شده‌اند.',
@@ -77,36 +92,36 @@ const i18n = {
         w_maghale_meta: 'افزونه تولید محتوای AI · فعال',
         w_maghale_title: 'مقاله‌نگار',
         w_maghale_desc: 'ساخت افزونه تولید خودکار مقالات سئو‌شده، متا دسکریپشن و توضیحات محصول در وردپرس همراه با صفحه معرفی اختصاصی.',
-        w_resume_meta: 'پورتفولیو دوزبانه · نسخه اول',
-        w_resume_title: 'رزومه آنلاین (نسخه تاریک)',
-        w_resume_desc: 'نسخه اول همین رزومه با طراحی تاریک گلس‌مورفیسم و پشتیبانی کامل فارسی و انگلیسی.',
+        w_resume_meta: 'پورتفولیو دوزبانه · طراحی اختصاصی',
+        w_resume_title: 'پورتفولیوی تعاملی شخصی',
+        w_resume_desc: 'طراحی فرانت‌اند دوزبانه با چیدمان Bento، انیمیشن‌های اسکرول و پیش‌نمایش تمام‌صفحه نمونه‌کارها.',
 
         srv_title: 'چه کمکی می‌توانم به کسب‌وکار شما بکنم؟',
-        srv_desc: 'تمرکز من فقط روی زیبایی ظاهری نیست؛ صفحه باید روی گوشی راحت خوانده شود و کاربر را بدون سردرگمی به اقدام برساند.',
+        srv_desc: 'تمرکز من فقط روی ظاهر زیبا نیست؛ خروجی باید روی گوشی سریع، خوانا و برای کاربر کاملاً روشن باشد.',
         srv_1_t: 'فروشگاه اینترنتی اختصاصی و وردپرسی',
-        srv_1_d: 'از قالب کدنویسی‌شده از صفر تا پیاده‌سازی حرفه‌ای با ووکامرس، دسته‌بندی شفاف و اتصال به ترب، ایمالز و باسلام.',
+        srv_1_d: 'از قالب کدنویسی‌شده از صفر تا ووکامرس حرفه‌ای با دسته‌بندی شفاف و اتصال به ترب، ایمالز و باسلام.',
         srv_2_t: 'طراحی رابط کاربری موبایل‌فرست (UI/UX)',
-        srv_2_d: 'طراحی در فیگما و تبدیل آن به صفحات تمیز و سریع که روی صفحه‌های کوچک گوشی عالی کار می‌کنند.',
-        srv_3_t: 'ابزارها و اتوماسیون هوش مصنوعی',
-        srv_3_d: 'راه‌اندازی چت پشتیبان هوشمند و ابزار تولید محتوا و محصول خودکار برای صرفه‌جویی در زمان تیم شما.',
-        srv_4_t: 'هویت بصری و گرافیک وب',
-        srv_4_d: 'طراحی بنرهای فروشگاهی، المان‌های گرافیکی هماهنگ با برند و ادیت ویدیوهای معرفی.',
+        srv_2_d: 'طراحی در فیگما و پیاده‌سازی تمیز و سریع برای نمایشگرهای موبایل و دسکتاپ.',
+        srv_3_t: 'ابزارهای AI و رفع باگ نرم‌افزاری',
+        srv_3_d: 'چت پشتیبان هوشمند، تولید خودکار محتوا و دیباگ نرم‌افزارهای وب و C#.',
+        srv_4_t: 'ادیت ویدیو، موشن‌گرافی و گرافیک وب',
+        srv_4_d: 'تولید بنرهای فروشگاهی، هویت بصری هماهنگ و تیزرهای تبلیغاتی با استاندارد بین‌المللی.',
 
-        proc_title: 'روند همکاری در ۴ گام ساده',
-        proc_desc: 'بدانید از پیام اول تا تحویل نهایی دقیقاً چه اتفاقی می‌افتد.',
-        proc_1_t: 'گفتگوی کوتاه و شناخت هدف',
-        proc_1_d: 'درباره مخاطب، نوع محصول، صفحات موردنیاز و وضعیت فعلی سایت صحبت می‌کنیم.',
-        proc_2_t: 'چیدمان و تایید ظاهر موبایل',
-        proc_2_d: 'قبل از کدنویسی نهایی، ساختار صفحه و حس بصری را روی موبایل هماهنگ می‌کنیم.',
-        proc_3_t: 'پیاده‌سازی و بررسی دقیق',
-        proc_3_d: 'کدنویسی تمیز، بهینه‌سازی تصاویر و تست واقعی روی اندازه‌های مختلف موبایل و دسکتاپ.',
-        proc_4_t: 'تحویل شفاف و همراهی بعدی',
-        proc_4_d: 'تحویل منظم پروژه همراه با راهنمای استفاده و امکان ادامه همکاری برای توسعه بعدی.',
+        proc_title: 'روند همکاری در ۴ گام شفاف',
+        proc_desc: 'از اولین پیام تا تحویل نهایی دقیقاً می‌دانید پروژه در چه مرحله‌ای است.',
+        proc_1_t: 'گفتگوی کوتاه و نیازسنجی',
+        proc_1_d: 'هدف، مخاطب، محدودیت‌ها و اولویت‌های پروژه را در یک گفتگوی سریع مشخص می‌کنیم.',
+        proc_2_t: 'ساختار و تایید نمای موبایل',
+        proc_2_d: 'پیش از پیاده‌سازی نهایی، چیدمان و حس بصری روی گوشی بررسی و تایید می‌شود.',
+        proc_3_t: 'پیاده‌سازی، بهینه‌سازی و تست',
+        proc_3_d: 'کدنویسی استاندارد، سبک‌سازی تصاویر و بررسی دقیق روی موبایل و دسکتاپ.',
+        proc_4_t: 'تحویل منظم و پشتیبانی',
+        proc_4_d: 'تحویل نهایی همراه با راهنما، رفع باگ‌های مرتبط و امکان توسعه در مراحل بعدی.',
 
         exp_title: 'سوابق کاری و تحصیلات',
         exp1_date: '۱۴۰۴ تا اکنون',
-        exp1_title: 'فریلنسر بین‌المللی — طراحی سایت، برنامه‌نویسی و ادیت ویدیو',
-        exp1_sub: 'همکاری دورکاری در پروژه‌های وب و محتوای چندرسانه‌ای',
+        exp1_title: 'فریلنسر بین‌المللی در Freelancer.com — برنامه‌نویس، ادیتور و موشن‌گرافیست',
+        exp1_sub: 'یک سال کسب درآمد دلاری با چند اکانت؛ شامل رفع باگ پروژه C# دولت فدرال آمریکا برای رأی‌دهی صوتی نابینایان با دو کلیک موس',
         exp2_date: '۱۴۰۳ تا اکنون',
         exp2_title: 'طراح و توسعه‌دهنده وب (فریلنسر تخصصی)',
         exp2_sub: 'فروشگاه‌های اینترنتی، قالب‌های اختصاصی وردپرس و فرانت‌اند',
@@ -122,35 +137,51 @@ const i18n = {
 
         faq_title: 'سوالات متداول',
         faq_1_q: 'برای شروع همکاری چه چیزی باید بفرستم؟',
-        faq_1_a: 'کافی است در یک پیام کوتاه بگویید سایت یا فروشگاه برای چه کاری است، الان لینک دارید یا از صفر شروع می‌شود و اگر نمونه الهام‌بخش دارید بفرستید.',
+        faq_1_a: 'کافی است با دکمه‌های بخش پایین نوع پروژه و وضعیت فعلی را انتخاب کنید و در یک خط توضیح دهید چه هدفی دارید یا اگر لینک دارید بفرستید.',
         faq_2_q: 'آیا پروژه‌ها به‌صورت دورکاری انجام می‌شوند؟',
         faq_2_a: 'بله. من در اهواز هستم و با تیم‌ها و کارفرماهای سراسر ایران و خارج از کشور به‌صورت دورکاری همکاری می‌کنم.',
         faq_3_q: 'قالب اختصاصی می‌سازید یا با المنتور کار می‌کنید؟',
-        faq_3_a: 'بسته به نیاز و بودجه پروژه، هم قالب اختصاصی کدنویسی‌شده از صفر (مثل پوستا و بختیاری کالا) و هم پیاده‌سازی استاندارد با وردپرس و المنتور انجام می‌شود.',
-        faq_4_q: 'چرا برای «پوستا» لینک سایت نگذاشته‌اید؟',
-        faq_4_a: 'فروشگاه پوستا هنوز در مرحله آفلاین و پیش‌لانچ است و به‌صورت عمومی منتشر نشده؛ به همین دلیل فعلاً فقط پیش‌نمایش تصویری باکیفیت آن نمایش داده می‌شود.',
+        faq_3_a: 'بسته به نیاز و بودجه پروژه، هم قالب اختصاصی کدنویسی‌شده از صفر (مثل پوستا و بختیاری کالا) و هم پیاده‌سازی تمیز با وردپرس و المنتور انجام می‌شود.',
+        faq_4_q: 'پروژه‌های بین‌المللی و دلاری هم می‌پذیرید؟',
+        faq_4_a: 'بله. در یک سال گذشته در Freelancer.com هم در برنامه‌نویسی (از جمله سی‌شارپ و وب) و هم در ادیت و موشن‌گرافی با کارفرماهای بین‌المللی کار کرده‌ام.',
+        faq_5_q: 'چرا برای فروشگاه «پوستا» لینک سایت نگذاشته‌اید؟',
+        faq_5_a: 'پوستا فعلاً در محیط آفلاین و پیش از لانچ عمومی است؛ به همین دلیل فقط پیش‌نمایش تصویری باکیفیت آن قرار داده شده تا بعد از راه‌اندازی رسمی لینک فعال شود.',
+        faq_6_q: 'بعد از تحویل پروژه پشتیبانی هم دارید؟',
+        faq_6_a: 'بله. پس از تحویل، رفع باگ‌های مرتبط و راهنمای کار با پنل انجام می‌شود و برای توسعه یا تغییرات بعدی هم در کنار تیم شما می‌مانم.',
 
         contact_title: 'آماده گفتگو درباره پروژه بعدی شما هستم',
-        contact_desc: 'سریع‌ترین راه تماس واتساپ، تلگرام یا تماس مستقیم است. اگر ترجیح می‌دهید، پیش‌نویس پیام را همین‌جا آماده کنید تا در واتساپ باز شود.',
+        contact_desc: 'سریع‌ترین راه ارتباط واتساپ، تلگرام یا تماس مستقیم است. می‌توانید همین‌جا نوع پروژه را انتخاب کنید تا متن پیام آماده شود.',
         lbl_wa: 'واتساپ',
         lbl_tg: 'تلگرام',
         lbl_phone: 'تماس مستقیم',
         lbl_email: 'ایمیل',
         btn_copy_phone: 'کپی شماره تماس',
-        draft_label: 'پیش‌نویس سریع پیام (در واتساپ باز می‌شود)',
-        draft_btn: 'باز کردن پیش‌نویس در واتساپ',
-        draft_subj_ph: 'مثلاً: طراحی فروشگاه اینترنتی لوازم خانگی',
-        draft_body_ph: 'توضیح کوتاه یا لینک سایت فعلی...',
+
+        draft_type_lbl: 'نوع پروژه را انتخاب کنید:',
+        chip_shop: 'فروشگاه اینترنتی',
+        chip_ui: 'طراحی UI/UX',
+        chip_ai: 'ابزار AI / وردپرس',
+        chip_dev: 'برنامه‌نویسی / باگ',
+        chip_motion: 'موشن و ادیت',
+        draft_stage_lbl: 'وضعیت فعلی:',
+        stage_new: 'شروع از صفر',
+        stage_redesign: 'بازطراحی سایت فعلی',
+        stage_fix: 'رفع باگ / توسعه',
+        draft_label: 'توضیح کوتاه یا لینک (اختیاری)',
+        draft_body_ph: 'مثلاً لینک سایت فعلی، زمان‌بندی یا جزئیات کوتاه...',
+        draft_btn: 'ارسال این پیام در واتساپ',
+        draft_copy_btn: 'کپی متن برای تلگرام',
 
         footer_copy: '© ۲۰۲۶ محمدحسین صبور — اهواز، ایران (دورکاری)',
-        footer_v1: 'نسخه ۱ (تاریک)',
         footer_top: 'بازگشت به بالا',
+        footer_archive: 'آرشیو قبلی',
         dock_wa: 'واتساپ',
         dock_tg: 'تلگرام',
         dock_call: 'تماس',
 
         toast_copied: 'شماره ۰۹۰۳۹۲۳۸۳۱۶ کپی شد.',
-        toast_wa: 'پیش‌نویس در واتساپ باز شد.'
+        toast_draft_copied: 'متن پیام کپی شد؛ در تلگرام ارسال کنید.',
+        toast_wa: 'پیام در واتساپ باز شد.'
     },
     en: {
         brand_name: 'MohamadHosein Sabour',
@@ -158,24 +189,24 @@ const i18n = {
         nav_services: 'Services',
         nav_exp: 'Experience',
         nav_faq: 'FAQ',
-        nav_v1: 'V1',
+        nav_contact_cta: 'Let’s talk',
 
-        hero_status: 'Open for e-commerce & UI/UX projects',
+        hero_status: 'Open for e-commerce, UI/UX & engineering projects',
         hero_title: 'I build websites and online stores that feel clear, fast, and ready to sell on phones.',
-        hero_lead: 'I’m MohamadHosein Sabour — a web developer and UI designer focused on custom WordPress themes, e-commerce storefronts, and practical AI tools.',
+        hero_lead: 'I’m MohamadHosein Sabour — a web developer and UI designer focused on custom WordPress themes, practical AI tools, and international Freelancer.com projects.',
         hero_cta_work: 'See selected work',
         hero_cta_wa: 'Message on WhatsApp',
-        spirit_hint: 'The frosted 3D companion follows your scroll — tap it.',
+        spirit_hint: 'The frosted 3D companion glides with your scroll — tap it.',
 
         proof_1_num: '3+ years',
         proof_1_lbl: 'Web design & visual craft',
         proof_2_num: '8 works',
-        proof_2_lbl: 'Live, demo & pre-launch builds',
-        proof_3_num: 'Mobile-first',
-        proof_3_lbl: 'Speed, clarity & buying flow',
+        proof_2_lbl: 'Stores, custom builds & AI tools',
+        proof_3_num: '1 year',
+        proof_3_lbl: 'USD freelancing on Freelancer.com',
 
         work_title: 'Selected work',
-        work_desc: 'Online stores, custom builds, and AI plugins. Tap any screenshot to inspect the full page.',
+        work_desc: 'Online stores, custom builds, and real client platforms. Tap any preview to inspect the full page.',
         filter_all: 'All',
         filter_shop: 'E-Commerce',
         filter_ai: 'Custom & AI',
@@ -188,7 +219,6 @@ const i18n = {
         cta_view_live: 'Open live site',
         cta_view_demo: 'Open demo',
         cta_view_docs: 'Open docs',
-        cta_open_v1: 'Open V1',
         cta_full_image: 'Full preview',
 
         w_bakhtiari_meta: 'Home Appliances Store · Custom Theme',
@@ -207,7 +237,7 @@ const i18n = {
         w_nakhl_title: 'Nakhl Market',
         w_nakhl_desc: 'Collaborated with the design team of a major gaming console and accessories store to craft visual assets, banners, and cohesive high-traffic pages.',
 
-        pousta_status: 'Offline · Pre-launch · Image preview only',
+        pousta_status: 'Offline · Pre-launch · Image only',
         pousta_title: 'Poosta: Custom store for a beauty clinic',
         pousta_desc: 'A skincare e-commerce store built from scratch by our team for a doctor-led beauty clinic. It is still running offline ahead of launch, so only full-page visual previews are shown.',
         pousta_f1: 'Custom WordPress & WooCommerce theme built from scratch',
@@ -215,6 +245,20 @@ const i18n = {
         pousta_f3: 'Automated AI content & product description generator',
         pousta_f4: 'Direct integrations with Torob, Emalls, and Basalam',
         pousta_cta_img: 'Open full-page preview',
+
+        feat_section_title: 'Global freelancing & standout project',
+        feat_section_desc: 'One year working continuously on Freelancer.com as a developer, video editor, and motion designer on USD-paid contracts.',
+        feat_tag_1: 'Freelancer.com',
+        feat_tag_2: 'C# · Accessibility',
+        feat_tag_3: 'This year',
+        feat_title: 'Debugging a voice-guided voting app for blind voters (U.S. federal project)',
+        feat_desc: 'One of my standout projects this year involved fixing technical bugs in a C# software system built for a U.S. federal accessibility initiative, helping blind voters cast ballots independently using voice guidance and just two mouse clicks. Delivered bug-free to the client.',
+        feat_s1_n: '1 year',
+        feat_s1_l: 'USD contracts on Freelancer.com',
+        feat_s2_n: '2 clicks',
+        feat_s2_l: 'Accessible voice-guided voting',
+        feat_s3_n: 'Multi-account',
+        feat_s3_l: 'Coding, editing & motion graphics',
 
         ai_title: 'AI plugins & web builds',
         ai_desc: 'WordPress tools created to answer customer questions faster, draft SEO content, and remove repetitive manual work.',
@@ -224,36 +268,36 @@ const i18n = {
         w_maghale_meta: 'AI Content Plugin · Live',
         w_maghale_title: 'MaghaleNegar',
         w_maghale_desc: 'Automated SEO article, meta description, and product copy generator for WordPress paired with its custom landing site.',
-        w_resume_meta: 'Bilingual Portfolio · Version 1',
-        w_resume_title: 'Personal Resume (Dark Edition)',
-        w_resume_desc: 'First version of this portfolio featuring a dark glassmorphism layout and full FA/EN support.',
+        w_resume_meta: 'Bilingual Portfolio · Custom UI',
+        w_resume_title: 'Interactive Personal Portfolio',
+        w_resume_desc: 'Bilingual front-end build featuring Bento layout, scroll animations, and full-page project preview lightbox.',
 
         srv_title: 'How I can help your business',
-        srv_desc: 'Good design is more than polish — pages should read effortlessly on phones and guide visitors to act without guesswork.',
+        srv_desc: 'Design should be more than polished — pages need to read effortlessly on phones and drive clear action.',
         srv_1_t: 'Custom & WordPress Online Stores',
         srv_1_d: 'From custom-coded themes to WooCommerce stores connected to Torob, Emalls, and Basalam.',
         srv_2_t: 'Mobile-first UI/UX Design',
-        srv_2_d: 'Figma layouts turned into fast, legible screens built for small mobile viewports first.',
-        srv_3_t: 'Practical AI Automation',
-        srv_3_d: 'Smart support chats and automated content/product generation that save team hours.',
-        srv_4_t: 'Visual Identity & Web Graphics',
-        srv_4_d: 'Cohesive store banners, brand graphics, and promotional video edits.',
+        srv_2_d: 'Figma layouts turned into fast, legible screens built for mobile and desktop.',
+        srv_3_t: 'AI Tools & Software Debugging',
+        srv_3_d: 'Smart support chats, automated content tools, and web / C# bug fixing.',
+        srv_4_t: 'Video Editing, Motion & Web Graphics',
+        srv_4_d: 'Cohesive store banners, visual identity, and promotional edits to international standards.',
 
-        proc_title: 'How we work in 4 steps',
-        proc_desc: 'Clear expectations from first message to final handover.',
-        proc_1_t: 'Short brief & goal alignment',
-        proc_1_d: 'We align on your audience, products, required pages, and current site status.',
+        proc_title: 'How we work in 4 clear steps',
+        proc_desc: 'Clear expectations from the first message to final handover.',
+        proc_1_t: 'Short brief & alignment',
+        proc_1_d: 'We align on goals, audience, constraints, and priorities in one quick conversation.',
         proc_2_t: 'Mobile layout & visual check',
-        proc_2_d: 'We approve structure and visual direction on phone screens before final build.',
+        proc_2_d: 'We approve structure and visual feel on phone viewports before final build.',
         proc_3_t: 'Clean build & device QA',
-        proc_3_d: 'Fast code, optimized images, and real testing across mobile and desktop widths.',
-        proc_4_t: 'Handover & next steps',
-        proc_4_d: 'Organized delivery with clear usage guidance and optional ongoing improvements.',
+        proc_3_d: 'Standard code, optimized images, and real testing across phones and desktops.',
+        proc_4_t: 'Handover & support',
+        proc_4_d: 'Organized delivery with usage guidance, bug fixes, and optional follow-up work.',
 
         exp_title: 'Experience & Education',
         exp1_date: '2025 – Present',
-        exp1_title: 'International Freelancer — Web Design, Code & Video Editing',
-        exp1_sub: 'Remote web builds and multimedia production',
+        exp1_title: 'International Freelancer on Freelancer.com — Developer, Editor & Motion Designer',
+        exp1_sub: '1 year of monetized USD contracts across multiple accounts, including debugging a C# U.S. federal voice-guided blind-voter app',
         exp2_date: '2024 – Present',
         exp2_title: 'Web Designer & Developer (Freelance)',
         exp2_sub: 'E-commerce storefronts, custom WordPress themes, and front-end engineering',
@@ -269,34 +313,50 @@ const i18n = {
 
         faq_title: 'Common questions',
         faq_1_q: 'What should I send to get started?',
-        faq_1_a: 'Send a short note about what you sell or offer, whether you already have a link or are starting fresh, and any sites you like.',
+        faq_1_a: 'Pick your project type and stage below, then add one short line about your goal or current link.',
         faq_2_q: 'Do you work remotely?',
         faq_2_a: 'Yes. I’m based in Ahvaz and work remotely with teams and founders across Iran and internationally.',
         faq_3_q: 'Do you build custom themes or Elementor sites?',
         faq_3_a: 'Both — depending on budget and needs, from custom themes coded from scratch (like Poosta and Bakhtiari Kala) to clean WordPress/Elementor builds.',
-        faq_4_q: 'Why is there no link for Poosta?',
-        faq_4_a: 'Poosta is still offline ahead of launch, so only full-page image previews are shared for now.',
+        faq_4_q: 'Do you take international USD contracts?',
+        faq_4_a: 'Yes. Over the past year on Freelancer.com I worked on coding (including C# and web) plus video editing and motion graphics for international clients.',
+        faq_5_q: 'Why is there no link for Poosta?',
+        faq_5_a: 'Poosta is still offline ahead of public launch, so only full-page image previews are displayed for now.',
+        faq_6_q: 'Do you provide post-delivery support?',
+        faq_6_a: 'Yes. Delivery includes bug fixes, handover guidance, and optional ongoing collaboration.',
 
         contact_title: 'Ready to talk about your next project?',
-        contact_desc: 'The fastest way to reach me is WhatsApp, Telegram, or a quick call. You can also draft a message below to open directly in WhatsApp.',
+        contact_desc: 'The fastest way to reach me is WhatsApp, Telegram, or a quick call. Select your project options below to build a ready-to-send note.',
         lbl_wa: 'WhatsApp',
         lbl_tg: 'Telegram',
         lbl_phone: 'Direct Call',
         lbl_email: 'Email',
         btn_copy_phone: 'Copy phone number',
-        draft_label: 'Quick message draft (opens in WhatsApp)',
-        draft_btn: 'Open draft in WhatsApp',
-        draft_subj_ph: 'e.g. Custom online store redesign',
-        draft_body_ph: 'Short brief or current link...',
+
+        draft_type_lbl: 'Choose project type:',
+        chip_shop: 'Online Store',
+        chip_ui: 'UI/UX Design',
+        chip_ai: 'AI Tool / WP Plugin',
+        chip_dev: 'Development / Bug Fix',
+        chip_motion: 'Video & Motion',
+        draft_stage_lbl: 'Current stage:',
+        stage_new: 'Starting fresh',
+        stage_redesign: 'Redesign existing site',
+        stage_fix: 'Bug fix / upgrade',
+        draft_label: 'Short note or link (optional)',
+        draft_body_ph: 'Current site link, timeline, or quick note...',
+        draft_btn: 'Send this draft on WhatsApp',
+        draft_copy_btn: 'Copy draft for Telegram',
 
         footer_copy: '© 2026 MohamadHosein Sabour — Ahvaz, Iran (Remote)',
-        footer_v1: 'V1 (Dark)',
         footer_top: 'Back to top',
+        footer_archive: 'Previous archive',
         dock_wa: 'WhatsApp',
         dock_tg: 'Telegram',
         dock_call: 'Call',
 
         toast_copied: 'Copied 09039238316 to clipboard.',
+        toast_draft_copied: 'Draft copied — paste it in Telegram.',
         toast_wa: 'Opening draft in WhatsApp.'
     }
 };
@@ -317,8 +377,8 @@ function applyLang(lang) {
     if (toggleBtn) toggleBtn.textContent = isRtl ? 'EN' : 'FA';
 
     document.title = isRtl
-        ? 'محمدحسین صبور | طراحی و توسعه وب و فروشگاه اینترنتی (نسخه ۲)'
-        : 'MohamadHosein Sabour | Web & E-Commerce Developer (V2)';
+        ? 'محمدحسین صبور | طراحی و توسعه وب و فروشگاه اینترنتی'
+        : 'MohamadHosein Sabour | Web & E-Commerce Developer';
 
     const dict = i18n[currentLang];
     document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -326,12 +386,14 @@ function applyLang(lang) {
         if (dict[k]) el.textContent = dict[k];
     });
 
-    const subj = document.getElementById('wa-subject');
     const body = document.getElementById('wa-body');
-    if (subj) subj.placeholder = dict.draft_subj_ph;
     if (body) body.placeholder = dict.draft_body_ph;
 
-    if (companion) companion.updateTargetPose(false);
+    updateDraftPreview();
+    if (companion) {
+        companion.measureSections();
+        companion.updateTargetPose();
+    }
 }
 
 function showToast(text) {
@@ -341,6 +403,73 @@ function showToast(text) {
     el.classList.add('is-open');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('is-open'), 2600);
+}
+
+function buildDraftText() {
+    const isFa = currentLang === 'fa';
+    const typeEl = document.querySelector('#type-chips .choice-chip.is-selected');
+    const stageEl = document.querySelector('#stage-chips .choice-chip.is-selected');
+    const typeVal = typeEl?.getAttribute(isFa ? 'data-val-fa' : 'data-val-en') || '';
+    const stageVal = stageEl?.getAttribute(isFa ? 'data-val-fa' : 'data-val-en') || '';
+    const note = (document.getElementById('wa-body')?.value || '').trim();
+
+    if (isFa) {
+        return [
+            'سلام محمدحسین عزیز،',
+            typeVal ? `نوع پروژه: ${typeVal}` : '',
+            stageVal ? `وضعیت: ${stageVal}` : '',
+            note ? `توضیح: ${note}` : ''
+        ].filter(Boolean).join('\n');
+    }
+    return [
+        'Hi MohamadHosein,',
+        typeVal ? `Project: ${typeVal}` : '',
+        stageVal ? `Stage: ${stageVal}` : '',
+        note ? `Note: ${note}` : ''
+    ].filter(Boolean).join('\n');
+}
+
+function updateDraftPreview() {
+    const preview = document.getElementById('draft-preview');
+    if (preview) preview.textContent = buildDraftText();
+}
+
+function initInteractiveBrief() {
+    ['type-chips', 'stage-chips'].forEach((groupId) => {
+        const group = document.getElementById(groupId);
+        if (!group) return;
+        group.addEventListener('click', (e) => {
+            const btn = e.target.closest('.choice-chip');
+            if (!btn) return;
+            group.querySelectorAll('.choice-chip').forEach((b) => b.classList.remove('is-selected'));
+            btn.classList.add('is-selected');
+            updateDraftPreview();
+        });
+    });
+
+    document.getElementById('wa-body')?.addEventListener('input', updateDraftPreview);
+
+    document.getElementById('copy-phone-btn')?.addEventListener('click', () => {
+        navigator.clipboard?.writeText('09039238316').then(() => {
+            showToast(i18n[currentLang].toast_copied);
+        }).catch(() => showToast('09039238316'));
+    });
+
+    document.getElementById('copy-draft-btn')?.addEventListener('click', () => {
+        const text = buildDraftText();
+        navigator.clipboard?.writeText(text).then(() => {
+            showToast(i18n[currentLang].toast_draft_copied);
+        }).catch(() => showToast(text));
+    });
+
+    document.getElementById('wa-draft-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const url = `https://wa.me/989039238316?text=${encodeURIComponent(buildDraftText())}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+        showToast(i18n[currentLang].toast_wa);
+    });
+
+    updateDraftPreview();
 }
 
 function initFilters() {
@@ -360,6 +489,7 @@ function initFilters() {
                 const show = filter === 'all' || tags.includes(filter);
                 card.classList.toggle('is-hidden', !show);
             });
+            companion?.measureSections();
         });
     });
 }
@@ -404,39 +534,21 @@ function initLightbox() {
     });
 }
 
-function initContactHelpers() {
-    document.getElementById('copy-phone-btn')?.addEventListener('click', () => {
-        navigator.clipboard?.writeText('09039238316').then(() => {
-            showToast(i18n[currentLang].toast_copied);
-        }).catch(() => showToast('09039238316'));
-    });
-
-    document.getElementById('wa-draft-form')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const s = (document.getElementById('wa-subject')?.value || '').trim();
-        const b = (document.getElementById('wa-body')?.value || '').trim();
-        const isFa = currentLang === 'fa';
-        const lines = isFa
-            ? ['سلام محمدحسین عزیز،', s ? `موضوع: ${s}` : '', b]
-            : ['Hi MohamadHosein,', s ? `Subject: ${s}` : '', b];
-        const url = `https://wa.me/989039238316?text=${encodeURIComponent(lines.filter(Boolean).join('\n'))}`;
-        window.open(url, '_blank', 'noopener,noreferrer');
-        showToast(i18n[currentLang].toast_wa);
-    });
-}
-
 function initScrollSpy() {
     const sections = Array.from(document.querySelectorAll('[data-spirit-section]'));
+    const bar = document.getElementById('scroll-progress');
     if (!sections.length) return;
 
-    const pickActive = () => {
+    const onScroll = () => {
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (bar) bar.style.width = `${Math.min(100, (window.scrollY / docH) * 100)}%`;
+
         const focusY = window.innerHeight * 0.36;
         let winner = sections[0];
         let bestDist = Infinity;
         for (const sec of sections) {
             const r = sec.getBoundingClientRect();
-            const contains = r.top <= focusY && r.bottom >= focusY;
-            if (contains) {
+            if (r.top <= focusY && r.bottom >= focusY) {
                 winner = sec;
                 break;
             }
@@ -453,15 +565,16 @@ function initScrollSpy() {
         }
     };
 
-    window.addEventListener('scroll', pickActive, { passive: true });
-    pickActive();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
     applyLang(currentLang);
     initFilters();
     initLightbox();
-    initContactHelpers();
+    initInteractiveBrief();
+    initScrollSpy();
 
     document.getElementById('lang-toggle')?.addEventListener('click', () => {
         const next = currentLang === 'fa' ? 'en' : 'fa';
@@ -469,11 +582,9 @@ document.addEventListener('DOMContentLoaded', () => {
         applyLang(next);
     });
 
-    initScrollSpy();
-
     // Defer Three.js + GLB load until right after first paint for instant load speed
     const boot3D = () => {
-        import('./companion-3d.js?v=2026.3')
+        import('./companion-3d.js?v=2026.5')
             .then(({ FrostedSpiritCompanion }) => {
                 companion = new FrostedSpiritCompanion({
                     canvasId: 'spirit-canvas',
