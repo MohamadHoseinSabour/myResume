@@ -7,12 +7,11 @@
     <meta name="description" content="طراحی و توسعه فروشگاه‌های اینترنتی اختصاصی، لندینگ‌پیج‌های سریع و ابزارهای هوشمند وردپرسی — نسخه موبایل‌فرست روشن با همراه سه‌بعدی تعاملی.">
     <meta name="theme-color" content="#F3F6F6">
 
-    <!-- Fonts: completely distinct editorial pairing from v1 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Self-hosted Yekan Bakh font preload (zero external CDN latency) -->
+    <link rel="preload" href="./fonts/YekanBakh-Regular.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="./fonts/YekanBakh-Bold.woff" as="font" type="font/woff" crossorigin>
 
-    <link rel="stylesheet" href="./css/style.css?v=2026.1">
+    <link rel="stylesheet" href="./css/style.css?v=2026.3">
 
     <!-- Local vendored Three.js (zero external CDN required for GitHub Pages / mobile reliability) -->
     <script type="importmap">
@@ -135,7 +134,7 @@
                     <!-- Bakhtiari Kala (Demo) -->
                     <article class="work-card" data-tags="shop prelaunch">
                         <button type="button" class="work-shot btn-lightbox" data-img="../assets/images/bakhtiarikala.webp" data-title-key="w_bakhtiari_title" aria-label="مشاهده تصویر کامل بختیاری کالا">
-                            <img src="../assets/images/bakhtiarikala.webp" alt="بختیاری کالا" loading="lazy" decoding="async">
+                            <img src="../assets/images/thumbs/bakhtiarikala.webp" alt="بختیاری کالا" width="760" height="546" loading="lazy" decoding="async">
                             <span class="shot-badge status-demo" data-i18n="status_demo">نسخه دمو</span>
                             <span class="shot-hint" data-i18n="shot_zoom">بزرگ‌نمایی</span>
                         </button>
@@ -153,7 +152,7 @@
                     <!-- Gvest Gold (Live) -->
                     <article class="work-card" data-tags="shop">
                         <button type="button" class="work-shot btn-lightbox" data-img="../assets/images/gvestgold.webp" data-title-key="w_gvest_title" aria-label="مشاهده تصویر کامل جی وست">
-                            <img src="../assets/images/gvestgold.webp" alt="جی وست" loading="lazy" decoding="async">
+                            <img src="../assets/images/thumbs/gvestgold.webp" alt="جی وست" width="760" height="546" loading="lazy" decoding="async">
                             <span class="shot-badge status-live" data-i18n="status_live">پروژه فعال</span>
                             <span class="shot-hint" data-i18n="shot_zoom">بزرگ‌نمایی</span>
                         </button>
@@ -171,7 +170,7 @@
                     <!-- Hosseiny Kala (Live) -->
                     <article class="work-card" data-tags="shop">
                         <button type="button" class="work-shot btn-lightbox" data-img="../assets/images/hosseinykala.webp" data-title-key="w_hosseiny_title" aria-label="مشاهده تصویر کامل حسینی کالا">
-                            <img src="../assets/images/hosseinykala.webp" alt="حسینی کالا" loading="lazy" decoding="async">
+                            <img src="../assets/images/thumbs/hosseinykala.webp" alt="حسینی کالا" width="760" height="547" loading="lazy" decoding="async">
                             <span class="shot-badge status-live" data-i18n="status_live">پروژه فعال</span>
                             <span class="shot-hint" data-i18n="shot_zoom">بزرگ‌نمایی</span>
                         </button>
@@ -189,7 +188,7 @@
                     <!-- Nakhl Market (Live) -->
                     <article class="work-card" data-tags="shop">
                         <button type="button" class="work-shot btn-lightbox" data-img="../assets/images/nakhlmarket.webp" data-title-key="w_nakhl_title" aria-label="مشاهده تصویر کامل نخل مارکت">
-                            <img src="../assets/images/nakhlmarket.webp" alt="نخل مارکت" loading="lazy" decoding="async">
+                            <img src="../assets/images/thumbs/nakhlmarket.webp" alt="نخل مارکت" width="760" height="547" loading="lazy" decoding="async">
                             <span class="shot-badge status-live" data-i18n="status_live">پروژه فعال</span>
                             <span class="shot-hint" data-i18n="shot_zoom">بزرگ‌نمایی</span>
                         </button>
@@ -230,7 +229,7 @@
                 </div>
 
                 <button type="button" class="spotlight-shot btn-lightbox" data-img="../assets/images/pousta.webp" data-title-key="pousta_title" aria-label="پیش‌نمایش تمام‌صفحه فروشگاه پوستا">
-                    <img src="../assets/images/pousta.webp" alt="پیش‌نمایش صفحه اصلی فروشگاه پوستا" loading="lazy" decoding="async">
+                    <img src="../assets/images/thumbs/pousta.webp" alt="پیش‌نمایش صفحه اصلی فروشگاه پوستا" width="820" height="918" loading="lazy" decoding="async">
                     <span class="shot-hint" data-i18n="shot_zoom_full">لمس برای دیدن تمام صفحه</span>
                 </button>
             </div>
@@ -247,7 +246,7 @@
                 <div class="compact-list">
                     <article class="compact-card">
                         <button type="button" class="compact-thumb btn-lightbox" data-img="../assets/images/chatnegar.webp" data-title-key="w_chat_title" aria-label="پیش‌نمایش چت‌نگار">
-                            <img src="../assets/images/chatnegar.webp" alt="چت‌نگار" loading="lazy" decoding="async">
+                            <img src="../assets/images/thumbs/chatnegar.webp" alt="چت‌نگار" width="760" height="547" loading="lazy" decoding="async">
                         </button>
                         <div class="compact-body">
                             <p class="work-meta" data-i18n="w_chat_meta">افزونه وردپرس و هوش مصنوعی · فعال</p>
@@ -262,7 +261,7 @@
 
                     <article class="compact-card">
                         <button type="button" class="compact-thumb btn-lightbox" data-img="../assets/images/maghalenegar.webp" data-title-key="w_maghale_title" aria-label="پیش‌نمایش مقاله‌نگار">
-                            <img src="../assets/images/maghalenegar.webp" alt="مقاله‌نگار" loading="lazy" decoding="async">
+                            <img src="../assets/images/thumbs/maghalenegar.webp" alt="مقاله‌نگار" width="760" height="547" loading="lazy" decoding="async">
                         </button>
                         <div class="compact-body">
                             <p class="work-meta" data-i18n="w_maghale_meta">افزونه تولید محتوای AI · فعال</p>
@@ -277,7 +276,7 @@
 
                     <article class="compact-card">
                         <button type="button" class="compact-thumb btn-lightbox" data-img="../assets/images/myresume.webp" data-title-key="w_resume_title" aria-label="پیش‌نمایش رزومه نسخه ۱">
-                            <img src="../assets/images/myresume.webp" alt="رزومه شخصی نسخه ۱" loading="lazy" decoding="async">
+                            <img src="../assets/images/thumbs/myresume.webp" alt="رزومه شخصی نسخه ۱" width="760" height="547" loading="lazy" decoding="async">
                         </button>
                         <div class="compact-body">
                             <p class="work-meta" data-i18n="w_resume_meta">پورتفولیو دوزبانه · نسخه اول</p>
@@ -510,6 +509,6 @@
     <!-- Toast -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/app.js?v=2026.1"></script>
+    <script type="module" src="./js/app.js?v=2026.2"></script>
 </body>
 </html>

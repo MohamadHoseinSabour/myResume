@@ -1,9 +1,8 @@
 /* ==========================================================================
    V2 APP CONTROLLER — Bilingual FA/EN, Filters, Lightbox, 3D Scroll Spy,
    Direct WhatsApp Draft Builder, Copy Toast
+   Deferred Three.js import keeps first paint super fast on mobile.
    ========================================================================== */
-
-import { FrostedSpiritCompanion } from './companion-3d.js';
 
 const i18n = {
     fa: {
@@ -470,13 +469,32 @@ document.addEventListener('DOMContentLoaded', () => {
         applyLang(next);
     });
 
-    companion = new FrostedSpiritCompanion({
-        canvasId: 'spirit-canvas',
-        layerId: 'spirit-layer',
-        hotspotId: 'spirit-hotspot',
-        bubbleId: 'spirit-bubble',
-        getLang: () => currentLang
-    });
-
     initScrollSpy();
+
+    // Defer Three.js + GLB load until right after first paint for instant load speed
+    const boot3D = () => {
+        import('./companion-3d.js?v=2026.3')
+            .then(({ FrostedSpiritCompanion }) => {
+                companion = new FrostedSpiritCompanion({
+                    canvasId: 'spirit-canvas',
+                    layerId: 'spirit-layer',
+                    hotspotId: 'spirit-hotspot',
+                    bubbleId: 'spirit-bubble',
+                    getLang: () => currentLang
+                });
+                const active = document.body.getAttribute('data-active-section');
+                if (active) companion.setActiveSection(active);
+            })
+            .catch(() => {
+                document.getElementById('spirit-layer')?.classList.add('is-fallback');
+            });
+    };
+
+    requestAnimationFrame(() => {
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(boot3D, { timeout: 350 });
+        } else {
+            setTimeout(boot3D, 80);
+        }
+    });
 });
