@@ -19,8 +19,8 @@ import {
     FAQS,
     BRIEF_CHIPS,
     SPIRIT_TIPS
-} from './data.js?v=2026.12';
-import { renderDiagram } from './diagrams.js?v=2026.12';
+} from './data.js?v=2026.12.1';
+import { renderDiagram } from './diagrams.js?v=2026.12.1';
 
 let lang = localStorage.getItem('portfolio_lang') || 'fa';
 let activeFilter = 'web';
@@ -759,12 +759,6 @@ function bindEvents() {
     });
 
     document.getElementById('brief-note')?.addEventListener('input', updateBriefPreview);
-    document.getElementById('brief-copy-btn')?.addEventListener('click', () => {
-        const msg = buildBriefMessage();
-        navigator.clipboard?.writeText(msg)
-            .then(() => showToast(t('toast_draft')))
-            .catch(() => showToast(msg));
-    });
     document.getElementById('brief-form')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const url = `${SITE_META.whatsappUrl}?text=${encodeURIComponent(buildBriefMessage())}`;
@@ -774,7 +768,7 @@ function bindEvents() {
 }
 
 function bootCompanion() {
-    import('./companion-3d.js?v=2026.12')
+    import('./companion-3d.js?v=2026.12.1')
         .then(({ FrostedSpiritCompanion }) => {
             companion = new FrostedSpiritCompanion({
                 canvasId: 'spirit-canvas',

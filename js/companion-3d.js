@@ -478,23 +478,30 @@ export class FrostedSpiritCompanion {
         }
 
         // 4. Mobile / Tablet (<1300px) — lively alternating corner peek + size pulse
+        //    Larger companion that stacks cleanly ABOVE .back-top-btn whenever it
+        //    shares that edge (RTL right / LTR left), never hidden behind the button.
         const mobileScale = {
-            selected: 44,
-            skills: 34,
-            experience: 42,
-            international: 48,
-            archive: 36,
-            about: 44,
-            services: 38,
-            contact: 46
+            selected: 54,
+            skills: 48,
+            experience: 52,
+            international: 56,
+            archive: 50,
+            about: 54,
+            services: 50,
+            contact: 56
         };
-        const badgeSize = (mobileScale[sec] || 40) + (w >= 640 ? 8 : 0);
+        const badgeSize = (mobileScale[sec] || 52) + (w >= 640 ? 10 : 0);
+        const bgSize = badgeSize + 14;
+        const halfBg = bgSize * 0.5;
         const altCorner = (sec === 'skills' || sec === 'international' || sec === 'about');
-        const padX = w < 640 ? 32 : 42;
-        const padY = (w < 640 ? 36 : 44) + (altCorner ? 14 : 0);
         const onRight = isRtl ? altCorner : !altCorner;
+        const sameSideAsBackTop = isRtl ? onRight : !onRight;
+        const padX = Math.max(40, Math.round(halfBg + 12));
         const x = onRight ? (w - padX) : padX;
-        const y = h - padY;
+        // .back-top-btn sits at bottom: 20px, height: 44px (top edge at h - 64).
+        // Keep a 14px gap above it when sharing the same side.
+        const bottomOffset = sameSideAsBackTop ? (20 + 44 + 14 + halfBg) : (18 + halfBg);
+        const y = h - bottomOffset;
         this.target = {
             x,
             y,

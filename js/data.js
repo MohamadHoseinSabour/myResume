@@ -137,7 +137,6 @@ export const UI_COPY = {
         brief_note_lbl: 'توضیح کوتاه یا لینک',
         brief_note_ph: 'لینک مخزن، سایت فعلی یا هدف همکاری...',
         brief_send_wa: 'باز کردن در واتساپ',
-        brief_copy_tg: 'کپی متن برای تلگرام',
 
         modal_tab_overview: 'نمای کلی و نقش',
         modal_tab_tech: 'رویکرد فنی و چالش‌ها',
@@ -155,7 +154,6 @@ export const UI_COPY = {
         footer_top: 'بالای صفحه',
 
         toast_phone: 'شماره ۰۹۰۳۹۲۳۸۳۱۶ کپی شد.',
-        toast_draft: 'متن پیش‌نویس کپی شد.',
         toast_wa: 'پیش‌نویس در واتساپ باز شد.',
         spirit_toggle_lbl: 'تعامل با همراه سه‌بعدی'
     },
@@ -278,7 +276,6 @@ export const UI_COPY = {
         brief_note_lbl: 'Short note or link',
         brief_note_ph: 'Repo link, current site, or role details...',
         brief_send_wa: 'Open in WhatsApp',
-        brief_copy_tg: 'Copy for Telegram',
 
         modal_tab_overview: 'Overview & Role',
         modal_tab_tech: 'Technical Approach',
@@ -296,7 +293,6 @@ export const UI_COPY = {
         footer_top: 'Back to top',
 
         toast_phone: 'Copied 09039238316 to clipboard.',
-        toast_draft: 'Draft copied to clipboard.',
         toast_wa: 'Opening draft in WhatsApp.',
         spirit_toggle_lbl: 'Interact with Frosted Spirit'
     }

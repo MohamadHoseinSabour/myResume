@@ -297,9 +297,9 @@ code {
     border-radius: var(--r-sm);
     background: var(--ink);
     color: #FFFFFF;
-    font-size: 0.78rem;
+    font-size: 0.84rem;
     font-weight: 600;
-    line-height: 1.48;
+    line-height: 1.5;
     text-align: center;
     opacity: 0;
     pointer-events: none;
@@ -844,7 +844,7 @@ body.rtl .scroll-progress-bar {
     direction: ltr;
 }
 .hero-spirit-note {
-    font-size: 0.76rem;
+    font-size: 0.84rem;
     color: var(--ink-3);
     text-align: center;
     max-width: 36ch;
@@ -1960,9 +1960,7 @@ body.rtl .sk-name {
     white-space: pre-line;
 }
 .brief-actions {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
+    display: flex;
 }
 
 /* ==========================================================================
@@ -1971,8 +1969,9 @@ body.rtl .sk-name {
 .site-footer {
     border-top: 1px solid var(--line);
     background: var(--bg);
-    padding-block: 22px 72px;
-    font-size: 0.82rem;
+    padding-block: 26px 98px;
+    font-size: 0.88rem;
+    line-height: 1.7;
     color: var(--ink-3);
 }
 .footer-row {
@@ -2203,7 +2202,6 @@ body.rtl .sk-name {
 @media (min-width: 640px) {
     .skills-tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .brief-actions { grid-template-columns: 1fr 1fr; }
     .modal-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .process-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -2249,7 +2247,7 @@ body.rtl .sk-name {
     .collab-lower { grid-template-columns: 1fr 1fr; }
     .contact-grid { grid-template-columns: 0.95fr 1.05fr; gap: 36px; align-items: start; }
     .contact-spirit-stage { display: block; }
-    .site-footer { padding-block: 22px; }
+    .site-footer { padding-block: 24px; font-size: 0.85rem; }
     .footer-row { flex-direction: row; justify-content: space-between; }
 }
 
