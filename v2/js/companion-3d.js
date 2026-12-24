@@ -438,10 +438,10 @@ export class FrostedSpiritCompanion {
                 roll = isRtl ? -0.035 : 0.035;
                 break;
             case 'ai':
-                x = startLane;
-                y = isDesktop ? h * 0.42 : 110;
-                size = isDesktop ? 124 : 60;
-                roll = isRtl ? 0.03 : -0.03;
+                x = endLane;
+                y = isDesktop ? h * 0.24 : 110;
+                size = isDesktop ? 114 : 60;
+                roll = isRtl ? -0.03 : 0.03;
                 break;
             case 'services':
                 x = endLane;

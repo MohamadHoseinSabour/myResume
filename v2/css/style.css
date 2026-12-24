@@ -1005,7 +1005,27 @@ body.ltr .work-title {
 
 .compact-body .work-text {
     font-size: 0.86rem;
-    margin-bottom: 12px;
+    margin-bottom: 0;
+}
+
+.compact-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.compact-actions.single-action {
+    grid-template-columns: 1fr;
+}
+
+.compact-actions .text-btn {
+    width: 100%;
+    white-space: nowrap;
+    padding-inline: 10px;
+    font-size: 0.83rem;
 }
 
 /* ==========================================================================
@@ -1613,7 +1633,13 @@ body.ltr .exp-info h3 {
     }
 
     .compact-card {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .compact-actions {
+        margin-top: auto;
+        width: 100%;
     }
 
     .compact-thumb {
