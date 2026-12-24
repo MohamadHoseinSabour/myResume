@@ -2,1100 +2,512 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>محمدحسین صبور | طراح و توسعه‌دهنده وب & گرافیست</title>
-    
-    <!-- Meta Tags for SEO -->
-    <meta name="description" content="پورتفولیو و رزومه حرفه‌ای محمدحسین صبور، طراح و توسعه‌دهنده وب و گرافیست خلاق. تبدیل ایده‌های پیچیده به رابط کاربری چشم‌نواز، مینیمال و کاربرپسند.">
-    <meta name="keywords" content="طراحی وب, توسعه وب, گرافیست, فرانت اند, UI/UX, محمدحسین صبور, رزومه, پورتفولیو, React, WordPress">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>محمدحسین صبور | توسعه‌دهنده محصولات دیجیتال و نرم‌افزار</title>
+    <meta name="description" content="پورتفولیو شخصی محمدحسین صبور — توسعه نرم‌افزار و وب، هوش مصنوعی و اتوماسیون، طراحی رابط کاربری و محصولات دیجیتال.">
     <meta name="author" content="MohamadHosein Sabour">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Main Style Sheet -->
-    <link rel="stylesheet" href="assets/css/style.css?v=2026.4">
+    <meta name="theme-color" content="#F6F9FC">
+    <link rel="canonical" href="https://mohamadhoseinsabour.github.io/myResume/">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:title" content="محمدحسین صبور | توسعه‌دهنده محصولات دیجیتال و نرم‌افزار">
+    <meta property="og:description" content="توسعه نرم‌افزار و وب، هوش مصنوعی و اتوماسیون، و طراحی محصولات دیجیتال — همراه با مطالعات موردی فنی و آرشیو ۲۳ پروژه مستند.">
+    <meta property="og:url" content="https://mohamadhoseinsabour.github.io/myResume/">
+    <meta property="og:image" content="https://mohamadhoseinsabour.github.io/myResume/assets/images/og-cover.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MohamadHosein Sabour | Digital Product & Software Developer">
+    <meta name="twitter:description" content="Software engineering, AI automation, and digital product UI/UX — verified case studies and project archive.">
+    <meta name="twitter:image" content="https://mohamadhoseinsabour.github.io/myResume/assets/images/og-cover.png">
+
+    <!-- Inline Glacier Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231B2936'/%3E%3Cstop offset='.68' stop-color='%230F5BB5'/%3E%3Cstop offset='1' stop-color='%237FC5FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23F6F9FC'/%3E%3Crect x='14' y='11' width='36' height='42' rx='18' fill='url(%23g)'/%3E%3Crect x='23' y='26' width='4.5' height='11' rx='2.25' fill='%230F1B26'/%3E%3Crect x='36.5' y='26' width='4.5' height='11' rx='2.25' fill='%230F1B26'/%3E%3C/svg%3E">
+
+    <!-- Self-hosted Yekan Bakh font preload (zero external CDN) -->
+    <link rel="preload" href="./assets/fonts/YekanBakh-Regular.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="./assets/fonts/YekanBakh-Bold.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="./assets/fonts/YekanBakh-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+
+    <link rel="stylesheet" href="./css/style.css?v=2026.12">
+
+    <!-- Structured Data (Verified public info only) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "MohamadHosein Sabour",
+      "alternateName": "محمدحسین صبور",
+      "jobTitle": "Digital Product & Software Developer",
+      "url": "https://mohamadhoseinsabour.github.io/myResume/",
+      "sameAs": [
+        "https://github.com/MohamadHoseinSabour"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ahvaz",
+        "addressCountry": "IR"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Shahid Chamran University of Ahvaz"
+      },
+      "knowsAbout": [
+        "Software Development",
+        "Web Development",
+        "AI Agents and Automation",
+        "WordPress and WooCommerce",
+        "UI/UX Design",
+        "Python",
+        "Node.js",
+        "PHP"
+      ]
+    }
+    </script>
+
+    <!-- Vendored Three.js importmap (zero external CDN) -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "./assets/vendor/three/three.module.min.js",
+        "three/addons/": "./assets/vendor/three/"
+      }
+    }
+    </script>
 </head>
-<body class="rtl">
-    <!-- Ambient Background Lighting (fixed container to prevent mobile horizontal scroll) -->
-    <div class="ambient-background" aria-hidden="true">
-        <div class="ambient-glow glow-1"></div>
-        <div class="ambient-glow glow-2"></div>
-        <div class="ambient-glow glow-3"></div>
-        <div class="ambient-mesh"></div>
+<body class="rtl" data-active-section="hero">
+    <a class="skip-link" href="#main-content" data-i18n="skip_link">رفتن به محتوای اصلی</a>
+
+    <!-- Frosted backing circle used only in compact docked mode (strictly behind canvas) -->
+    <div class="spirit-dock-bg" id="spirit-dock-bg" aria-hidden="true"></div>
+
+    <!-- Frosted Spirit 3D Companion Layer (fixed, pointer-events: none) -->
+    <div class="spirit-layer" id="spirit-layer" aria-hidden="true">
+        <canvas id="spirit-canvas"></canvas>
+        <div class="spirit-static-fallback" id="spirit-fallback">
+            <div class="fallback-body">
+                <span class="fallback-eye"></span>
+                <span class="fallback-eye"></span>
+            </div>
+        </div>
     </div>
 
-    <!-- Mobile Navigation Drawer Backdrop -->
-    <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+    <!-- Synced accessible hit target for Frosted Spirit -->
+    <button type="button" class="spirit-hotspot" id="spirit-hotspot" aria-label="تعامل با همراه سه‌بعدی" data-i18n-aria="spirit_toggle_lbl">
+        <span class="spirit-bubble" id="spirit-bubble" role="status" aria-live="polite"></span>
+    </button>
 
-    <!-- Custom Cursor (Desktop Only) -->
-    <div class="custom-cursor-dot" aria-hidden="true"></div>
-    <div class="custom-cursor-outline" aria-hidden="true"></div>
-
-    <!-- Toast Notification -->
-    <div class="toast-notification" id="toast" role="alert" aria-live="polite"></div>
-
-    <!-- Floating Island Header Navigation -->
-    <header id="main-header" class="header">
-        <div class="container nav-container">
-            <a href="#" class="logo-area" aria-label="MohamadHosein Sabour Home">
-                <span class="logo-badge">MH</span>
-                <span class="logo-text">Sabour<span class="logo-dot">.</span></span>
+    <!-- Floating Editorial Header -->
+    <header class="site-header" id="site-header">
+        <div class="header-shell">
+            <a href="#hero" class="brand" aria-label="محمدحسین صبور">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-name" data-i18n="brand_name">محمدحسین صبور</span>
             </a>
-            
-            <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
-                <div class="nav-drawer-header">
-                    <div class="drawer-user">
-                        <span class="drawer-avatar">MH</span>
-                        <div class="drawer-info">
-                            <span class="drawer-name" data-i18n="hero_name">محمدحسین صبور</span>
-                            <span class="drawer-tagline" data-i18n="nav_designer_dev">طراح و توسعه‌دهنده وب</span>
-                        </div>
-                    </div>
-                    <button class="nav-drawer-close" id="drawer-close" aria-label="بستن منو">&times;</button>
-                </div>
-                <ul>
-                    <li><a href="#hero" class="nav-link active" data-i18n="nav_home">خانه</a></li>
-                    <li><a href="#about" class="nav-link" data-i18n="nav_about">درباره من</a></li>
-                    <li><a href="#skills" class="nav-link" data-i18n="nav_skills">مهارت‌ها</a></li>
-                    <li><a href="#experience" class="nav-link" data-i18n="nav_experience">سوابق کاری</a></li>
-                    <li><a href="#portfolio" class="nav-link" data-i18n="nav_portfolio">پورتفولیو</a></li>
-                    <li><a href="#contact" class="nav-link" data-i18n="nav_contact">تماس</a></li>
-                    <li><a href="v2/" class="nav-link nav-v2-link" data-i18n="nav_v2">نسخه ۲</a></li>
-                </ul>
-                <div class="drawer-footer">
-                    <a href="v2/" class="btn btn-outline drawer-v2-btn">
-                        <span data-i18n="drawer_v2_cta">تجربه نسخه ۲ (روشن و سه‌بعدی)</span>
-                    </a>
-                    <a href="tel:09039238316" class="btn btn-primary drawer-call-btn">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        <span data-i18n="btn_call_direct">تماس مستقیم</span>
-                    </a>
-                </div>
+
+            <nav class="desktop-nav" aria-label="ناوبری اصلی">
+                <a href="#selected" class="nav-link" data-nav="selected" data-i18n="nav_work">پروژه‌ها</a>
+                <a href="#skills" class="nav-link" data-nav="skills" data-i18n="nav_skills">مهارت‌ها</a>
+                <a href="#experience" class="nav-link" data-nav="experience" data-i18n="nav_experience">سوابق</a>
+                <a href="#archive" class="nav-link" data-nav="archive" data-i18n="nav_archive">آرشیو</a>
+                <a href="#about" class="nav-link" data-nav="about" data-i18n="nav_about">درباره من</a>
+                <a href="#contact" class="nav-link" data-nav="contact" data-i18n="nav_contact">تماس</a>
             </nav>
 
-            <div class="nav-actions">
-                <!-- Language Switcher -->
-                <button class="lang-switch-btn" id="lang-toggle" aria-label="Change Language">
-                    <span class="lang-label">EN</span>
-                    <svg class="lang-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="2" y1="12" x2="22" y2="12"></line>
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                    </svg>
+            <div class="header-actions">
+                <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language to English">EN</button>
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="باز کردن منو">
+                    <span class="menu-bars" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </span>
                 </button>
-                
-                <!-- Mobile Menu Button -->
-                <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+            </div>
+
+            <div class="scroll-progress-track" aria-hidden="true">
+                <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main>
-        <!-- Hero Section (Bento Cyber Layout) -->
-        <section id="hero" class="hero-section">
-            <div class="container hero-grid">
-                <!-- Hero Full-Width Header (Spans across all columns above console) -->
-                <div class="hero-header fade-in-up">
-                    <div class="status-pill">
-                        <span class="status-dot"></span>
-                        <span data-i18n="hero_status">آماده برای خلق ایده‌های نو و پروژه‌های فریلنسری</span>
-                    </div>
-
-                    <h1 class="hero-title">
-                        <span data-i18n="hero_greetings">سلام، من</span> 
-                        <span class="highlight-text gradient-1" data-i18n="hero_name">محمدحسین صبور</span> 
-                        <span data-i18n="hero_greetings_end">هستم</span>
-                    </h1>
-                </div>
-
-                <!-- Hero Left / Primary Content -->
-                <div class="hero-content">
-                    <h2 class="hero-subtitle fade-in-up delay-1">
-                        <span id="typed-text"></span>
-                        <span class="typed-cursor">|</span>
-                    </h2>
-
-                    <p class="hero-desc fade-in-up delay-2" data-i18n="hero_desc">
-                        طراح گرافیک و توسعه‌دهنده وب، متمرکز بر خلق رابط‌های کاربری مدرن، مینیمال و کاربرپسند. تبدیل ایده‌های پیچیده به تجربیات دیجیتال فراموش‌نشدنی با تلفیق هنر بصری و استانداردهای مهندسی وب.
-                    </p>
-
-                    <!-- Hero Actions -->
-                    <div class="hero-actions fade-in-up delay-3">
-                        <a href="#portfolio" class="btn btn-primary">
-                            <span data-i18n="hero_cta_projects">مشاهده نمونه‌کارها</span>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                        </a>
-                        <a href="v2/" class="btn btn-outline">
-                            <span data-i18n="hero_cta_v2">نسخه ۲ (روشن و سه‌بعدی)</span>
-                        </a>
-                    </div>
-
-                    <!-- Bento Stat Chips -->
-                    <div class="hero-stats-row fade-in-up delay-4">
-                        <div class="stat-chip glass">
-                            <span class="stat-number gradient-tech">3+</span>
-                            <span class="stat-label" data-i18n="about_metric_exp">سال سابقه تخصصی</span>
-                        </div>
-                        <div class="stat-chip glass">
-                            <span class="stat-number gradient-tech">15+</span>
-                            <span class="stat-label" data-i18n="about_metric_proj">پروژه موفق وب</span>
-                        </div>
-                        <div class="stat-chip glass">
-                            <span class="stat-number gradient-tech">100%</span>
-                            <span class="stat-label" data-i18n="stat_satisfaction">تعهد و کیفیت تحویل</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Hero Right / Visual Terminal Card -->
-                <div class="hero-visual fade-in-up delay-2">
-                    <div class="visual-container">
-                        <div class="interactive-card glass">
-                            <div class="card-header">
-                                <div class="dots"><span></span><span></span><span></span></div>
-                                <div class="terminal-tab">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                                    <span>MohamadHosein.dev</span>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <pre><code><span class="keyword">const</span> creator = {
-  name: <span class="string">'MohamadHosein Sabour'</span>,
-  role: <span class="string">'Web Developer & Graphic Designer'</span>,
-  stack: [<span class="string">'React'</span>, <span class="string">'WordPress'</span>, <span class="string">'Figma'</span>, <span class="string">'AI Tools'</span>],
-  focus: <span class="string">'Clean Code & High-Impact UI'</span>,
-  openToWork: <span class="literal">true</span>,
-  getInTouch: () => <span class="string">'09039238316'</span>
-};</code></pre>
-                            </div>
-                            <div class="terminal-footer">
-                                <div class="terminal-status">
-                                    <span class="status-dot"></span>
-                                    <span>TypeScript • Ready</span>
-                                </div>
-                                <button class="terminal-copy-btn" id="copy-code-btn" aria-label="Copy Code snippet" title="کپی کانتکست">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="creative-shapes" aria-hidden="true">
-                            <div class="shape circle-1"></div>
-                            <div class="shape triangle-1"></div>
-                            <div class="shape blob-1"></div>
-                        </div>
-                    </div>
-                </div>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="منوی ناوبری">
+        <div class="drawer-backdrop" id="drawer-backdrop"></div>
+        <div class="drawer-panel">
+            <div class="drawer-head">
+                <span class="brand-name" data-i18n="brand_name">محمدحسین صبور</span>
+                <button type="button" class="icon-close" id="drawer-close" aria-label="بستن منو">&times;</button>
             </div>
-            
-            <div class="scroll-indicator">
-                <a href="#about" aria-label="Scroll to About Me">
-                    <div class="mouse">
-                        <div class="wheel"></div>
-                    </div>
-                    <span class="scroll-text" data-i18n="scroll_down">اسکرول کنید</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- About Me Section (Bento Grid) -->
-        <section id="about" class="about-section scroll-reveal">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title" data-i18n="about_title">درباره من</h2>
-                    <span class="section-subtitle" data-i18n="about_subtitle">داستان من، دیدگاه دیزاین و مسیر حرفه‌ای</span>
+            <nav class="drawer-nav" aria-label="منوی موبایل">
+                <a href="#selected" class="drawer-link" data-nav="selected" data-i18n="nav_work">پروژه‌ها</a>
+                <a href="#skills" class="drawer-link" data-nav="skills" data-i18n="nav_skills">مهارت‌ها</a>
+                <a href="#experience" class="drawer-link" data-nav="experience" data-i18n="nav_experience">سوابق</a>
+                <a href="#archive" class="drawer-link" data-nav="archive" data-i18n="nav_archive">آرشیو</a>
+                <a href="#about" class="drawer-link" data-nav="about" data-i18n="nav_about">درباره من</a>
+                <a href="#contact" class="drawer-link" data-nav="contact" data-i18n="nav_contact">تماس</a>
+            </nav>
+            <div class="drawer-footer">
+                <a href="./assets/docs/cv-fa.pdf" class="btn btn-primary btn-block" download data-i18n="btn_download_cv_fa">رزومه فارسی (PDF)</a>
+                <a href="./assets/docs/cv-en.pdf" class="btn btn-ghost btn-block" download data-i18n="btn_download_cv_en">رزومه انگلیسی (PDF)</a>
+                <div class="drawer-links-row">
+                    <a href="https://github.com/MohamadHoseinSabour" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://wa.me/989039238316" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a href="https://t.me/N_blood_9" target="_blank" rel="noopener noreferrer">Telegram</a>
                 </div>
-                
-                <div class="about-bento-grid">
-                    <!-- Bento 1: Primary Narrative -->
-                    <div class="bento-card bento-narrative glass">
-                        <div class="bento-badge" data-i18n="about_badge">خلق تمایز دیجیتال</div>
-                        <h3 class="about-greeting" data-i18n="about_header">خلق هویت بصری متمایز در دنیای دیجیتال</h3>
-                        <p class="about-para" data-i18n="about_desc">
-                            من یک طراح و گرافیست وب هستم که همیشه مشتاق روبه‌رو شدن با چالش‌های جدید و خلق تجربه‌های بصری متمایز در دنیای دیجیتالم. باور دارم که ترکیب خلاقیت با یک طراحی هدفمند، تمیز و ساختاریافته، نه‌تنها ظاهر سایت را زیبا می‌کند، بلکه ارتباط موثری بین کاربر و محصول می‌سازد. هدف من تبدیل ایده‌های پیچیده به رابط‌های کاربری چشم‌نواز، مینیمال و کاربرپسند است.
-                        </p>
-                        <div class="narrative-tags">
-                            <span class="tech-tag">UI/UX Strategy</span>
-                            <span class="tech-tag">Full-Stack Craft</span>
-                            <span class="tech-tag">Brand Systems</span>
-                            <span class="tech-tag">Clean Architecture</span>
-                        </div>
-                    </div>
-
-                    <!-- Bento 2: Academic & Analytical Engineering -->
-                    <div class="bento-card bento-academic glass">
-                        <div class="bento-icon-box">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
-                        </div>
-                        <h4 class="bento-card-title" data-i18n="about_info_edu">تحصیلات آکادمیک</h4>
-                        <p class="bento-card-val" data-i18n="about_info_edu_val">کارشناسی مهندسی برق (دانشگاه شهید چمران اهواز - ۱۴۰۲ تا کنون)</p>
-                        <p class="bento-card-desc" data-i18n="edu1_desc">بستر مناسب تقویت تفکر تحلیلی، معماری سیستم و حل مسئله در مسائل پیچیده مهندسی و نرم‌افزاری.</p>
-                    </div>
-
-                    <!-- Bento 3: Languages & Communication -->
-                    <div class="bento-card bento-lang glass">
-                        <div class="bento-icon-box">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                        </div>
-                        <h4 class="bento-card-title" data-i18n="about_info_lang">زبان‌های ارتباطی</h4>
-                        <div class="lang-bars">
-                            <div class="lang-row">
-                                <span class="lang-name" data-i18n="lang_persian">فارسی (زبان مادری)</span>
-                                <span class="lang-level" data-i18n="lang_native">بومی ۱۰۰٪</span>
-                            </div>
-                            <div class="lang-row">
-                                <span class="lang-name" data-i18n="lang_english">انگلیسی (فنی و مستندات)</span>
-                                <span class="lang-level" data-i18n="lang_technical">روان و کاری</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Bento 4: CV & Hire CTA Hub -->
-                    <div class="bento-card bento-action glass">
-                        <h4 class="bento-card-title" data-i18n="about_connect_title">آماده شروع همکاری هستید؟</h4>
-                        <p class="bento-card-desc" data-i18n="about_connect_desc">برای مشاوره کوتاه درباره پروژه یا شروع همکاری، مستقیم در واتساپ یا تماس با من در ارتباط باشید.</p>
-                        <div class="bento-btn-group">
-                            <a href="#contact" class="btn btn-primary" data-i18n="about_cta_hire">دعوت به همکاری</a>
-                            <a href="v2/" class="btn btn-outline" data-i18n="about_cta_v2">دیدن نسخه ۲</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section (Visual Interactive Bento Matrix) -->
-        <section id="skills" class="skills-section scroll-reveal">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title" data-i18n="skills_title">مهارت‌ها و ابزارها</h2>
-                    <span class="section-subtitle" data-i18n="skills_subtitle">تخصص‌های فنی، نرم‌افزارهای طراحی و ابزارهای هوش مصنوعی</span>
-                </div>
-                
-                <div class="skills-grid">
-                    <!-- Category 1: Web Development -->
-                    <div class="skills-card glass">
-                        <div class="skills-card-header">
-                            <div class="skills-icon-box tech">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="16 18 22 12 16 6"></polyline>
-                                    <polyline points="8 6 2 12 8 18"></polyline>
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 data-i18n="skills_cat_dev">توسعه وب</h3>
-                                <span class="skills-sublabel">Frontend & Modern Web</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-matrix">
-                            <div class="skill-tile">
-                                <div class="tile-top">
-                                    <span class="tile-name">HTML5 & CSS3</span>
-                                    <span class="tile-badge pro">Master</span>
-                                </div>
-                                <span class="tile-desc">Flexbox, CSS Grid, Responsive Architecture, Animations</span>
-                            </div>
-
-                            <div class="skill-tile">
-                                <div class="tile-top">
-                                    <span class="tile-name">JavaScript (ES6+)</span>
-                                    <span class="tile-badge pro">Advanced</span>
-                                </div>
-                                <span class="tile-desc">Modern DOM, Async/Await, Web APIs, Clean Logic</span>
-                            </div>
-
-                            <div class="skill-tile">
-                                <div class="tile-top">
-                                    <span class="tile-name">React</span>
-                                    <span class="tile-badge adv">Skilled</span>
-                                </div>
-                                <span class="tile-desc">Components, State Management, Hooks, SPA</span>
-                            </div>
-
-                            <div class="skill-tile">
-                                <div class="tile-top">
-                                    <span class="tile-name">WordPress CMS</span>
-                                    <span class="tile-badge pro">Expert</span>
-                                </div>
-                                <span class="tile-desc">Custom Themes, Plugin Development, E-Commerce, Elementor</span>
-                            </div>
-
-                            <div class="skill-tile">
-                                <div class="tile-top">
-                                    <span class="tile-name">Python</span>
-                                    <span class="tile-badge adv">Core</span>
-                                </div>
-                                <span class="tile-desc">Scripting, Web Automation, Data Processing</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Category 2: UI/UX & Graphic Design -->
-                    <div class="skills-card glass">
-                        <div class="skills-card-header">
-                            <div class="skills-icon-box creative">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"></path>
-                                    <path d="M12 6V12L16 14"></path>
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 data-i18n="skills_cat_design">طراحی و رابط کاربری</h3>
-                                <span class="skills-sublabel">UI/UX & Visual Arts</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-matrix">
-                            <div class="skill-tile">
-                                <div class="tile-top">
-                                    <span class="tile-name">Figma (UI/UX)</span>
-                                    <span class="tile-badge pro">Expert</span>
-                                </div>
-                                <span class="tile-desc">Wireframing, Prototyping, Design Systems, Auto-layout</span>
-                            </div>
-
-                            <div class="skill-tile">
-                                <div class="tile-top">
-                                    <span class="tile-name">Photoshop & Illustrator</span>
-                                    <span class="tile-badge pro">Advanced</span>
-                                </div>
-                                <span class="tile-desc">Vector Graphics, Retouching, Social Media Layouts</span>
-                            </div>
-
-                            <div class="skill-tile">
-                                <div class="tile-top">
-                                    <span class="tile-name">Motion Graphics & Video</span>
-                                    <span class="tile-badge adv">Skilled</span>
-                                </div>
-                                <span class="tile-desc">Video Editing, Promotional Teasers, Dynamic Visuals</span>
-                            </div>
-
-                            <div class="skill-tile">
-                                <div class="tile-top">
-                                    <span class="tile-name">Visual Identity Branding</span>
-                                    <span class="tile-badge pro">Expert</span>
-                                </div>
-                                <span class="tile-desc">Logo Systems, Color Palettes, Brand Guidelines</span>
-                            </div>
-
-                            <div class="skill-tile">
-                                <div class="tile-top">
-                                    <span class="tile-name">Sketch</span>
-                                    <span class="tile-badge adv">Skilled</span>
-                                </div>
-                                <span class="tile-desc">Vector UI Assets, Responsive Layouts</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Category 3: Tools & Methodologies -->
-                    <div class="skills-card glass">
-                        <div class="skills-card-header">
-                            <div class="skills-icon-box tools">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 data-i18n="skills_cat_tools">ابزارها و استانداردها</h3>
-                                <span class="skills-sublabel">Workflow & Automation</span>
-                            </div>
-                        </div>
-
-                        <div class="tools-bento-grid">
-                            <div class="tool-chip glass">
-                                <span class="tool-dot"></span>
-                                <span class="tool-name">Git & GitHub</span>
-                            </div>
-                            <div class="tool-chip glass">
-                                <span class="tool-dot"></span>
-                                <span class="tool-name">VS Code</span>
-                            </div>
-                            <div class="tool-chip glass">
-                                <span class="tool-dot"></span>
-                                <span class="tool-name">AI Generation Tools</span>
-                            </div>
-                            <div class="tool-chip glass">
-                                <span class="tool-dot"></span>
-                                <span class="tool-name">Anti-gravity</span>
-                            </div>
-                            <div class="tool-chip glass">
-                                <span class="tool-dot"></span>
-                                <span class="tool-name">Responsive Design</span>
-                            </div>
-                            <div class="tool-chip glass">
-                                <span class="tool-dot"></span>
-                                <span class="tool-name">WordPress CMS</span>
-                            </div>
-                            <div class="tool-chip glass">
-                                <span class="tool-dot"></span>
-                                <span class="tool-name">WCAG Accessibility</span>
-                            </div>
-                            <div class="tool-chip glass">
-                                <span class="tool-dot"></span>
-                                <span class="tool-name">Web Performance</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience & Education Timeline Section -->
-        <section id="experience" class="timeline-section scroll-reveal">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title" data-i18n="timeline_title">مسیر شغلی و تحصیلی</h2>
-                    <span class="section-subtitle" data-i18n="timeline_subtitle">سوابق کاری تخصصی و تحصیلات دانشگاهی</span>
-                </div>
-                
-                <div class="timeline-container">
-                    <!-- Experience 1: International Freelancer (1404 - اکنون) -->
-                    <div class="timeline-item timeline-exp">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date-chip" data-i18n="exp1_date">1404 - اکنون</div>
-                        <div class="timeline-content glass">
-                            <div class="timeline-header">
-                                <h3 class="role" data-i18n="exp1_title">فریلنسر بین‌المللی در Freelancer.com (برنامه‌نویس، ادیتور و موشن‌گرافیست)</h3>
-                                <h4 class="company" data-i18n="exp1_company">پروژه‌های دلاری و بین‌المللی</h4>
-                            </div>
-                            <ul class="timeline-details">
-                                <li data-i18n="exp1_d1">یک سال فعالیت پیوسته در Freelancer.com با درآمد دلاری از چندین اکانت: چندین وب‌سایت، چند برنامه تحت ویندوز و تعداد زیادی ویدیوی تدوین‌شده و موشن‌گرافی.</li>
-                                <li data-i18n="exp1_d2">نمونه شاخص: رفع باگ و تحویل نرم‌افزار سی‌شارپ (C#) مرتبط با دولت فدرال آمریکا برای رأی‌دهندگان نابینا (راهنمای صوتی با فقط دو کلیک موس).</li>
-                                <li data-i18n="exp1_d3">ارائه خدمات تخصصی توسعه نرم‌افزار، طراحی وب و تولید محتوای ویدیویی به‌صورت دورکاری.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Experience 2: Web Designer & Developer (1403 - اکنون) -->
-                    <div class="timeline-item timeline-exp">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date-chip" data-i18n="exp2_date">1403 - اکنون</div>
-                        <div class="timeline-content glass">
-                            <div class="timeline-header">
-                                <h3 class="role" data-i18n="exp2_title">طراح و توسعه‌دهنده وب (فریلنسر تخصصی)</h3>
-                                <h4 class="company" data-i18n="exp2_company">پروژه‌های آزادکاری و مستقل</h4>
-                            </div>
-                            <ul class="timeline-details">
-                                <li data-i18n="exp2_d1">طراحی و پیاده‌سازی پروژه‌های متنوع وب شامل پلتفرم‌های فروشگاهی، پورتال‌های خبری و وب‌سایت‌های شخصی/رزومه.</li>
-                                <li data-i18n="exp2_d2">ارائه راهکارهای منعطف از طریق توسعه سیستم‌های مدیریت محتوا (وردپرس) و طراحی اختصاصی بر پایه کدنویسی.</li>
-                                <li data-i18n="exp2_d3">تمرکز بر خلق رابط کاربری (UI) جذاب و تجربه کاربری (UX) روان در پلتفرم‌های دیجیتال.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Experience 3: Web Graphic Designer (1403 - 1404) -->
-                    <div class="timeline-item timeline-exp">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date-chip" data-i18n="exp3_date">1403 - 1404</div>
-                        <div class="timeline-content glass">
-                            <div class="timeline-header">
-                                <h3 class="role" data-i18n="exp3_title">گرافیست وب</h3>
-                                <h4 class="company" data-i18n="exp3_company">سایت نخل مارکت</h4>
-                            </div>
-                            <ul class="timeline-details">
-                                <li data-i18n="exp3_d1">طراحی المان‌های گرافیکی و خلق هویت بصری یکپارچه برای پلتفرم فروشگاهی.</li>
-                                <li data-i18n="exp3_d2">بهینه‌سازی ظاهر سایت برای ارتقای تعامل کاربران، بهبود نرخ کلیک و یکپارچگی بصری.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Education 1: Electrical Engineering (1402 - اکنون) -->
-                    <div class="timeline-item timeline-edu">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date-chip" data-i18n="edu1_date">1402 - اکنون</div>
-                        <div class="timeline-content glass">
-                            <div class="timeline-header">
-                                <h3 class="role" data-i18n="edu1_title">کارشناسی مهندسی برق</h3>
-                                <h4 class="company" data-i18n="edu1_school">دانشگاه شهید چمران اهواز</h4>
-                            </div>
-                            <p class="timeline-desc" data-i18n="edu1_desc">تحصیل در گرایش مهندسی برق به عنوان بستر مناسب تقویت تفکر تحلیلی و حل مسئله در پروژه‌های پیچیده مهندسی و نرم‌افزاری.</p>
-                        </div>
-                    </div>
-
-                    <!-- Experience 4: Visual Content & AI Specialist (1401 - 1404) -->
-                    <div class="timeline-item timeline-exp">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date-chip" data-i18n="exp4_date">1401 - 1404</div>
-                        <div class="timeline-content glass">
-                            <div class="timeline-header">
-                                <h3 class="role" data-i18n="exp4_title">متخصص محتوای بصری و هوش مصنوعی</h3>
-                                <h4 class="company" data-i18n="exp4_company">مجموعه اینتاپاسو (۳ سال همکاری)</h4>
-                            </div>
-                            <ul class="timeline-details">
-                                <li data-i18n="exp4_d1">بهره‌گیری از ابزارهای پیشرفته هوش مصنوعی و تدوین ویدیو برای خلق محتوای دیجیتال متمایز و پیشرو.</li>
-                                <li data-i18n="exp4_d2">طراحی چیدمان بصری و ادیتور شبکه‌های اجتماعی با شناخت دقیق از رفتار و نیازهای مخاطبان دیجیتال.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Portfolio Showcase Section (with Mobile Touch-Scroll, Auto-Scroll & Lightbox) -->
-        <section id="portfolio" class="portfolio-section scroll-reveal">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title"><span data-i18n="portfolio_title">نمونه‌کارها</span></h2>
-                    <span class="section-subtitle" data-i18n="portfolio_subtitle">منتخبی از آخرین طراحی‌ها، افزونه‌ها و پروژه‌های وب من</span>
-                </div>
-                
-                <!-- Filters -->
-                <div class="portfolio-filters">
-                    <button class="filter-btn active" data-filter="all" data-i18n="filter_all">همه</button>
-                    <button class="filter-btn" data-filter="custom" data-i18n="filter_custom">اختصاصی</button>
-                    <button class="filter-btn" data-filter="ai" data-i18n="filter_ai">افزونه و هوش مصنوعی</button>
-                    <button class="filter-btn" data-filter="web" data-i18n="filter_web">توسعه وب و فروشگاهی</button>
-                </div>
-
-                <!-- Portfolio Grid -->
-                <div class="portfolio-grid">
-                    <!-- Project 1 (ChatNegar) -->
-                    <div class="portfolio-item glass" data-category="ai web" id="proj-card-1">
-                        <div class="project-preview-wrapper" id="preview-wrap-1">
-                            <span class="project-status-badge" data-i18n="badge_live">پروژه فعال</span>
-                            <div class="project-shadow-overlay" aria-hidden="true"></div>
-                            <div class="mobile-scroll-hint" aria-hidden="true">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-                                <span data-i18n="hint_touch_scroll">لمس و اسکرول برای مشاهده کل صفحه</span>
-                            </div>
-                            <div class="project-img-box touch-scrollable" id="img-box-1" tabindex="0" role="region" aria-label="تصویر اسکرول‌شونده پروژه چت‌نگار">
-                                <picture>
-                                    <source srcset="assets/images/chatnegar.webp" type="image/webp">
-                                    <img src="assets/images/chatnegar.png" alt="ChatNegar AI" class="project-img" loading="lazy" decoding="async">
-                                </picture>
-                            </div>
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <button class="project-link-icon btn-open-lightbox" data-img="assets/images/chatnegar.webp" data-title="سایت معرفی و افزونه هوش مصنوعی چت‌نگار" aria-label="پیش‌نمایش تمام‌صفحه">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                                    </button>
-                                    <a href="https://mohamadhoseinsabour.github.io/ChatNegar-site/docs/" target="_blank" rel="noopener noreferrer" class="project-link-icon" aria-label="سایت معرفی چت‌نگار" title="مشاهده وب‌سایت">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <div class="project-meta-row">
-                                <span class="project-cat" data-i18n="proj1_cat">افزونه وردپرس و هوش مصنوعی</span>
-                            </div>
-                            <h3 class="project-title" data-i18n="proj1_title">سایت معرفی و افزونه هوش مصنوعی چت‌نگار</h3>
-                            <p class="project-desc" data-i18n="proj1_desc">طراحی و پیاده‌سازی کامل لندینگ‌پیج معرفی محصول و توسعه فنی افزونه هوشمند چت‌بات آنلاین برای وردپرس. این سیستم با اتصال به موتورهای هوش مصنوعی، پاسخ‌گویی خودکار ۲۴/۷، افزایش نرخ تبدیل مشتریان و پشتیبانی سریع در وب‌سایت‌های فروشگاهی را فراهم می‌کند.</p>
-                            
-                            <!-- Interactive Card Controls -->
-                            <div class="project-card-footer">
-                                <button class="btn-card-action btn-autoscroll" data-box="img-box-1" aria-label="اسکرول خودکار">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    <span data-i18n="btn_autoscroll">اسکرول خودکار</span>
-                                </button>
-                                <button class="btn-card-action btn-open-lightbox" data-img="assets/images/chatnegar.webp" data-title="سایت معرفی و افزونه چت‌نگار" aria-label="پیش‌نمایش تمام صفحه">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
-                                    <span data-i18n="btn_fullscreen">نمای کامل</span>
-                                </button>
-                                <a href="https://mohamadhoseinsabour.github.io/ChatNegar-site/docs/" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-primary-action" aria-label="مشاهده وب‌سایت">
-                                    <span data-i18n="view_project">مشاهده آنلاین</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 2 (MaghaleNegar) -->
-                    <div class="portfolio-item glass" data-category="ai web" id="proj-card-2">
-                        <div class="project-preview-wrapper" id="preview-wrap-2">
-                            <span class="project-status-badge" data-i18n="badge_live">پروژه فعال</span>
-                            <div class="project-shadow-overlay" aria-hidden="true"></div>
-                            <div class="mobile-scroll-hint" aria-hidden="true">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-                                <span data-i18n="hint_touch_scroll">لمس و اسکرول برای مشاهده کل صفحه</span>
-                            </div>
-                            <div class="project-img-box touch-scrollable" id="img-box-2" tabindex="0" role="region" aria-label="تصویر اسکرول‌شونده پروژه مقاله‌نگار">
-                                <picture>
-                                    <source srcset="assets/images/maghalenegar.webp" type="image/webp">
-                                    <img src="assets/images/maghalenegar.png" alt="MaghaleNegar AI" class="project-img" loading="lazy" decoding="async">
-                                </picture>
-                            </div>
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <button class="project-link-icon btn-open-lightbox" data-img="assets/images/maghalenegar.webp" data-title="سایت معرفی و افزونه هوش مصنوعی مقاله‌نگار" aria-label="پیش‌نمایش تمام‌صفحه">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                                    </button>
-                                    <a href="https://mohamadhoseinsabour.github.io/MaghaleNegarSite/" target="_blank" rel="noopener noreferrer" class="project-link-icon" aria-label="سایت معرفی مقاله‌نگار" title="مشاهده وب‌سایت">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <div class="project-meta-row">
-                                <span class="project-cat" data-i18n="proj2_cat">افزونه وردپرس و هوش مصنوعی</span>
-                            </div>
-                            <h3 class="project-title" data-i18n="proj2_title">سایت معرفی و افزونه هوش مصنوعی مقاله‌نگار</h3>
-                            <p class="project-desc" data-i18n="proj2_desc">توسعه افزونه پیشرفته هوش مصنوعی مقاله‌نگار و طراحی اختصاصی سایت معرفی آن. این ابزار هوشمند قادر است مقالات کاملاً سئو شده (SEO)، عناوین جذاب، متا دسکریپشن و محصول‌های کامل را با استانداردهای گوگل و به صورت خودکار در وب‌سایت‌های وردپرسی تولید کند.</p>
-                            
-                            <div class="project-card-footer">
-                                <button class="btn-card-action btn-autoscroll" data-box="img-box-2" aria-label="اسکرول خودکار">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    <span data-i18n="btn_autoscroll">اسکرول خودکار</span>
-                                </button>
-                                <button class="btn-card-action btn-open-lightbox" data-img="assets/images/maghalenegar.webp" data-title="سایت معرفی و افزونه مقاله‌نگار" aria-label="پیش‌نمایش تمام صفحه">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
-                                    <span data-i18n="btn_fullscreen">نمای کامل</span>
-                                </button>
-                                <a href="https://mohamadhoseinsabour.github.io/MaghaleNegarSite/" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-primary-action" aria-label="مشاهده وب‌سایت">
-                                    <span data-i18n="view_project">مشاهده آنلاین</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 3 (myResume) -->
-                    <div class="portfolio-item glass" data-category="web" id="proj-card-3">
-                        <div class="project-preview-wrapper" id="preview-wrap-3">
-                            <span class="project-status-badge" data-i18n="badge_live">پروژه فعال</span>
-                            <div class="project-shadow-overlay" aria-hidden="true"></div>
-                            <div class="mobile-scroll-hint" aria-hidden="true">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-                                <span data-i18n="hint_touch_scroll">لمس و اسکرول برای مشاهده کل صفحه</span>
-                            </div>
-                            <div class="project-img-box touch-scrollable" id="img-box-3" tabindex="0" role="region" aria-label="تصویر اسکرول‌شونده پروژه رزومه">
-                                <picture>
-                                    <source srcset="assets/images/myresume.webp" type="image/webp">
-                                    <img src="assets/images/myresume.png" alt="Personal Resume" class="project-img" loading="lazy" decoding="async">
-                                </picture>
-                            </div>
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <button class="project-link-icon btn-open-lightbox" data-img="assets/images/myresume.webp" data-title="سایت رزومه و پورتفولیوی شخصی" aria-label="پیش‌نمایش تمام‌صفحه">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                                    </button>
-                                    <a href="https://mohamadhoseinsabour.github.io/myResume/" target="_blank" rel="noopener noreferrer" class="project-link-icon" aria-label="مشاهده وب‌سایت رزومه" title="مشاهده وب‌سایت">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <div class="project-meta-row">
-                                <span class="project-cat" data-i18n="proj3_cat">توسعه وب / استاتیک</span>
-                            </div>
-                            <h3 class="project-title" data-i18n="proj3_title">سایت رزومه و پورتفولیوی شخصی</h3>
-                            <p class="project-desc" data-i18n="proj3_desc">طراحی و فرانت‌اند اختصاصی وب‌سایت رزومه و پورتفولیوی شخصی به صورت استاتیک و دو زبانه (فارسی و انگلیسی). بهره‌گیری از هویت بصری مدرن، افکت‌های گلس‌مورفیسم، انیمیشن‌های تعاملی اسکرول و رابط کاربری شیک برای نمایش جذاب سوابق کاری و نمونه‌کارها.</p>
-                            
-                            <div class="project-card-footer">
-                                <button class="btn-card-action btn-autoscroll" data-box="img-box-3" aria-label="اسکرول خودکار">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    <span data-i18n="btn_autoscroll">اسکرول خودکار</span>
-                                </button>
-                                <button class="btn-card-action btn-open-lightbox" data-img="assets/images/myresume.webp" data-title="سایت رزومه و پورتفولیوی شخصی" aria-label="پیش‌نمایش تمام صفحه">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
-                                    <span data-i18n="btn_fullscreen">نمای کامل</span>
-                                </button>
-                                <a href="https://mohamadhoseinsabour.github.io/myResume/" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-primary-action" aria-label="مشاهده وب‌سایت">
-                                    <span data-i18n="view_project">مشاهده آنلاین</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 4 (Hosseiny Kala) -->
-                    <div class="portfolio-item glass" data-category="web" id="proj-card-4">
-                        <div class="project-preview-wrapper" id="preview-wrap-4">
-                            <span class="project-status-badge" data-i18n="badge_live">پروژه فعال</span>
-                            <div class="project-shadow-overlay" aria-hidden="true"></div>
-                            <div class="mobile-scroll-hint" aria-hidden="true">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-                                <span data-i18n="hint_touch_scroll">لمس و اسکرول برای مشاهده کل صفحه</span>
-                            </div>
-                            <div class="project-img-box touch-scrollable" id="img-box-4" tabindex="0" role="region" aria-label="تصویر اسکرول‌شونده پروژه حسینی کالا">
-                                <picture>
-                                    <source srcset="assets/images/hosseinykala.webp" type="image/webp">
-                                    <img src="assets/images/hosseinykala.png" alt="Hosseiny Kala" class="project-img" loading="lazy" decoding="async">
-                                </picture>
-                            </div>
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <button class="project-link-icon btn-open-lightbox" data-img="assets/images/hosseinykala.webp" data-title="فروشگاه اینترنتی حسینی کالا" aria-label="پیش‌نمایش تمام‌صفحه">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                                    </button>
-                                    <a href="https://hosseinykala.ir/" target="_blank" rel="noopener noreferrer" class="project-link-icon" aria-label="مشاهده حسینی کالا" title="مشاهده وب‌سایت">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <div class="project-meta-row">
-                                <span class="project-cat" data-i18n="proj4_cat">فروشگاه اینترنتی / E-Commerce</span>
-                            </div>
-                            <h3 class="project-title" data-i18n="proj4_title">فروشگاه اینترنتی حسینی کالا</h3>
-                            <p class="project-desc" data-i18n="proj4_desc">طراحی، چیدمان بصری و توسعه پلتفرم فروشگاهی حسینی کالا در زمینه عرضه آنلاین انواع لوازم خانگی و دستگاه‌های الکترونیکی. تمرکز اصلی بر بهینه‌سازی مسیر خرید کاربر (User Journey)، طراحی بنرهای تبلیغاتی، رابط کاربری روان و دسترسی سریع به کالاها.</p>
-                            
-                            <div class="project-card-footer">
-                                <button class="btn-card-action btn-autoscroll" data-box="img-box-4" aria-label="اسکرول خودکار">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    <span data-i18n="btn_autoscroll">اسکرول خودکار</span>
-                                </button>
-                                <button class="btn-card-action btn-open-lightbox" data-img="assets/images/hosseinykala.webp" data-title="فروشگاه اینترنتی حسینی کالا" aria-label="پیش‌نمایش تمام صفحه">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
-                                    <span data-i18n="btn_fullscreen">نمای کامل</span>
-                                </button>
-                                <a href="https://hosseinykala.ir/" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-primary-action" aria-label="مشاهده وب‌سایت">
-                                    <span data-i18n="view_project">مشاهده آنلاین</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 5 (Nakhl Market) -->
-                    <div class="portfolio-item glass" data-category="web" id="proj-card-5">
-                        <div class="project-preview-wrapper" id="preview-wrap-5">
-                            <span class="project-status-badge" data-i18n="badge_live">پروژه فعال</span>
-                            <div class="project-shadow-overlay" aria-hidden="true"></div>
-                            <div class="mobile-scroll-hint" aria-hidden="true">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-                                <span data-i18n="hint_touch_scroll">لمس و اسکرول برای مشاهده کل صفحه</span>
-                            </div>
-                            <div class="project-img-box touch-scrollable" id="img-box-5" tabindex="0" role="region" aria-label="تصویر اسکرول‌شونده پروژه نخل مارکت">
-                                <picture>
-                                    <source srcset="assets/images/nakhlmarket.webp" type="image/webp">
-                                    <img src="assets/images/nakhlmarket.png" alt="Nakhl Market" class="project-img" loading="lazy" decoding="async">
-                                </picture>
-                            </div>
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <button class="project-link-icon btn-open-lightbox" data-img="assets/images/nakhlmarket.webp" data-title="فروشگاه اینترنتی نخل مارکت" aria-label="پیش‌نمایش تمام‌صفحه">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                                    </button>
-                                    <a href="https://nakhlmarket.com/" target="_blank" rel="noopener noreferrer" class="project-link-icon" aria-label="مشاهده نخل مارکت" title="مشاهده وب‌سایت">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <div class="project-meta-row">
-                                <span class="project-cat" data-i18n="proj5_cat">فروشگاه اینترنتی / گیمینگ</span>
-                            </div>
-                            <h3 class="project-title" data-i18n="proj5_title">فروشگاه اینترنتی نخل مارکت</h3>
-                            <p class="project-desc" data-i18n="proj5_desc">همکاری در تیم طراحی پلتفرم نخل مارکت به عنوان یکی از مرجع‌های اصلی و بزرگ فروشگاه‌های اینترنتی کنسول، بازی و تجهیزات گیمینگ در ایران (۲ سال پیش). طراحی المان‌های گرافیکی، هویت بصری صفحات و ارتقای تعامل کاربران در پلتفرم.</p>
-                            
-                            <div class="project-card-footer">
-                                <button class="btn-card-action btn-autoscroll" data-box="img-box-5" aria-label="اسکرول خودکار">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    <span data-i18n="btn_autoscroll">اسکرول خودکار</span>
-                                </button>
-                                <button class="btn-card-action btn-open-lightbox" data-img="assets/images/nakhlmarket.webp" data-title="فروشگاه اینترنتی نخل مارکت" aria-label="پیش‌نمایش تمام صفحه">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
-                                    <span data-i18n="btn_fullscreen">نمای کامل</span>
-                                </button>
-                                <a href="https://nakhlmarket.com/" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-primary-action" aria-label="مشاهده وب‌سایت">
-                                    <span data-i18n="view_project">مشاهده آنلاین</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 6 (Bakhtiari Kala - Demo) -->
-                    <div class="portfolio-item glass" data-category="web custom" id="proj-card-6">
-                        <div class="project-preview-wrapper" id="preview-wrap-6">
-                            <span class="project-status-badge badge-demo" data-i18n="badge_demo">نسخه دمو</span>
-                            <div class="project-shadow-overlay" aria-hidden="true"></div>
-                            <div class="mobile-scroll-hint" aria-hidden="true">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-                                <span data-i18n="hint_touch_scroll">لمس و اسکرول برای مشاهده کل صفحه</span>
-                            </div>
-                            <div class="project-img-box touch-scrollable" id="img-box-6" tabindex="0" role="region" aria-label="تصویر اسکرول‌شونده پروژه بختیاری کالا">
-                                <picture>
-                                    <source srcset="assets/images/bakhtiarikala.webp" type="image/webp">
-                                    <img src="assets/images/bakhtiarikala.png" alt="Bakhtiari Kala" class="project-img" loading="lazy" decoding="async">
-                                </picture>
-                            </div>
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <button class="project-link-icon btn-open-lightbox" data-img="assets/images/bakhtiarikala.webp" data-title="فروشگاه لوازم خانگی بختیاری کالا (دمو)" aria-label="پیش‌نمایش تمام‌صفحه">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                                    </button>
-                                    <a href="https://bakhtiariikala.ir/" target="_blank" rel="noopener noreferrer" class="project-link-icon" aria-label="مشاهده دموی بختیاری کالا" title="مشاهده نسخه دمو">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <div class="project-meta-row">
-                                <span class="project-cat" data-i18n="proj6_cat">فروشگاه اینترنتی / قالب اختصاصی</span>
-                            </div>
-                            <h3 class="project-title" data-i18n="proj6_title">فروشگاه لوازم خانگی بختیاری کالا</h3>
-                            <p class="project-desc" data-i18n="proj6_desc">طراحی و توسعه فروشگاه اینترنتی لوازم خانگی بختیاری کالا با قالب اختصاصی کدنویسی‌شده از صفر. پروژه در حال حاضر در مرحله دمو قرار دارد و پیش از لانچ رسمی آماده بررسی کامل امکانات، ساختار دسته‌بندی و تجربه خرید موبایل است.</p>
-
-                            <div class="project-card-footer">
-                                <button class="btn-card-action btn-autoscroll" data-box="img-box-6" aria-label="اسکرول خودکار">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    <span data-i18n="btn_autoscroll">اسکرول خودکار</span>
-                                </button>
-                                <button class="btn-card-action btn-open-lightbox" data-img="assets/images/bakhtiarikala.webp" data-title="فروشگاه لوازم خانگی بختیاری کالا (دمو)" aria-label="پیش‌نمایش تمام صفحه">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
-                                    <span data-i18n="btn_fullscreen">نمای کامل</span>
-                                </button>
-                                <a href="https://bakhtiariikala.ir/" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-primary-action" aria-label="مشاهده نسخه دمو">
-                                    <span data-i18n="view_demo">مشاهده دمو</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 7 (Poosta - Offline / Pre-launch, Image Only) -->
-                    <div class="portfolio-item glass" data-category="web ai custom" id="proj-card-7">
-                        <div class="project-preview-wrapper" id="preview-wrap-7">
-                            <span class="project-status-badge badge-offline" data-i18n="badge_offline">آفلاین · پیش‌لانچ</span>
-                            <div class="project-shadow-overlay" aria-hidden="true"></div>
-                            <div class="mobile-scroll-hint" aria-hidden="true">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-                                <span data-i18n="hint_touch_scroll">لمس و اسکرول برای مشاهده کل صفحه</span>
-                            </div>
-                            <div class="project-img-box touch-scrollable" id="img-box-7" tabindex="0" role="region" aria-label="تصویر اسکرول‌شونده پروژه پوستا">
-                                <picture>
-                                    <source srcset="assets/images/pousta.webp" type="image/webp">
-                                    <img src="assets/images/pousta.png" alt="Poosta Skincare Store" class="project-img" loading="lazy" decoding="async">
-                                </picture>
-                            </div>
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <button class="project-link-icon btn-open-lightbox" data-img="assets/images/pousta.webp" data-title="فروشگاه مراقبت پوستی پوستا (آفلاین · پیش‌لانچ)" aria-label="پیش‌نمایش تمام‌صفحه">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <div class="project-meta-row">
-                                <span class="project-cat" data-i18n="proj7_cat">قالب اختصاصی / فروشگاه و AI</span>
-                            </div>
-                            <h3 class="project-title" data-i18n="proj7_title">فروشگاه مراقبت پوستی پوستا</h3>
-                            <p class="project-desc" data-i18n="proj7_desc">طراحی و پیاده‌سازی کامل فروشگاه لوازم مراقبت پوستی برای کلینیک زیبایی با قالب اختصاصی از صفر. مجهز به چت پشتیبان هوشمند، تولید خودکار محتوا و محصول با هوش مصنوعی و اتصال به ترب، ایمالز و باسلام. این پروژه فعلاً در محیط آفلاین است و هنوز لانچ عمومی نشده است.</p>
-
-                            <div class="project-card-footer">
-                                <button class="btn-card-action btn-autoscroll" data-box="img-box-7" aria-label="اسکرول خودکار">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    <span data-i18n="btn_autoscroll">اسکرول خودکار</span>
-                                </button>
-                                <button class="btn-card-action btn-open-lightbox" data-img="assets/images/pousta.webp" data-title="فروشگاه مراقبت پوستی پوستا (آفلاین · پیش‌لانچ)" aria-label="پیش‌نمایش تمام صفحه">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
-                                    <span data-i18n="btn_fullscreen">نمای کامل</span>
-                                </button>
-                                <span class="btn-card-action btn-offline-note" data-i18n="status_offline_only">فقط پیش‌نمایش تصویری</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 8 (Gvest Gold) -->
-                    <div class="portfolio-item glass" data-category="web custom" id="proj-card-8">
-                        <div class="project-preview-wrapper" id="preview-wrap-8">
-                            <span class="project-status-badge" data-i18n="badge_live">پروژه فعال</span>
-                            <div class="project-shadow-overlay" aria-hidden="true"></div>
-                            <div class="mobile-scroll-hint" aria-hidden="true">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-                                <span data-i18n="hint_touch_scroll">لمس و اسکرول برای مشاهده کل صفحه</span>
-                            </div>
-                            <div class="project-img-box touch-scrollable" id="img-box-8" tabindex="0" role="region" aria-label="تصویر اسکرول‌شونده پروژه جی وست">
-                                <picture>
-                                    <source srcset="assets/images/gvestgold.webp" type="image/webp">
-                                    <img src="assets/images/gvestgold.png" alt="Gvest Gold" class="project-img" loading="lazy" decoding="async">
-                                </picture>
-                            </div>
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <button class="project-link-icon btn-open-lightbox" data-img="assets/images/gvestgold.webp" data-title="پلتفرم خرید و فروش طلای آب‌شده جی وست" aria-label="پیش‌نمایش تمام‌صفحه">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                                    </button>
-                                    <a href="https://gvest.gold/" target="_blank" rel="noopener noreferrer" class="project-link-icon" aria-label="مشاهده جی وست" title="مشاهده وب‌سایت">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-info">
-                            <div class="project-meta-row">
-                                <span class="project-cat" data-i18n="proj8_cat">فین‌تک / UI و وردپرس المنتور</span>
-                            </div>
-                            <h3 class="project-title" data-i18n="proj8_title">پلتفرم طلای آب‌شده جی وست</h3>
-                            <p class="project-desc" data-i18n="proj8_desc">همکاری تیمی در طراحی رابط کاربری، تعریف زبان بصری و بخشی از پیاده‌سازی صفحات وردپرس با المنتور برای پلتفرم خرید و فروش آنلاین طلای آب‌شده ۱۸ عیار جی وست با تمرکز بر اعتمادسازی، شفافیت اطلاعات و خوانایی روی موبایل.</p>
-
-                            <div class="project-card-footer">
-                                <button class="btn-card-action btn-autoscroll" data-box="img-box-8" aria-label="اسکرول خودکار">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    <span data-i18n="btn_autoscroll">اسکرول خودکار</span>
-                                </button>
-                                <button class="btn-card-action btn-open-lightbox" data-img="assets/images/gvestgold.webp" data-title="پلتفرم خرید و فروش طلای آب‌شده جی وست" aria-label="پیش‌نمایش تمام صفحه">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
-                                    <span data-i18n="btn_fullscreen">نمای کامل</span>
-                                </button>
-                                <a href="https://gvest.gold/" target="_blank" rel="noopener noreferrer" class="btn-card-action btn-primary-action" aria-label="مشاهده وب‌سایت">
-                                    <span data-i18n="view_project">مشاهده آنلاین</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section (Bento Hub) -->
-        <section id="contact" class="contact-section scroll-reveal">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title" data-i18n="contact_title">تماس با من</h2>
-                    <span class="section-subtitle" data-i18n="contact_subtitle">بیایید گفتگوی خلاقانه را شروع کنیم؛ آماده همکاری و اجرای پروژه‌های نو</span>
-                </div>
-                
-                <div class="contact-grid">
-                    <!-- Contact Cards -->
-                    <div class="contact-info-panel">
-                        <h3 class="panel-title" data-i18n="contact_panel_title">ارتباط مستقیم</h3>
-                        <p class="panel-desc" data-i18n="contact_panel_desc">برای گفتگو درباره همکاری، استخدام یا فقط گپ زدن در حوزه دیزاین و برنامه‌نویسی با من در تماس باشید.</p>
-                        
-                        <div class="contact-cards">
-                            <!-- Phone with Copy Button -->
-                            <div class="contact-card glass">
-                                <div class="card-icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                                </div>
-                                <div class="card-details">
-                                    <span class="card-label" data-i18n="contact_phone">شماره تلفن مستقیم</span>
-                                    <div class="phone-action-row">
-                                        <a href="tel:09039238316" class="card-link" data-i18n="contact_phone_val">09039238316</a>
-                                        <button class="copy-pill-btn" id="copy-phone-btn" aria-label="کپی شماره تماس">
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                            <span data-i18n="btn_copy">کپی</span>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Email -->
-                            <div class="contact-card glass">
-                                <div class="card-icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                                </div>
-                                <div class="card-details">
-                                    <span class="card-label" data-i18n="contact_email">آدرس ایمیل</span>
-                                    <a href="mailto:mmhhss1384@gmail.com" class="card-link">mmhhss1384@gmail.com</a>
-                                </div>
-                            </div>
-
-                            <!-- Location -->
-                            <div class="contact-card glass">
-                                <div class="card-icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                                </div>
-                                <div class="card-details">
-                                    <span class="card-label" data-i18n="contact_location">موقعیت کاری</span>
-                                    <span class="card-link" data-i18n="contact_location_val">اهواز، ایران (فعال در پروژه‌های دورکاری)</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Social Media -->
-                        <div class="social-wrapper">
-                            <span class="social-title" data-i18n="contact_social">شبکه‌های اجتماعی و پیام‌رسان‌ها</span>
-                            <div class="social-links">
-                                <a href="https://github.com/MohamadHoseinSabour" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub" title="GitHub">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                                </a>
-                                <a href="https://wa.me/989039238316" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="WhatsApp" title="WhatsApp: 09039238316">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                                </a>
-                                <a href="https://t.me/N_blood_9" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Telegram" title="Telegram: @N_blood_9">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Direct WhatsApp Composer (Static-host friendly) -->
-                    <form class="contact-form glass" id="contact-form" action="#">
-                        <div class="form-row">
-                            <div class="input-group">
-                                <label for="form-name" data-i18n="form_name_lbl">نام و نام‌خانوادگی</label>
-                                <input type="text" id="form-name" required placeholder="نام شما">
-                            </div>
-                            <div class="input-group">
-                                <label for="form-subject" data-i18n="form_subject_lbl">موضوع پیام</label>
-                                <input type="text" id="form-subject" required placeholder="مثلاً طراحی فروشگاه اینترنتی">
-                            </div>
-                        </div>
-
-                        <div class="input-group">
-                            <label for="form-message" data-i18n="form_message_lbl">توضیح کوتاه پروژه</label>
-                            <textarea id="form-message" rows="5" required placeholder="پیام خود را بنویسید..."></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary submit-btn">
-                            <span data-i18n="form_submit_wa">ادامه گفتگو در واتساپ</span>
-                            <svg class="submit-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                            </svg>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Fullscreen Lightbox Modal for Project Previews -->
-    <div class="preview-lightbox" id="preview-lightbox" role="dialog" aria-modal="true" aria-label="پیش‌نمایش تمام‌صفحه پروژه">
-        <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
-        <div class="lightbox-shell glass">
-            <div class="lightbox-header">
-                <div class="lightbox-title-area">
-                    <span class="lightbox-dot"></span>
-                    <h3 class="lightbox-title" id="lightbox-title">پیش‌نمایش کامل</h3>
-                </div>
-                <div class="lightbox-actions">
-                    <span class="lightbox-hint" data-i18n="lightbox_scroll_hint">برای مشاهده کل پروژه به پایین اسکرول کنید</span>
-                    <button class="lightbox-close-btn" id="lightbox-close" aria-label="بستن پیش‌نمایش">&times;</button>
-                </div>
-            </div>
-            <div class="lightbox-viewport" id="lightbox-viewport">
-                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Full Project Preview" class="lightbox-full-img" id="lightbox-img">
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-brand">
-                <span class="footer-logo">MH.</span>
-                <p class="copyright">
-                    &copy; <span id="current-year">2026</span> <span data-i18n="footer_rights">تمامی حقوق برای محمدحسین صبور محفوظ است. طراحی با عشق و کدنویسی استاندارد.</span>
-                </p>
+    <main id="main-content">
+        <!-- 1. HERO -->
+        <section id="hero" class="section hero-section" data-section="hero">
+            <div class="ambient-glow glow-hero-tr" aria-hidden="true"></div>
+            <div class="ambient-glow glow-hero-bl" aria-hidden="true"></div>
+            <div class="wrap hero-grid" data-content-zone>
+                <div class="hero-copy">
+                    <p class="eyebrow" data-i18n="hero_kicker">پورتفولیو شخصی · اهواز، ایران (دورکاری)</p>
+                    <h1 class="hero-name" data-i18n="hero_name">محمدحسین صبور</h1>
+                    <p class="hero-role" data-i18n="hero_role">توسعه‌دهنده محصولات دیجیتال و نرم‌افزار</p>
+                    <p class="hero-lead" data-i18n="hero_lead">
+                        نرم‌افزار، ابزارهای اتوماسیون و رابط‌های کاربری وب می‌سازم؛ از ارکستراتور چندایجنتی و ربات‌های پردازش داده تا پلتفرم‌های وردپرس و طراحی سیستم‌های محصول.
+                    </p>
+
+                    <ul class="hero-pillars" aria-label="حوزه‌های تخصصی اصلی">
+                        <li data-i18n="hero_p1">توسعه نرم‌افزار و وب</li>
+                        <li data-i18n="hero_p2">هوش مصنوعی و اتوماسیون</li>
+                        <li data-i18n="hero_p3">UI/UX و طراحی محصول</li>
+                    </ul>
+
+                    <div class="hero-actions">
+                        <a href="#selected" class="btn btn-primary" data-i18n="hero_cta_work">مشاهده پروژه‌های منتخب</a>
+                        <div class="cv-menu-wrap">
+                            <button type="button" class="btn btn-secondary" id="cv-menu-btn" aria-expanded="false" aria-haspopup="menu" data-i18n="hero_cta_cv">دانلود رزومه (PDF)</button>
+                            <div class="cv-dropdown" id="cv-dropdown" role="menu" hidden>
+                                <a href="./assets/docs/cv-fa.pdf" role="menuitem" download data-i18n="hero_cv_fa">نسخه فارسی</a>
+                                <a href="./assets/docs/cv-en.pdf" role="menuitem" download data-i18n="hero_cv_en">English</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-social" aria-label="لینک‌های حرفه‌ای">
+                        <a href="https://github.com/MohamadHoseinSabour" target="_blank" rel="noopener noreferrer" class="text-link-mono">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="mailto:mmhhss1384@gmail.com" class="text-link-mono">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            <span dir="ltr">mmhhss1384@gmail.com</span>
+                        </a>
+                        <a href="https://wa.me/989039238316" target="_blank" rel="noopener noreferrer" class="text-link-mono">
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="https://t.me/N_blood_9" target="_blank" rel="noopener noreferrer" class="text-link-mono">
+                            <span>Telegram</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dedicated Hero 3D Stage -->
+                <div class="hero-stage-wrap">
+                    <div class="hero-spirit-stage" id="hero-spirit-stage" data-spirit-anchor="hero" role="img" aria-label="فضای نمایش همراه سه‌بعدی Frosted Spirit">
+                        <div class="stage-ring stage-ring-outer" aria-hidden="true"></div>
+                        <div class="stage-ring stage-ring-inner" aria-hidden="true"></div>
+                        <div class="stage-shadow" aria-hidden="true"></div>
+                        <span class="stage-caption" aria-hidden="true">Frosted Spirit · Interactive 3D</span>
+                    </div>
+                    <p class="hero-spirit-note" data-i18n="hero_spirit_note">همراه تعاملی سه‌بعدی در حاشیه صفحه همراه شما می‌ماند و روی محتوا نمی‌افتد.</p>
+                </div>
             </div>
-            <div class="scroll-to-top" id="scroll-top" aria-label="Back to top" title="بازگشت به بالا">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="12" y1="19" x2="12" y2="5"></line>
-                    <polyline points="5 12 12 5 19 12"></polyline>
-                </svg>
+
+            <!-- Verified Fact Strip -->
+            <div class="wrap">
+                <dl class="fact-strip" data-content-zone>
+                    <div>
+                        <dt data-i18n="meta_strip_1_k">مخازن عمومی گیت‌هاب</dt>
+                        <dd data-i18n="meta_strip_1_v">۲۸ مخزن</dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="meta_strip_2_k">پروژه‌های مستند در این صفحه</dt>
+                        <dd data-i18n="meta_strip_2_v">۲۳ پروژه</dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="meta_strip_3_k">زبان‌های کاری</dt>
+                        <dd data-i18n="meta_strip_3_v">فارسی و انگلیسی</dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="meta_strip_4_k">وضعیت همکاری</dt>
+                        <dd data-i18n="meta_strip_4_v">ریموت · پروژه‌ای و تیمی</dd>
+                    </div>
+                </dl>
             </div>
+        </section>
+
+        <!-- 2. SELECTED CASE STUDIES (4 Flagship Engineering & Product Spreads) -->
+        <section id="selected" class="section section-surface" data-section="selected">
+            <div class="ambient-glow glow-selected" aria-hidden="true"></div>
+            <div class="wrap" data-content-zone>
+                <div class="section-head">
+                    <span class="section-kicker" data-i18n="sel_kicker">Selected Case Studies</span>
+                    <h2 class="section-title" data-i18n="sel_title">پروژه‌های منتخب مهندسی و محصول</h2>
+                    <p class="section-desc" data-i18n="sel_desc">چهار پروژه برگزیده بر اساس عمق فنی، کاربرد واقعی، مستندات موجود و تنوع مهارت‌ها — از ابزار توسعه‌دهنده و بک‌اند پایتون تا معماری پلاگین وردپرس و طراحی محصول.</p>
+                </div>
+                <div class="featured-list" id="featured-list"></div>
+            </div>
+        </section>
+
+        <!-- 3. TECHNICAL SKILLS MATRIX -->
+        <section id="skills" class="section section-frost" data-section="skills">
+            <div class="wrap" data-content-zone>
+                <div class="section-head">
+                    <span class="section-kicker" data-i18n="skills_kicker">Technical Stack</span>
+                    <h2 class="section-title" data-i18n="skills_title">مهارت‌های فنی و ابزارها</h2>
+                    <p class="section-desc" data-i18n="skills_desc">دسته‌بندی واقعی فناوری‌ها متصل به پروژه‌های مستند — بدون نمودار درصدی دلخواه.</p>
+                </div>
+                <div class="skills-grid" id="skills-grid"></div>
+            </div>
+        </section>
+
+        <!-- 4. PROFESSIONAL EXPERIENCE (Separated from Education) -->
+        <section id="experience" class="section section-surface" data-section="experience">
+            <div class="wrap" data-content-zone>
+                <div class="section-head">
+                    <span class="section-kicker" data-i18n="exp_kicker">Career Timeline</span>
+                    <h2 class="section-title" data-i18n="exp_title">سوابق حرفه‌ای</h2>
+                    <p class="section-desc" data-i18n="exp_desc">تجربه‌های کاری و همکاری‌های تخصصی در توسعه وب، نرم‌افزار، هوش مصنوعی و طراحی بصری.</p>
+                </div>
+                <div class="timeline" id="experience-list"></div>
+
+                <div class="edu-lang-grid" id="edu-lang-grid"></div>
+            </div>
+        </section>
+
+        <!-- 5. INTERNATIONAL EXPERIENCE & ACCESSIBILITY HIGHLIGHT -->
+        <section id="international" class="section section-ink-band" data-section="international">
+            <div class="ambient-glow glow-intl" aria-hidden="true"></div>
+            <div class="wrap" data-content-zone>
+                <div class="section-head">
+                    <span class="section-kicker" data-i18n="intl_kicker">International Experience</span>
+                    <h2 class="section-title" data-i18n="intl_title">تجربه همکاری بین‌المللی و دسترسی‌پذیری</h2>
+                    <p class="section-desc" data-i18n="intl_intro">در کنار پروژه‌های داخلی، تجربه یک سال همکاری از طریق Freelancer.com در تحویل پروژه‌های وب، نرم‌افزار ویندوز، رفع باگ و تدوین/موشن‌گرافی برای کارفرماهای بین‌المللی.</p>
+                </div>
+
+                <div class="intl-layout">
+                    <div class="intl-tracks">
+                        <div class="intl-track">
+                            <h3 data-i18n="intl_c1_t">توسعه و رفع باگ وب</h3>
+                            <p data-i18n="intl_c1_d">پیاده‌سازی، اصلاح رابط کاربری و دیباگ وب‌سایت‌ها با ارتباط نوشتاری انگلیسی.</p>
+                        </div>
+                        <div class="intl-track">
+                            <h3 data-i18n="intl_c2_t">نرم‌افزار ویندوز و C#</h3>
+                            <p data-i18n="intl_c2_d">توسعه و رفع اشکال برنامه‌های دسکتاپ تحت ویندوز و جریان‌های کاربری حساس.</p>
+                        </div>
+                        <div class="intl-track">
+                            <h3 data-i18n="intl_c3_t">ویدیو و موشن‌گرافی</h3>
+                            <p data-i18n="intl_c3_d">تدوین ویدیو و تولید موشن‌گرافی به‌عنوان مهارت تکمیلی در پروژه‌های بین‌المللی.</p>
+                        </div>
+                    </div>
+
+                    <article class="a11y-case">
+                        <span class="a11y-badge" data-i18n="a11y_badge">مطالعه موردی مهندسی · محرمانگی مشتری رعایت شده</span>
+                        <h3 data-i18n="a11y_title">رفع باگ سامانه رأی‌گیری صوتی ویژه نابینایان (C#)</h3>
+                        <p data-i18n="a11y_desc">در قالب یک سفارش فریلنسری بین‌المللی، مسئولیت دیباگ و تحویل بخشی از یک نرم‌افزار دسکتاپ C# مرتبط با فرایند رأی‌دهی دسترس‌پذیر (هم‌راستا با یک طرح مرتبط با دولت فدرال آمریکا) بر عهده من بود. تمرکز فنی بر پایداری جریان راهنمای صوتی و ثبت رأی مستقل با دو کلیک ماوس بود.</p>
+                        <p class="a11y-note" data-i18n="a11y_note">توضیح شفاف: این تجربه به‌معنای استخدام مستقیم یا قرارداد رسمی با دولت فدرال آمریکا نیست؛ صرفاً انجام وظیفه فنی دیباگ و تحویل در چارچوب همکاری فریلنسری است و به‌دلیل محرمانگی کارفرما، تصویر یا کد داخلی نمایش داده نمی‌شود.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. COMPREHENSIVE FILTERABLE PROJECT ARCHIVE -->
+        <section id="archive" class="section section-frost" data-section="archive">
+            <div class="ambient-glow glow-archive" aria-hidden="true"></div>
+            <div class="wrap" data-content-zone>
+                <div class="section-head archive-head-row">
+                    <div>
+                        <span class="section-kicker" data-i18n="arch_kicker">Comprehensive Archive</span>
+                        <h2 class="section-title" data-i18n="arch_title">آرشیو کامل پروژه‌ها</h2>
+                        <p class="section-desc" data-i18n="arch_desc">تمام پروژه‌های تاییدشده و عمومی — شامل ابزارهای مهندسی، ربات‌ها، افزونه‌های هوش مصنوعی، فروشگاه‌های اینترنتی و نمونه‌های آزمایشی.</p>
+                    </div>
+                    <p class="archive-count" id="archive-count" aria-live="polite"></p>
+                </div>
+
+                <div class="filter-bar" id="archive-filters" role="tablist" aria-label="فیلتر آرشیو پروژه‌ها"></div>
+                <div class="archive-grid" id="archive-grid"></div>
+                <div class="archive-empty" id="archive-empty" hidden>
+                    <p data-i18n="arch_empty">در این فیلتر پروژه‌ای یافت نشد.</p>
+                    <button type="button" class="btn btn-secondary" id="archive-reset" data-i18n="arch_reset">نمایش همه</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. ABOUT ME -->
+        <section id="about" class="section section-surface" data-section="about">
+            <div class="wrap about-grid" data-content-zone>
+                <div class="about-copy">
+                    <span class="section-kicker" data-i18n="about_kicker">About</span>
+                    <h2 class="section-title" data-i18n="about_title">درباره من و مسیر فنی</h2>
+                    <p data-i18n="about_p1_txt">من دانشجوی کارشناسی مهندسی برق در دانشگاه شهید چمران اهواز هستم و طی چند سال گذشته مسیر حرفه‌ای‌ام از طراحی گرافیک و وب به سمت مهندسی نرم‌افزار، اتوماسیون و سیستم‌های هوش مصنوعی گسترش پیدا کرده است.</p>
+                    <p data-i18n="about_p2_txt">در پروژه‌ها به‌جای پیچیدگی ظاهری، روی ساختار تمیز، مستندسازی شفاف، پایداری روی موبایل و تفکیک درست داده‌های حساس تمرکز می‌کنم. این دیدگاه باعث شده هم در پیاده‌سازی ارکستراتور چندایجنتی و ربات‌های پایتونی راحت باشم و هم در طراحی سیستم رابط کاربری RTL و فروشگاه‌های وردپرسی.</p>
+                    <p data-i18n="about_p3_txt">در حال حاضر مسیر اصلی من توسعه نرم‌افزار، ابزارهای AI و طراحی محصولات دیجیتال است و مهارت‌هایی مانند گرافیک، موشن‌گرافی و تدوین ویدیو را به‌عنوان توانمندی‌های تکمیلی حفظ کرده‌ام.</p>
+                </div>
+                <aside class="about-panel">
+                    <h3 data-i18n="about_hierarchy_title">سلسله‌مراتب تخصص‌ها</h3>
+                    <div class="hierarchy-block primary">
+                        <span class="h-label" data-i18n="about_primary_lbl">حوزه‌های اصلی</span>
+                        <p data-i18n="about_primary_val">توسعه نرم‌افزار و وب · هوش مصنوعی و اتوماسیون · UI/UX و معماری محصول</p>
+                    </div>
+                    <div class="hierarchy-block">
+                        <span class="h-label" data-i18n="about_secondary_lbl">توانمندی‌های تکمیلی</span>
+                        <p data-i18n="about_secondary_val">فروشگاه‌سازهای ووکامرس · طراحی گرافیک · موشن‌گرافی · تدوین ویدیو · همکاری بین‌المللی</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 8. SERVICES & COLLABORATION (Condensed secondary section) -->
+        <section id="services" class="section section-frost" data-section="services">
+            <div class="wrap" data-content-zone>
+                <div class="section-head compact">
+                    <span class="section-kicker" data-i18n="srv_kicker">Collaboration</span>
+                    <h2 class="section-title" data-i18n="srv_title">خدمات و نحوه همکاری</h2>
+                    <p class="section-desc" data-i18n="srv_desc">بخش جانبی برای کسب‌وکارها و تیم‌هایی که به دنبال همکاری پروژه‌ای یا فنی هستند.</p>
+                </div>
+
+                <div class="services-list" id="services-list"></div>
+
+                <div class="collab-lower">
+                    <div class="process-compact">
+                        <h3 class="sub-heading" data-i18n="srv_process_title">روند کار</h3>
+                        <ol class="process-row" id="process-row"></ol>
+                    </div>
+                    <div class="faq-compact">
+                        <h3 class="sub-heading" data-i18n="srv_faq_title">پرسش‌های پرتکرار</h3>
+                        <div class="faq-list" id="faq-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. CONTACT -->
+        <section id="contact" class="section section-surface contact-section" data-section="contact">
+            <div class="ambient-glow glow-contact" aria-hidden="true"></div>
+            <div class="wrap contact-grid" data-content-zone>
+                <div class="contact-info">
+                    <span class="section-kicker" data-i18n="contact_kicker">Contact</span>
+                    <h2 class="section-title" data-i18n="contact_title">ارتباط و شروع گفتگو</h2>
+                    <p class="section-desc" data-i18n="contact_desc">برای فرصت‌های شغلی، همکاری تیمی یا بررسی یک پروژه فنی/محصولی، از یکی از کانال‌های مستقیم زیر در ارتباط باشید.</p>
+
+                    <div class="contact-channels">
+                        <a href="mailto:mmhhss1384@gmail.com" class="channel-row">
+                            <span class="ch-lbl" data-i18n="lbl_email">ایمیل</span>
+                            <span class="ch-val" dir="ltr">mmhhss1384@gmail.com</span>
+                        </a>
+                        <a href="https://github.com/MohamadHoseinSabour" target="_blank" rel="noopener noreferrer" class="channel-row">
+                            <span class="ch-lbl" data-i18n="lbl_github">گیت‌هاب</span>
+                            <span class="ch-val" dir="ltr">github.com/MohamadHoseinSabour</span>
+                        </a>
+                        <a href="https://wa.me/989039238316" target="_blank" rel="noopener noreferrer" class="channel-row">
+                            <span class="ch-lbl" data-i18n="lbl_whatsapp">واتساپ</span>
+                            <span class="ch-val" dir="ltr">0903 923 8316</span>
+                        </a>
+                        <a href="tel:09039238316" class="channel-row">
+                            <span class="ch-lbl" data-i18n="lbl_phone">تماس مستقیم</span>
+                            <span class="ch-val" dir="ltr">0903 923 8316</span>
+                        </a>
+                        <a href="https://t.me/N_blood_9" target="_blank" rel="noopener noreferrer" class="channel-row">
+                            <span class="ch-lbl" data-i18n="lbl_telegram">تلگرام</span>
+                            <span class="ch-val" dir="ltr">@N_blood_9</span>
+                        </a>
+                    </div>
+
+                    <div class="contact-utility">
+                        <button type="button" class="btn btn-secondary btn-sm" id="copy-phone-btn" data-i18n="btn_copy_phone">کپی شماره</button>
+                        <a href="./assets/docs/cv-fa.pdf" class="btn btn-ghost btn-sm" download data-i18n="btn_download_cv_fa">رزومه فارسی (PDF)</a>
+                        <a href="./assets/docs/cv-en.pdf" class="btn btn-ghost btn-sm" download data-i18n="btn_download_cv_en">رزومه انگلیسی (PDF)</a>
+                    </div>
+
+                    <!-- Safe farewell companion anchor (never overlaps form controls) -->
+                    <div class="contact-spirit-stage" id="contact-spirit-stage" data-spirit-anchor="contact" aria-hidden="true"></div>
+                </div>
+
+                <form class="brief-builder" id="brief-form">
+                    <h3 data-i18n="brief_title">سازنده سریع پیش‌نویس پیام (اختیاری)</h3>
+
+                    <div class="brief-field">
+                        <span class="brief-lbl" data-i18n="brief_type_lbl">حوزه:</span>
+                        <div class="brief-chips" id="brief-type-chips"></div>
+                    </div>
+
+                    <div class="brief-field">
+                        <span class="brief-lbl" data-i18n="brief_stage_lbl">وضعیت:</span>
+                        <div class="brief-chips" id="brief-stage-chips"></div>
+                    </div>
+
+                    <div class="brief-field">
+                        <label class="brief-lbl" for="brief-note" data-i18n="brief_note_lbl">توضیح کوتاه یا لینک</label>
+                        <textarea id="brief-note" rows="3" placeholder="لینک مخزن، سایت فعلی یا هدف همکاری..."></textarea>
+                    </div>
+
+                    <div class="brief-preview" id="brief-preview" aria-live="polite"></div>
+
+                    <div class="brief-actions">
+                        <button type="submit" class="btn btn-primary" data-i18n="brief_send_wa">باز کردن در واتساپ</button>
+                        <button type="button" class="btn btn-secondary" id="brief-copy-btn" data-i18n="brief_copy_tg">کپی متن برای تلگرام</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-row">
+            <p data-i18n="footer_copy">© ۲۰۲۶ محمدحسین صبور — اهواز، ایران (دورکاری)</p>
+            <nav class="footer-nav" aria-label="لینک‌های فوتر">
+                <a href="#hero" data-i18n="footer_top">بالای صفحه</a>
+                <a href="#archive" data-i18n="nav_archive">آرشیو</a>
+                <a href="https://github.com/MohamadHoseinSabour" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
         </div>
     </footer>
 
-    <!-- App JavaScript -->
-    <script src="assets/js/app.js?v=2026.3"></script>
+    <!-- Back to Top -->
+    <button type="button" class="back-top-btn" id="back-top-btn" aria-label="بازگشت به بالای صفحه" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+    </button>
+
+    <!-- Case Study Modal -->
+    <div class="modal" id="case-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="case-modal-title">
+        <div class="modal-backdrop" id="case-modal-backdrop"></div>
+        <div class="modal-dialog" role="document">
+            <div class="modal-header">
+                <div class="modal-head-text">
+                    <span class="status-badge" id="case-modal-status"></span>
+                    <h2 id="case-modal-title"></h2>
+                    <p class="modal-subtitle" id="case-modal-subtitle"></p>
+                </div>
+                <button type="button" class="icon-close" id="case-modal-close" aria-label="بستن پنجره">&times;</button>
+            </div>
+            <div class="modal-tabs" id="case-modal-tabs" role="tablist"></div>
+            <div class="modal-body" id="case-modal-body"></div>
+            <div class="modal-footer" id="case-modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Image Lightbox -->
+    <div class="modal lightbox-modal" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
+        <div class="modal-backdrop" id="lightbox-backdrop"></div>
+        <div class="lightbox-dialog" role="document">
+            <div class="modal-header">
+                <h2 id="lightbox-title" class="lightbox-title">پیش‌نمایش تصویر</h2>
+                <button type="button" class="icon-close" id="lightbox-close" aria-label="بستن پنجره">&times;</button>
+            </div>
+            <div class="lightbox-scroll">
+                <img id="lightbox-img" src="" alt="">
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/app.js?v=2026.12"></script>
 </body>
 </html>
