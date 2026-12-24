@@ -40,8 +40,10 @@ const SECTION_TIPS = {
     }
 };
 
-const MAX_YAW = 0.42;   // ~24° natural horizontal limit
-const MAX_PITCH = 0.24; // ~14° natural vertical limit
+const MAX_YAW_DESKTOP = 0.44;   // ~25°
+const MAX_PITCH_DESKTOP = 0.26; // ~15°
+const MAX_YAW_MOBILE = 0.58;    // ~33° (clearly readable on small phone screens!)
+const MAX_PITCH_MOBILE = 0.36;  // ~20.5°
 
 /* Pure monotonic exponential approach — NEVER overshoots, oscillates, or shakes */
 function approach(current, target, rate, dt, epsilon = 0.0005) {
@@ -61,7 +63,8 @@ export class FrostedSpiritCompanion {
         this.activeSection = document.body.getAttribute('data-active-section') || 'hero';
         this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Track ONLY real mouse pointers so mobile scroll swipes never shake gaze
+        // Track scroll distance from last touch so scroll swipes relax gaze gracefully
+        this.gazeScrollAnchor = window.scrollY;
         this.mousePointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5, lastMoveAt: 0 };
         this.smoothMouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
 
@@ -278,6 +281,10 @@ export class FrostedSpiritCompanion {
 
         window.addEventListener('scroll', () => {
             this.scrollY = window.scrollY;
+            // Only relax touch-gaze once user genuinely scrolls away (> 36px)
+            if (this.mousePointer.source === 'touch' && Math.abs(this.scrollY - this.gazeScrollAnchor) > 36) {
+                this.mousePointer.lastMoveAt = 0;
+            }
         }, { passive: true });
 
         document.addEventListener('visibilitychange', () => {
@@ -288,31 +295,38 @@ export class FrostedSpiritCompanion {
             }
         });
 
-        // Real mouse hover tracks continuously; touch updates gaze ONLY on deliberate quick tap (never scroll swipe!)
-        window.addEventListener('pointermove', (e) => {
-            if (e.pointerType !== 'mouse') return;
-            this.mousePointer.x = e.clientX;
-            this.mousePointer.y = e.clientY;
+        // Mouse tracks smoothly on hover; touch tracks immediately on tap/touch-and-hold!
+        const setGaze = (x, y, source) => {
+            this.mousePointer.x = x;
+            this.mousePointer.y = y;
+            this.mousePointer.source = source;
             this.mousePointer.lastMoveAt = performance.now();
-        }, { passive: true });
+            this.gazeScrollAnchor = window.scrollY;
+        };
 
-        window.addEventListener('pointerdown', (e) => {
-            if (e.pointerType === 'touch') {
-                this.touchStart = { x: e.clientX, y: e.clientY, t: performance.now() };
+        window.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'mouse') {
+                setGaze(e.clientX, e.clientY, 'mouse');
             }
         }, { passive: true });
 
-        window.addEventListener('pointerup', (e) => {
-            if (e.pointerType !== 'touch' || !this.touchStart) return;
-            const dx = e.clientX - this.touchStart.x;
-            const dy = e.clientY - this.touchStart.y;
-            const elapsed = performance.now() - this.touchStart.t;
-            this.touchStart = null;
-            // Only treat as intentional gaze tap if finger barely moved and tap was quick
-            if (Math.hypot(dx, dy) < 14 && elapsed < 280) {
-                this.mousePointer.x = e.clientX;
-                this.mousePointer.y = e.clientY;
-                this.mousePointer.lastMoveAt = performance.now();
+        window.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+                setGaze(e.clientX, e.clientY, 'touch');
+            }
+        }, { passive: true });
+
+        // Extra fallback for older iOS Safari / in-app WebViews
+        window.addEventListener('touchstart', (e) => {
+            const t = e.touches && e.touches[0];
+            if (t) setGaze(t.clientX, t.clientY, 'touch');
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            // Follow finger live if the page itself isn't scrolling away
+            if (Math.abs(window.scrollY - this.gazeScrollAnchor) < 12) {
+                const t = e.touches && e.touches[0];
+                if (t) setGaze(t.clientX, t.clientY, 'touch');
             }
         }, { passive: true });
 
@@ -497,14 +511,20 @@ export class FrostedSpiritCompanion {
 
         const dx = lookX - this.current.x;
         const dy = lookY - this.current.y;
-        const zDist = Math.max(540, Math.min(w, h) * 1.05);
+        const isMobile = w < 768;
+        // Shorter virtual depth & slightly wider limits on phones so touch gaze reads unmistakably!
+        const zDist = isMobile
+            ? Math.max(200, w * 0.62)
+            : Math.max(500, Math.min(w, h) * 0.98);
+        const maxYaw = isMobile ? MAX_YAW_MOBILE : MAX_YAW_DESKTOP;
+        const maxPitch = isMobile ? MAX_PITCH_MOBILE : MAX_PITCH_DESKTOP;
 
         const rawYaw = Math.atan2(dx, zDist);
         const rawPitch = Math.atan2(dy, Math.hypot(dx, zDist));
 
         return {
-            yaw: MAX_YAW * Math.tanh(rawYaw / MAX_YAW),
-            pitch: MAX_PITCH * Math.tanh(rawPitch / MAX_PITCH)
+            yaw: maxYaw * Math.tanh(rawYaw / maxYaw),
+            pitch: maxPitch * Math.tanh(rawPitch / maxPitch)
         };
     }
 

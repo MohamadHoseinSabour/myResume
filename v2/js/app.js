@@ -622,7 +622,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Defer Three.js + GLB load until right after first paint for instant load speed
     const boot3D = () => {
-        import('./companion-3d.js?v=2026.8')
+        import('./companion-3d.js?v=2026.9')
             .then(({ FrostedSpiritCompanion }) => {
                 companion = new FrostedSpiritCompanion({
                     canvasId: 'spirit-canvas',
