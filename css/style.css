@@ -897,9 +897,76 @@ body.rtl .scroll-progress-bar {
 
 .hero-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    flex-direction: column;
+    gap: 12px;
     margin-bottom: 18px;
+}
+.hero-contact-cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.hero-call-btn {
+    flex: 1;
+    min-height: 48px;
+    padding-inline: 24px;
+    font-size: 0.96rem;
+    box-shadow: 0 14px 28px -12px rgba(15, 91, 181, 0.58);
+}
+.hero-quick-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+.hero-icon-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 8px 20px -12px rgba(15, 52, 96, 0.24);
+    transition: transform 0.18s var(--ease), background-color 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), box-shadow 0.2s var(--ease);
+}
+.hero-icon-btn:active {
+    transform: scale(0.95);
+}
+.hero-icon-btn.is-whatsapp {
+    color: #169447;
+    background: #F0FAF4;
+    border-color: #BFE8CD;
+}
+.hero-icon-btn.is-whatsapp:hover {
+    background: #169447;
+    border-color: #169447;
+    color: #FFFFFF;
+    box-shadow: 0 12px 24px -10px rgba(22, 148, 71, 0.48);
+}
+.hero-icon-btn.is-telegram {
+    color: #1C8CC9;
+    background: #EFF8FE;
+    border-color: #BEE0F5;
+}
+.hero-icon-btn.is-telegram:hover {
+    background: #1C8CC9;
+    border-color: #1C8CC9;
+    color: #FFFFFF;
+    box-shadow: 0 12px 24px -10px rgba(28, 140, 201, 0.48);
+}
+.hero-secondary-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+@media (min-width: 640px) {
+    .hero-call-btn {
+        flex: 0 0 auto;
+    }
 }
 
 .cv-menu-wrap {

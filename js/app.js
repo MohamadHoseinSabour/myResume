@@ -19,8 +19,8 @@ import {
     FAQS,
     BRIEF_CHIPS,
     SPIRIT_TIPS
-} from './data.js?v=2026.12.1';
-import { renderDiagram } from './diagrams.js?v=2026.12.1';
+} from './data.js?v=2026.12.2';
+import { renderDiagram } from './diagrams.js?v=2026.12.2';
 
 let lang = localStorage.getItem('portfolio_lang') || 'fa';
 let activeFilter = 'web';
@@ -96,6 +96,14 @@ function renderStaticCopy() {
     document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (UI_COPY[lang][key] !== undefined) el.textContent = UI_COPY[lang][key];
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (UI_COPY[lang][key] !== undefined) {
+            el.setAttribute('aria-label', UI_COPY[lang][key]);
+            if (el.hasAttribute('title')) el.setAttribute('title', UI_COPY[lang][key]);
+        }
     });
 
     const hotspot = document.getElementById('spirit-hotspot');
@@ -768,7 +776,7 @@ function bindEvents() {
 }
 
 function bootCompanion() {
-    import('./companion-3d.js?v=2026.12.1')
+    import('./companion-3d.js?v=2026.12.2')
         .then(({ FrostedSpiritCompanion }) => {
             companion = new FrostedSpiritCompanion({
                 canvasId: 'spirit-canvas',
