@@ -544,15 +544,38 @@ function initLightbox() {
     });
 }
 
+function syncIslandRing() {
+    const svg = document.getElementById('island-progress');
+    const rect = document.getElementById('island-progress-rect');
+    const inner = document.querySelector('.topbar-inner');
+    if (!svg || !rect || !inner) return;
+    const w = inner.offsetWidth + 2;
+    const h = inner.offsetHeight + 2;
+    const r = Math.max(10, h / 2 - 1);
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    rect.setAttribute('x', '1.1');
+    rect.setAttribute('y', '1.1');
+    rect.setAttribute('width', String(Math.max(1, w - 2.2)));
+    rect.setAttribute('height', String(Math.max(1, h - 2.2)));
+    rect.setAttribute('rx', String(r));
+    rect.setAttribute('ry', String(r));
+}
+
 function initScrollSpy() {
     const sections = Array.from(document.querySelectorAll('[data-spirit-section]'));
-    const bar = document.getElementById('scroll-progress');
+    const ringRect = document.getElementById('island-progress-rect');
     if (!sections.length) return;
+
+    syncIslandRing();
+    window.addEventListener('resize', syncIslandRing, { passive: true });
 
     let spyTimer = null;
     const onScroll = () => {
         const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        if (bar) bar.style.width = `${Math.min(100, (window.scrollY / docH) * 100)}%`;
+        const pct = Math.max(0, Math.min(100, (window.scrollY / docH) * 100));
+        if (ringRect) {
+            ringRect.style.strokeDashoffset = String(100 - pct);
+        }
 
         // Debounce section switch slightly so rapid mobile scrolling never flickers lanes!
         clearTimeout(spyTimer);
@@ -599,7 +622,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Defer Three.js + GLB load until right after first paint for instant load speed
     const boot3D = () => {
-        import('./companion-3d.js?v=2026.6')
+        import('./companion-3d.js?v=2026.8')
             .then(({ FrostedSpiritCompanion }) => {
                 companion = new FrostedSpiritCompanion({
                     canvasId: 'spirit-canvas',

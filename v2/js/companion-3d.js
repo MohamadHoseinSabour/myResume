@@ -74,9 +74,11 @@ export class FrostedSpiritCompanion {
         this.scrollY = window.scrollY;
         this.smoothScrollY = window.scrollY;
 
-        // Tap-only gentle vertical hop
-        this.hopT = 0;
-        this.isHopping = false;
+        // Tap-only smooth non-jumping hop offset (safe on rapid multi-taps!)
+        this.hopOffset = 0;
+        this.hopTarget = 0;
+        this.hopTimer = null;
+        this.touchStart = null;
         this.bubbleTimer = null;
 
         // Eye blink state
@@ -286,12 +288,32 @@ export class FrostedSpiritCompanion {
             }
         });
 
-        // Strictly ignore touch pointers so scrolling on mobile never whips the gaze around!
+        // Real mouse hover tracks continuously; touch updates gaze ONLY on deliberate quick tap (never scroll swipe!)
         window.addEventListener('pointermove', (e) => {
             if (e.pointerType !== 'mouse') return;
             this.mousePointer.x = e.clientX;
             this.mousePointer.y = e.clientY;
             this.mousePointer.lastMoveAt = performance.now();
+        }, { passive: true });
+
+        window.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'touch') {
+                this.touchStart = { x: e.clientX, y: e.clientY, t: performance.now() };
+            }
+        }, { passive: true });
+
+        window.addEventListener('pointerup', (e) => {
+            if (e.pointerType !== 'touch' || !this.touchStart) return;
+            const dx = e.clientX - this.touchStart.x;
+            const dy = e.clientY - this.touchStart.y;
+            const elapsed = performance.now() - this.touchStart.t;
+            this.touchStart = null;
+            // Only treat as intentional gaze tap if finger barely moved and tap was quick
+            if (Math.hypot(dx, dy) < 14 && elapsed < 280) {
+                this.mousePointer.x = e.clientX;
+                this.mousePointer.y = e.clientY;
+                this.mousePointer.lastMoveAt = performance.now();
+            }
         }, { passive: true });
 
         this.canvas.addEventListener('webglcontextlost', (e) => {
@@ -323,9 +345,16 @@ export class FrostedSpiritCompanion {
     }
 
     onTap() {
-        this.isHopping = true;
-        this.hopT = 0;
-        this.triggerBlink(true);
+        // Smooth additive nudge — never resets mid-air so rapid multi-taps stay silky!
+        this.hopTarget = Math.min(0.24, this.hopTarget + 0.14);
+        clearTimeout(this.hopTimer);
+        this.hopTimer = setTimeout(() => {
+            this.hopTarget = 0;
+        }, 160);
+        // Only start blink if not already mid-blink (prevents harsh snap on rapid multi-taps)
+        if (!this.isBlinking) {
+            this.triggerBlink(true);
+        }
         const lang = this.getLang();
         const tips = SECTION_TIPS[lang] || SECTION_TIPS.fa;
         const msg = tips[this.activeSection] || tips.hero;
@@ -531,23 +560,14 @@ export class FrostedSpiritCompanion {
         this.current.yaw = approach(this.current.yaw, targetYaw, lookRate, dt, 0.001);
         this.current.pitch = approach(this.current.pitch, targetPitch, lookRate, dt, 0.001);
 
-        // Single clean tap hop arc (never oscillates)
-        let hopY = 0;
-        if (this.isHopping) {
-            this.hopT += dt * 3.8;
-            if (this.hopT >= Math.PI) {
-                this.isHopping = false;
-                hopY = 0;
-            } else {
-                hopY = Math.sin(this.hopT) * 0.22;
-            }
-        }
+        // Monotonic smooth hop — silky even during rapid consecutive taps
+        this.hopOffset = approach(this.hopOffset, this.hopTarget, this.hopTarget > this.hopOffset ? 11 : 6.5, dt, 0.001);
 
         const { x, y, vH } = this.screenToWorld(this.current.x, this.current.y);
         const floatY = this.reducedMotion ? 0 : Math.sin(t * 1.45) * 0.042;
         const unitScale = (this.current.size / window.innerHeight) * (vH / 1.55);
 
-        this.rig.position.set(x, y + (floatY + hopY) * unitScale, 0);
+        this.rig.position.set(x, y + (floatY + this.hopOffset) * unitScale, 0);
         this.rig.scale.setScalar(Math.max(0.01, unitScale));
 
         this.rig.rotation.order = 'YXZ';

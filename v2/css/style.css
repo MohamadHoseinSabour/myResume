@@ -101,7 +101,7 @@ body {
         radial-gradient(60% 32% at 50% 0%, rgba(29, 148, 250, 0.085), transparent 72%),
         var(--bg);
     overflow-x: clip;
-    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     -webkit-font-smoothing: antialiased;
 }
 
@@ -308,19 +308,24 @@ summary:focus-visible {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    overflow: hidden;
     pointer-events: auto;
 }
 
-/* Smooth glacier scroll progress bar tucked neatly inside rounded pill */
-.scroll-progress {
+/* SVG glacier scroll-progress border wrapping smoothly around all 4 pill edges */
+.island-progress {
     position: absolute;
-    bottom: 0;
-    inset-inline-start: 0;
-    height: 2.5px;
-    width: 0%;
-    background: linear-gradient(90deg, var(--accent) 0%, var(--frost-blue) 100%);
-    transition: width 0.08s linear;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    pointer-events: none;
+    overflow: visible;
+    z-index: 2;
+}
+
+#island-progress-rect {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 0.08s linear;
 }
 
 .brand {
@@ -1370,38 +1375,49 @@ body.ltr .exp-info h3 {
     color: var(--ink-2);
 }
 
+/* Floating Island Mobile Quick-Action Dock */
 .mobile-dock {
     position: fixed;
-    bottom: 0;
-    inset-inline: 0;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    inset-inline: 14px;
+    max-width: 420px;
+    margin-inline: auto;
     z-index: 60;
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border);
+    padding: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(191, 208, 226, 0.9);
+    box-shadow: 0 14px 36px -14px rgba(20, 32, 41, 0.30), 0 2px 6px rgba(19, 96, 178, 0.06);
     display: grid;
     grid-template-columns: 1.35fr 1fr 1fr;
-    gap: 8px;
+    gap: 6px;
 }
 
 .dock-btn {
-    min-height: 46px;
+    min-height: 44px;
     border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: var(--bg);
+    border: 1px solid transparent;
+    background: var(--bg-alt);
     color: var(--ink);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    transition: transform 0.16s var(--ease), background-color 0.2s var(--ease);
+}
+
+.dock-btn:active {
+    transform: scale(0.96);
 }
 
 .dock-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: linear-gradient(135deg, var(--accent) 0%, #1B74CE 100%);
+    border-color: transparent;
     color: #FFFFFF;
+    box-shadow: 0 6px 16px -8px rgba(19, 96, 178, 0.65);
 }
 
 /* ==========================================================================
@@ -1486,7 +1502,7 @@ body.ltr .exp-info h3 {
 
 .toast {
     position: fixed;
-    bottom: 84px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%) translateY(16px);
     padding: 10px 18px;
