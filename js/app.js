@@ -19,11 +19,11 @@ import {
     FAQS,
     BRIEF_CHIPS,
     SPIRIT_TIPS
-} from './data.js?v=2026.12.3';
+} from './data.js?v=2026.12.4';
 import { renderDiagram } from './diagrams.js?v=2026.12.2';
 
-let lang = localStorage.getItem('portfolio_lang') || 'fa';
-let activeFilter = 'web';
+let lang = localStorage.getItem('portfolio_lang') === 'en' ? 'en' : 'fa';
+let activeFilter = 'all';
 let activeSection = 'hero';
 let openCaseProjectId = null;
 let activeCaseTab = 'overview';
@@ -115,12 +115,7 @@ function renderStaticCopy() {
     const note = document.getElementById('brief-note');
     if (note) note.placeholder = t('brief_note_ph');
 
-    const projCountEl = document.querySelector('[data-i18n="meta_strip_2_v"]');
-    if (projCountEl) {
-        projCountEl.textContent = isRtl
-            ? `${PROJECTS.length.toLocaleString('fa-IR')} پروژه`
-            : `${PROJECTS.length} projects`;
-    }
+    document.getElementById('hero-cv').href = `./assets/docs/cv-${lang}.pdf`;
 }
 
 function renderFeatured() {
@@ -130,9 +125,7 @@ function renderFeatured() {
         .filter((p) => p.featured)
         .sort((a, b) => (a.featuredOrder || 99) - (b.featuredOrder || 99));
 
-    root.innerHTML = featured.map((p, idx) => {
-        const isAlt = idx % 2 === 1;
-        const num = String(idx + 1).padStart(2, '0');
+    root.innerHTML = featured.map((p) => {
         let mediaHtml = '';
         if (p.thumb) {
             mediaHtml = `
@@ -143,25 +136,17 @@ function renderFeatured() {
             mediaHtml = renderDiagram(p.diagramId, lang);
         }
 
-        const primaryLink = p.links?.[0];
         return `
-        <article class="case-spread ${isAlt ? 'is-alt' : ''}">
+        <article class="case-spread">
+            <div class="case-heading">
+                <h3 class="case-title">${esc(p.title[lang])}</h3>
+                ${statusBadgeHtml(p.status)}
+            </div>
             <div class="case-media">${mediaHtml}</div>
             <div class="case-body">
-                <div class="case-meta-top">
-                    <span class="case-num">${num}</span>
-                    ${statusBadgeHtml(p.status)}
-                    <span class="case-num">${esc(p.year)}</span>
-                </div>
-                <h3 class="case-title">${esc(p.title[lang])}</h3>
-                <p class="case-sub">${esc(p.subtitle[lang])}</p>
                 <p class="case-summary">${esc(p.summary[lang])}</p>
-                <div class="case-stack">
-                    ${p.stack.slice(0, 6).map((s) => `<span class="tag-mono">${esc(s)}</span>`).join('')}
-                </div>
                 <div class="case-actions">
-                    <button type="button" class="btn btn-primary btn-sm" data-open-case="${esc(p.id)}">${esc(t('btn_case_study'))}</button>
-                    ${primaryLink ? `<a href="${esc(primaryLink.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${esc(t(primaryLink.labelKey))}</a>` : ''}
+                    <a href="#project-${esc(p.id)}" class="btn btn-secondary" data-open-case="${esc(p.id)}" aria-label="${esc(t('btn_case_study'))}: ${esc(p.title[lang])}">${esc(t('btn_case_study'))}</a>
                 </div>
             </div>
         </article>`;
@@ -231,7 +216,7 @@ function renderExperience() {
             const icon = CATEGORY_ICONS[e.track] || CATEGORY_ICONS.web;
             const accent = esc(e.accent || 'blue');
             return `
-            <article class="tl-item accent-${accent}">
+            <article class="tl-item accent-${accent}"${e.caseProject ? ' id="international"' : ''}>
                 <span class="tl-node accent-${accent}" aria-hidden="true">${icon}</span>
                 <div class="tl-card accent-${accent}">
                     <div class="tl-meta-bar">
@@ -240,10 +225,8 @@ function renderExperience() {
                     </div>
                     <h3 class="tl-role">${esc(e.role[lang])}</h3>
                     <p class="tl-org">${esc(e.org[lang])}</p>
-                    <ul class="tl-details">
-                        ${e.details[lang].map((d) => `<li>${esc(d)}</li>`).join('')}
-                    </ul>
-                    ${e.projectTags?.length ? `<div class="tl-tags">${e.projectTags.map((tag) => `<span class="tag-mono">${esc(tag)}</span>`).join('')}</div>` : ''}
+                    <p class="tl-details">${esc(e.description[lang])}</p>
+                    ${e.caseProject ? `<a class="tl-case-link" href="#project-${esc(e.caseProject)}" data-open-case="${esc(e.caseProject)}">${esc(t('experience_case'))}</a>` : ''}
                 </div>
             </article>`;
         }).join('');
@@ -256,12 +239,11 @@ function renderExperience() {
                 <div class="edu-card-head">
                     <span class="cat-icon-box accent-blue">${CATEGORY_ICONS.edu}</span>
                     <div>
-                        <span class="edu-kicker">${esc(t('edu_label'))} · ${esc(EDUCATION.period[lang])}</span>
+                        <span class="edu-kicker">${esc(t('edu_label'))}</span>
                         <h3>${esc(EDUCATION.degree[lang])}</h3>
                     </div>
                 </div>
                 <p class="edu-school">${esc(EDUCATION.school[lang])}</p>
-                <p class="edu-note">${esc(EDUCATION.note[lang])}</p>
             </div>
             <div class="edu-card">
                 <div class="edu-card-head">
@@ -285,15 +267,15 @@ function renderExperience() {
 }
 
 function renderArchiveFilters() {
-    const bar = document.getElementById('archive-filters');
-    if (!bar) return;
-    bar.innerHTML = ARCHIVE_FILTERS.map((f) => {
+    const select = document.getElementById('archive-filters');
+    const number = new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en');
+    select.innerHTML = ARCHIVE_FILTERS.map((f) => {
         const count = f.id === 'all'
             ? PROJECTS.length
             : PROJECTS.filter((p) => p.categories.includes(f.id)).length;
-        const active = activeFilter === f.id;
-        return `<button type="button" class="filter-btn ${active ? 'is-active' : ''}" role="tab" aria-selected="${active}" data-filter="${esc(f.id)}">${esc(f[lang])} (${count})</button>`;
+        return `<option value="${esc(f.id)}">${esc(f[lang])} (${number.format(count)})</option>`;
     }).join('');
+    select.value = activeFilter;
 }
 
 function renderArchive() {
@@ -307,7 +289,8 @@ function renderArchive() {
         : PROJECTS.filter((p) => p.categories.includes(activeFilter));
 
     if (countEl) {
-        countEl.textContent = `${t('arch_count_prefix')} ${visible.length} ${t('arch_count_of')} ${PROJECTS.length} ${t('arch_count_suffix')}`;
+        const number = new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en');
+        countEl.textContent = `${t('arch_count_prefix')} ${number.format(visible.length)} ${t('arch_count_of')} ${number.format(PROJECTS.length)} ${t('arch_count_suffix')}`;
     }
 
     if (visible.length === 0) {
@@ -322,9 +305,7 @@ function renderArchive() {
             ? `<button type="button" class="arch-card-thumb" data-open-lightbox="${esc(p.visuals?.[0]?.src || p.thumb)}" data-lb-title="${esc(p.title[lang])}" aria-label="${esc(t('btn_open_preview'))}: ${esc(p.title[lang])}">
                     <img src="${esc(p.thumb)}" alt="${esc(p.thumbAlt?.[lang] || p.title[lang])}" loading="lazy" decoding="async" width="480" height="285">
                </button>`
-            : `<button type="button" class="arch-card-thumb is-code" data-open-case="${esc(p.id)}" aria-label="${esc(t('btn_case_study'))}: ${esc(p.title[lang])}">
-                    <span class="arch-code-glyph">${esc(p.stack.slice(0, 2).join(' · '))}</span>
-               </button>`;
+            : '';
 
         const primaryLink = p.links?.[0];
         const primaryCatKey = activeFilter !== 'all' && p.categories.includes(activeFilter) ? activeFilter : p.categories[0];
@@ -338,15 +319,12 @@ function renderArchive() {
                         ${statusBadgeHtml(p.status)}
                         ${primaryCatLabel ? `<span class="arch-cat-pill">${esc(primaryCatLabel)}</span>` : ''}
                     </div>
-                    <span class="case-num">${esc(p.year)}</span>
+                    ${p.year !== '—' ? `<span class="case-num">${esc(p.year)}</span>` : ''}
                 </div>
                 <h3 class="arch-card-title">${esc(p.title[lang])}</h3>
                 <p class="arch-card-sub">${esc(p.subtitle[lang])}</p>
-                <div class="arch-card-tags">
-                    ${p.stack.slice(0, 3).map((s) => `<span class="tag-mono">${esc(s)}</span>`).join('')}
-                </div>
                 <div class="arch-card-actions">
-                    <button type="button" class="btn btn-primary btn-sm" data-open-case="${esc(p.id)}">${esc(t('btn_case_study'))}</button>
+                    <a href="#project-${esc(p.id)}" class="btn btn-primary btn-sm" data-open-case="${esc(p.id)}" aria-label="${esc(t('btn_case_study'))}: ${esc(p.title[lang])}">${esc(t('btn_case_study'))}</a>
                     ${primaryLink ? `<a href="${esc(primaryLink.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">${esc(t(primaryLink.labelKey))}</a>` : ''}
                 </div>
             </div>
@@ -445,9 +423,7 @@ function renderAll() {
    CASE STUDY MODAL
    ========================================================================== */
 function openCaseModal(projectId, triggerEl) {
-    const project = PROJECTS.find((p) => p.id === projectId);
-    if (!project) return;
-    lastFocusedEl = triggerEl || document.activeElement;
+    lastFocusedEl = triggerEl;
     openCaseProjectId = projectId;
     activeCaseTab = 'overview';
     renderCaseModalContent();
@@ -456,7 +432,7 @@ function openCaseModal(projectId, triggerEl) {
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     syncCompanionOverlayState();
-    document.getElementById('case-modal-close')?.focus();
+    document.getElementById('case-modal-close')?.focus({ preventScroll: true });
 }
 
 function closeCaseModal() {
@@ -466,7 +442,30 @@ function closeCaseModal() {
     modal.setAttribute('aria-hidden', 'true');
     openCaseProjectId = null;
     syncCompanionOverlayState();
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+    lastFocusedEl?.focus({ preventScroll: true });
+    lastFocusedEl = null;
+}
+
+function syncCaseFromUrl() {
+    const project = PROJECTS.find((p) => location.hash === `#project-${p.id}`);
+    if (project?.id === openCaseProjectId) return;
+    closeLightbox();
+    if (project) openCaseModal(project.id);
+    else closeCaseModal();
+}
+
+function dismissCase() {
+    if (!openCaseProjectId) return;
+    const project = PROJECTS.find((p) => p.id === openCaseProjectId);
+    closeCaseModal();
+    if (history.state?.fromPortfolio) {
+        history.back();
+    } else {
+        const section = project.featured ? 'selected' : 'archive';
+        history.replaceState(null, '', `#${section}`);
+        document.getElementById(section).scrollIntoView();
+        document.querySelector(`[data-section="${section}"] h2`).focus({ preventScroll: true });
+    }
 }
 
 function renderCaseModalContent() {
@@ -493,10 +492,11 @@ function renderCaseModalContent() {
 
     const tabsEl = document.getElementById('case-modal-tabs');
     tabsEl.innerHTML = tabs.map((tb) => `
-        <button type="button" class="modal-tab ${tb.id === activeCaseTab ? 'is-active' : ''}" role="tab" aria-selected="${tb.id === activeCaseTab}" data-case-tab="${tb.id}">${esc(tb.label)}</button>
+        <button type="button" class="modal-tab" role="tab" id="case-tab-${tb.id}" aria-selected="${tb.id === activeCaseTab}" aria-controls="case-modal-body" tabindex="${tb.id === activeCaseTab ? 0 : -1}" data-case-tab="${tb.id}">${esc(tb.label)}</button>
     `).join('');
 
     const body = document.getElementById('case-modal-body');
+    body.setAttribute('aria-labelledby', `case-tab-${activeCaseTab}`);
     if (activeCaseTab === 'overview') {
         body.innerHTML = `
             <div class="modal-block">
@@ -536,7 +536,7 @@ function renderCaseModalContent() {
         body.innerHTML = `
             <div class="modal-gallery">
                 ${p.visuals.map((v) => `
-                    <figure class="modal-fig">
+                    <figure class="modal-fig${v.portrait ? ' is-portrait' : ''}">
                         <button type="button" data-open-lightbox="${esc(v.src)}" data-lb-title="${esc(v.caption[lang])}" aria-label="${esc(v.caption[lang])}">
                             <img src="${esc(v.preview || v.src)}" alt="${esc(v.caption[lang])}" loading="lazy">
                         </button>
@@ -553,6 +553,13 @@ function renderCaseModalContent() {
     footer.innerHTML = (p.links || []).map((l) => `
         <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="btn ${l.primary ? 'btn-primary' : 'btn-secondary'} btn-sm">${esc(t(l.labelKey))}</a>
     `).join('');
+    body.scrollTop = 0;
+}
+
+function selectCaseTab(tab) {
+    activeCaseTab = tab.dataset.caseTab;
+    renderCaseModalContent();
+    document.getElementById(tab.id)?.focus({ preventScroll: true });
 }
 
 /* ==========================================================================
@@ -580,7 +587,7 @@ function closeLightbox() {
     if (!modal || !modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
-    setTimeout(() => { document.getElementById('lightbox-img').src = ''; }, 160);
+    document.getElementById('lightbox-img').removeAttribute('src');
     syncCompanionOverlayState();
     if (lightboxReturnEl && typeof lightboxReturnEl.focus === 'function') lightboxReturnEl.focus();
 }
@@ -643,7 +650,7 @@ function initScrollSpy() {
             document.body.setAttribute('data-active-section', key);
             companion?.refreshLayout(false);
             navLinks.forEach((lnk) => {
-                const match = lnk.getAttribute('data-nav') === key || (key === 'international' && lnk.getAttribute('data-nav') === 'experience') || (key === 'services' && lnk.getAttribute('data-nav') === 'about');
+                const match = lnk.getAttribute('data-nav') === key;
                 lnk.classList.toggle('is-active', match);
                 if (match) lnk.setAttribute('aria-current', 'true');
                 else lnk.removeAttribute('aria-current');
@@ -667,47 +674,31 @@ function bindEvents() {
         companion?.refreshLayout(true);
     });
 
-    // CV dropdown
-    const cvBtn = document.getElementById('cv-menu-btn');
-    const cvMenu = document.getElementById('cv-dropdown');
-    cvBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const expanded = cvBtn.getAttribute('aria-expanded') === 'true';
-        cvBtn.setAttribute('aria-expanded', String(!expanded));
-        if (cvMenu) cvMenu.hidden = expanded;
-    });
-    document.addEventListener('click', (e) => {
-        if (cvMenu && !cvMenu.hidden && !e.target.closest('.cv-menu-wrap')) {
-            cvMenu.hidden = true;
-            cvBtn?.setAttribute('aria-expanded', 'false');
-        }
-    });
-
     // Mobile drawer
     document.getElementById('menu-toggle')?.addEventListener('click', openDrawer);
     document.getElementById('drawer-close')?.addEventListener('click', closeDrawer);
     document.getElementById('drawer-backdrop')?.addEventListener('click', closeDrawer);
     document.querySelectorAll('.drawer-link').forEach((a) => a.addEventListener('click', closeDrawer));
 
-    // Delegated clicks for archive filters, case studies, lightbox, modal tabs
+    document.getElementById('archive-filters').addEventListener('change', (e) => {
+        activeFilter = e.target.value;
+        renderArchive();
+        companion?.refreshLayout(false);
+    });
+
+    // Delegated clicks for case studies, lightbox, modal tabs and message options
     document.addEventListener('click', (e) => {
-        const filterBtn = e.target.closest('[data-filter]');
-        if (filterBtn) {
-            activeFilter = filterBtn.getAttribute('data-filter');
-            renderArchiveFilters();
-            renderArchive();
-            companion?.refreshLayout(false);
-            return;
-        }
         const caseBtn = e.target.closest('[data-open-case]');
         if (caseBtn) {
-            openCaseModal(caseBtn.getAttribute('data-open-case'), caseBtn);
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            history.pushState({ fromPortfolio: true }, '', caseBtn.hash);
+            openCaseModal(caseBtn.dataset.openCase, caseBtn);
             return;
         }
         const tabBtn = e.target.closest('[data-case-tab]');
         if (tabBtn) {
-            activeCaseTab = tabBtn.getAttribute('data-case-tab');
-            renderCaseModalContent();
+            selectCaseTab(tabBtn);
             return;
         }
         const lbBtn = e.target.closest('[data-open-lightbox]');
@@ -736,20 +727,47 @@ function bindEvents() {
     });
 
     // Modals close
-    document.getElementById('case-modal-close')?.addEventListener('click', closeCaseModal);
-    document.getElementById('case-modal-backdrop')?.addEventListener('click', closeCaseModal);
+    window.addEventListener('hashchange', syncCaseFromUrl);
+    document.getElementById('case-modal-close')?.addEventListener('click', dismissCase);
+    document.getElementById('case-modal-backdrop')?.addEventListener('click', dismissCase);
     document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
     document.getElementById('lightbox-backdrop')?.addEventListener('click', closeLightbox);
 
     document.addEventListener('keydown', (e) => {
+        const overlays = [
+            ['#lightbox.is-open', closeLightbox],
+            ['#case-modal.is-open', dismissCase],
+            ['#mobile-drawer.is-open', closeDrawer]
+        ];
+        const activeOverlay = overlays.find(([selector]) => document.querySelector(selector));
+        if (!activeOverlay) return;
+        const [selector, close] = activeOverlay;
         if (e.key === 'Escape') {
-            if (document.getElementById('lightbox')?.classList.contains('is-open')) closeLightbox();
-            else if (document.getElementById('case-modal')?.classList.contains('is-open')) closeCaseModal();
-            else if (document.getElementById('mobile-drawer')?.classList.contains('is-open')) closeDrawer();
-            else if (cvMenu && !cvMenu.hidden) {
-                cvMenu.hidden = true;
-                cvBtn?.setAttribute('aria-expanded', 'false');
-                cvBtn?.focus();
+            e.preventDefault();
+            close();
+        } else if (e.key === 'Tab') {
+            const stops = Array.from(document.querySelector(selector)
+                .querySelectorAll('button, a[href], [tabindex]'))
+                .filter((el) => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length);
+            const first = stops[0];
+            const last = stops.at(-1);
+            const focused = document.activeElement;
+            if (stops.length && (!stops.includes(focused) || focused === (e.shiftKey ? first : last))) {
+                e.preventDefault();
+                (e.shiftKey ? last : first).focus();
+            }
+        } else if (e.target.matches('[data-case-tab]')) {
+            const tabs = Array.from(document.querySelectorAll('[data-case-tab]'));
+            const index = tabs.indexOf(e.target);
+            const next = {
+                ArrowLeft: index + (lang === 'fa' ? 1 : -1),
+                ArrowRight: index + (lang === 'fa' ? -1 : 1),
+                Home: 0,
+                End: tabs.length - 1
+            }[e.key];
+            if (next !== undefined) {
+                e.preventDefault();
+                selectCaseTab(tabs[(next + tabs.length) % tabs.length]);
             }
         }
     });
@@ -800,13 +818,18 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAll();
     bindEvents();
     initScrollSpy();
+    syncCaseFromUrl();
 
-    // Defer 3D model loading until right after initial paint for fast LCP
-    requestAnimationFrame(() => {
+    const desktop = window.matchMedia('(min-width: 768px)');
+    function loadDesktopCompanion() {
+        if (!desktop.matches) return;
+        desktop.removeEventListener('change', loadDesktopCompanion);
         if ('requestIdleCallback' in window) {
             requestIdleCallback(bootCompanion, { timeout: 400 });
         } else {
             setTimeout(bootCompanion, 120);
         }
-    });
+    }
+    desktop.addEventListener('change', loadDesktopCompanion);
+    loadDesktopCompanion();
 });

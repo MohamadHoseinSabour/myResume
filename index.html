@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>محمدحسین صبور | توسعه‌دهنده محصولات دیجیتال و نرم‌افزار</title>
+    <title>محمدحسین صبور | توسعه‌دهنده وب و اتوماسیون</title>
     <meta name="description" content="پورتفولیو شخصی محمدحسین صبور — توسعه نرم‌افزار و وب، هوش مصنوعی و اتوماسیون، طراحی رابط کاربری و محصولات دیجیتال.">
     <meta name="author" content="MohamadHosein Sabour">
     <meta name="theme-color" content="#F6F9FC">
@@ -13,12 +13,12 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fa_IR">
     <meta property="og:locale:alternate" content="en_US">
-    <meta property="og:title" content="محمدحسین صبور | توسعه‌دهنده محصولات دیجیتال و نرم‌افزار">
+    <meta property="og:title" content="محمدحسین صبور | توسعه‌دهنده وب و اتوماسیون">
     <meta property="og:description" content="توسعه نرم‌افزار و وب، هوش مصنوعی و اتوماسیون، و طراحی محصولات دیجیتال — همراه با مطالعات موردی فنی و آرشیو ۲۴ پروژه مستند.">
     <meta property="og:url" content="https://mohamadhoseinsabour.github.io/myResume/">
     <meta property="og:image" content="https://mohamadhoseinsabour.github.io/myResume/assets/images/og-cover.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MohamadHosein Sabour | Digital Product & Software Developer">
+    <meta name="twitter:title" content="MohamadHosein Sabour | Web & Automation Developer">
     <meta name="twitter:description" content="Software engineering, AI automation, and digital product UI/UX — verified case studies and project archive.">
     <meta name="twitter:image" content="https://mohamadhoseinsabour.github.io/myResume/assets/images/og-cover.png">
 
@@ -30,7 +30,7 @@
     <link rel="preload" href="./assets/fonts/YekanBakh-Bold.woff" as="font" type="font/woff" crossorigin>
     <link rel="preload" href="./assets/fonts/YekanBakh-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 
-    <link rel="stylesheet" href="./css/style.css?v=2026.12.2">
+    <link rel="stylesheet" href="./css/style.css?v=2026.12.4">
 
     <!-- Structured Data (Verified public info only) -->
     <script type="application/ld+json">
@@ -39,7 +39,7 @@
       "@type": "Person",
       "name": "MohamadHosein Sabour",
       "alternateName": "محمدحسین صبور",
-      "jobTitle": "Digital Product & Software Developer",
+      "jobTitle": "Web & Automation Developer",
       "url": "https://mohamadhoseinsabour.github.io/myResume/",
       "sameAs": [
         "https://github.com/MohamadHoseinSabour"
@@ -48,10 +48,6 @@
         "@type": "PostalAddress",
         "addressLocality": "Ahvaz",
         "addressCountry": "IR"
-      },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Shahid Chamran University of Ahvaz"
       },
       "knowsAbout": [
         "Software Development",
@@ -106,18 +102,17 @@
                 <span class="brand-name" data-i18n="brand_name">محمدحسین صبور</span>
             </a>
 
-            <nav class="desktop-nav" aria-label="ناوبری اصلی">
+            <nav class="desktop-nav" aria-label="ناوبری اصلی" data-i18n-aria="nav_label">
                 <a href="#selected" class="nav-link" data-nav="selected" data-i18n="nav_work">پروژه‌ها</a>
-                <a href="#skills" class="nav-link" data-nav="skills" data-i18n="nav_skills">مهارت‌ها</a>
                 <a href="#experience" class="nav-link" data-nav="experience" data-i18n="nav_experience">سوابق</a>
-                <a href="#archive" class="nav-link" data-nav="archive" data-i18n="nav_archive">آرشیو</a>
-                <a href="#about" class="nav-link" data-nav="about" data-i18n="nav_about">درباره من</a>
+                <a href="#skills" class="nav-link" data-nav="skills" data-i18n="nav_skills">مهارت‌ها</a>
                 <a href="#contact" class="nav-link" data-nav="contact" data-i18n="nav_contact">تماس</a>
+                <a href="#archive" class="nav-link" data-nav="archive" data-i18n="nav_archive">آرشیو</a>
             </nav>
 
             <div class="header-actions">
                 <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language to English">EN</button>
-                <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="باز کردن منو">
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="باز کردن منو" data-i18n-aria="nav_menu_open">
                     <span class="menu-bars" aria-hidden="true">
                         <span></span><span></span><span></span>
                     </span>
@@ -131,20 +126,19 @@
     </header>
 
     <!-- Mobile Navigation Drawer -->
-    <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="منوی ناوبری">
+    <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="منوی ناوبری" data-i18n-aria="menu_label">
         <div class="drawer-backdrop" id="drawer-backdrop"></div>
         <div class="drawer-panel">
             <div class="drawer-head">
                 <span class="brand-name" data-i18n="brand_name">محمدحسین صبور</span>
-                <button type="button" class="icon-close" id="drawer-close" aria-label="بستن منو">&times;</button>
+                <button type="button" class="icon-close" id="drawer-close" aria-label="بستن منو" data-i18n-aria="nav_menu_close">&times;</button>
             </div>
-            <nav class="drawer-nav" aria-label="منوی موبایل">
+            <nav class="drawer-nav" aria-label="منوی موبایل" data-i18n-aria="mobile_nav_label">
                 <a href="#selected" class="drawer-link" data-nav="selected" data-i18n="nav_work">پروژه‌ها</a>
-                <a href="#skills" class="drawer-link" data-nav="skills" data-i18n="nav_skills">مهارت‌ها</a>
                 <a href="#experience" class="drawer-link" data-nav="experience" data-i18n="nav_experience">سوابق</a>
-                <a href="#archive" class="drawer-link" data-nav="archive" data-i18n="nav_archive">آرشیو</a>
-                <a href="#about" class="drawer-link" data-nav="about" data-i18n="nav_about">درباره من</a>
+                <a href="#skills" class="drawer-link" data-nav="skills" data-i18n="nav_skills">مهارت‌ها</a>
                 <a href="#contact" class="drawer-link" data-nav="contact" data-i18n="nav_contact">تماس</a>
+                <a href="#archive" class="drawer-link" data-nav="archive" data-i18n="nav_archive">آرشیو</a>
             </nav>
             <div class="drawer-footer">
                 <a href="./assets/docs/cv-fa.pdf" class="btn btn-primary btn-block" download data-i18n="btn_download_cv_fa">رزومه فارسی (PDF)</a>
@@ -165,55 +159,17 @@
             <div class="ambient-glow glow-hero-bl" aria-hidden="true"></div>
             <div class="wrap hero-grid" data-content-zone>
                 <div class="hero-copy">
-                    <p class="eyebrow" data-i18n="hero_kicker">پورتفولیو شخصی · اهواز، ایران (دورکاری)</p>
+                    <p class="eyebrow" data-i18n="hero_kicker">اهواز، ایران · آماده همکاری دورکاری</p>
                     <h1 class="hero-name" data-i18n="hero_name">محمدحسین صبور</h1>
-                    <p class="hero-role" data-i18n="hero_role">توسعه‌دهنده محصولات دیجیتال و نرم‌افزار</p>
-                    <p class="hero-lead" data-i18n="hero_lead">
-                        نرم‌افزار، ابزارهای اتوماسیون و رابط‌های کاربری وب می‌سازم؛ از ارکستراتور چندایجنتی و ربات‌های پردازش داده تا پلتفرم‌های وردپرس و طراحی سیستم‌های محصول.
-                    </p>
-
-                    <ul class="hero-pillars" aria-label="حوزه‌های تخصصی اصلی">
-                        <li data-i18n="hero_p1">توسعه نرم‌افزار و وب</li>
-                        <li data-i18n="hero_p2">هوش مصنوعی و اتوماسیون</li>
-                        <li data-i18n="hero_p3">UI/UX و طراحی محصول</li>
-                    </ul>
-
+                    <p class="hero-role" data-i18n="hero_role">توسعه‌دهنده وب و اتوماسیون</p>
+                    <p class="hero-lead" data-i18n="hero_lead">ابزارهای اتوماسیون و محصولات وردپرسی می‌سازم، از ابزار اجرای چند ایجنت برنامه‌نویسی تا فروشگاه و افزونه پشتیبانی هوشمند.</p>
                     <div class="hero-actions">
-                        <div class="hero-contact-cta">
-                            <a href="tel:09039238316" class="btn btn-primary hero-call-btn">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                                <span data-i18n="hero_cta_call">تماس با من</span>
-                            </a>
-                            <div class="hero-quick-icons">
-                                <a href="https://wa.me/989039238316" target="_blank" rel="noopener noreferrer" class="hero-icon-btn is-whatsapp" aria-label="تماس در واتساپ" title="واتساپ" data-i18n-aria="hero_wa_aria">
-                                    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.23-1.63a11.94 11.94 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.96 0-3.2-1.24-6.2-3.5-8.42zM12.07 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.61-.24-.37a9.89 9.89 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
-                                </a>
-                                <a href="https://t.me/N_blood_9" target="_blank" rel="noopener noreferrer" class="hero-icon-btn is-telegram" aria-label="پیام در تلگرام" title="تلگرام" data-i18n-aria="hero_tg_aria">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="hero-secondary-cta">
-                            <a href="#selected" class="btn btn-secondary" data-i18n="hero_cta_work">مشاهده پروژه‌های منتخب</a>
-                            <div class="cv-menu-wrap">
-                                <button type="button" class="btn btn-ghost" id="cv-menu-btn" aria-expanded="false" aria-haspopup="menu" data-i18n="hero_cta_cv">دانلود رزومه (PDF)</button>
-                                <div class="cv-dropdown" id="cv-dropdown" role="menu" hidden>
-                                    <a href="./assets/docs/cv-fa.pdf" role="menuitem" download data-i18n="hero_cv_fa">نسخه فارسی</a>
-                                    <a href="./assets/docs/cv-en.pdf" role="menuitem" download data-i18n="hero_cv_en">English</a>
-                                </div>
-                            </div>
-                        </div>
+                        <a href="#selected" class="btn btn-primary" data-i18n="hero_cta_work">نمونه‌کارها</a>
+                        <a href="./assets/docs/cv-fa.pdf" class="btn btn-secondary" id="hero-cv" download data-i18n="hero_cta_cv">رزومه PDF</a>
                     </div>
-
-                    <div class="hero-social" aria-label="لینک‌های حرفه‌ای">
-                        <a href="https://github.com/MohamadHoseinSabour" target="_blank" rel="noopener noreferrer" class="text-link-mono">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                            <span>GitHub</span>
-                        </a>
-                        <a href="mailto:mmhhss1384@gmail.com" class="text-link-mono">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                            <span dir="ltr">mmhhss1384@gmail.com</span>
-                        </a>
+                    <div class="hero-social">
+                        <a href="#contact" data-i18n="nav_contact">تماس</a>
+                        <a href="https://github.com/MohamadHoseinSabour" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
                 </div>
 
@@ -225,65 +181,24 @@
                         <div class="stage-shadow" aria-hidden="true"></div>
                         <span class="stage-caption" aria-hidden="true">Frosted Spirit · Interactive 3D</span>
                     </div>
-                    <p class="hero-spirit-note" data-i18n="hero_spirit_note">همراه تعاملی سه‌بعدی در حاشیه صفحه همراه شما می‌ماند و روی محتوا نمی‌افتد.</p>
                 </div>
             </div>
 
-            <!-- Verified Fact Strip -->
-            <div class="wrap">
-                <dl class="fact-strip" data-content-zone>
-                    <div>
-                        <dt data-i18n="meta_strip_1_k">مخازن عمومی گیت‌هاب</dt>
-                        <dd data-i18n="meta_strip_1_v">۲۸ مخزن</dd>
-                    </div>
-                    <div>
-                        <dt data-i18n="meta_strip_2_k">پروژه‌های مستند در این صفحه</dt>
-                        <dd data-i18n="meta_strip_2_v">۲۴ پروژه</dd>
-                    </div>
-                    <div>
-                        <dt data-i18n="meta_strip_3_k">زبان‌های کاری</dt>
-                        <dd data-i18n="meta_strip_3_v">فارسی و انگلیسی</dd>
-                    </div>
-                    <div>
-                        <dt data-i18n="meta_strip_4_k">وضعیت همکاری</dt>
-                        <dd data-i18n="meta_strip_4_v">ریموت · پروژه‌ای و تیمی</dd>
-                    </div>
-                </dl>
-            </div>
         </section>
 
-        <!-- 2. SELECTED CASE STUDIES (4 Flagship Engineering & Product Spreads) -->
         <section id="selected" class="section section-surface" data-section="selected">
-            <div class="ambient-glow glow-selected" aria-hidden="true"></div>
             <div class="wrap" data-content-zone>
-                <div class="section-head">
-                    <span class="section-kicker" data-i18n="sel_kicker">Selected Case Studies</span>
-                    <h2 class="section-title" data-i18n="sel_title">پروژه‌های منتخب مهندسی و محصول</h2>
-                    <p class="section-desc" data-i18n="sel_desc">چهار پروژه برگزیده بر اساس عمق فنی، کاربرد واقعی، مستندات موجود و تنوع مهارت‌ها — از ابزار توسعه‌دهنده و بک‌اند پایتون تا معماری پلاگین وردپرس و طراحی محصول.</p>
-                </div>
+                <h2 class="section-title section-head" tabindex="-1" data-i18n="sel_title">پروژه‌های منتخب</h2>
                 <div class="featured-list" id="featured-list"></div>
+                <a href="#archive" class="btn btn-secondary archive-link" data-i18n="sel_archive">آرشیو همه پروژه‌ها</a>
             </div>
         </section>
 
-        <!-- 3. TECHNICAL SKILLS MATRIX -->
-        <section id="skills" class="section section-frost" data-section="skills">
-            <div class="wrap" data-content-zone>
-                <div class="section-head">
-                    <span class="section-kicker" data-i18n="skills_kicker">Technical Stack</span>
-                    <h2 class="section-title" data-i18n="skills_title">مهارت‌های فنی و ابزارها</h2>
-                    <p class="section-desc" data-i18n="skills_desc">دسته‌بندی واقعی فناوری‌ها متصل به پروژه‌های مستند — بدون نمودار درصدی دلخواه.</p>
-                </div>
-                <div class="skills-grid" id="skills-grid"></div>
-            </div>
-        </section>
-
-        <!-- 4. PROFESSIONAL EXPERIENCE (Separated from Education) -->
         <section id="experience" class="section section-surface" data-section="experience">
             <div class="wrap" data-content-zone>
                 <div class="section-head">
-                    <span class="section-kicker" data-i18n="exp_kicker">Career Timeline</span>
                     <h2 class="section-title" data-i18n="exp_title">سوابق حرفه‌ای</h2>
-                    <p class="section-desc" data-i18n="exp_desc">تجربه‌های کاری و همکاری‌های تخصصی در توسعه وب، نرم‌افزار، هوش مصنوعی و طراحی بصری.</p>
+                    <p id="about" class="section-desc" data-i18n="about_brief">از طراحی گرافیک و وب شروع کردم و امروز روی ساخت ابزارهای اتوماسیون و محصولات وب کار می‌کنم.</p>
                 </div>
                 <div class="timeline" id="experience-list"></div>
 
@@ -291,120 +206,25 @@
             </div>
         </section>
 
-        <!-- 5. INTERNATIONAL EXPERIENCE & ACCESSIBILITY HIGHLIGHT -->
-        <section id="international" class="section section-ink-band" data-section="international">
-            <div class="ambient-glow glow-intl" aria-hidden="true"></div>
+        <section id="skills" class="section section-frost" data-section="skills">
             <div class="wrap" data-content-zone>
                 <div class="section-head">
-                    <span class="section-kicker" data-i18n="intl_kicker">International Experience</span>
-                    <h2 class="section-title" data-i18n="intl_title">تجربه همکاری بین‌المللی و دسترسی‌پذیری</h2>
-                    <p class="section-desc" data-i18n="intl_intro">در کنار پروژه‌های داخلی، تجربه یک سال همکاری از طریق Freelancer.com در تحویل پروژه‌های وب، نرم‌افزار ویندوز، رفع باگ و تدوین/موشن‌گرافی برای کارفرماهای بین‌المللی.</p>
+                    <h2 class="section-title" data-i18n="skills_title">مهارت‌های فنی و ابزارها</h2>
+                    <p class="section-desc" data-i18n="skills_desc">توسعه وب با WordPress و React، اتوماسیون با Node.js و Python، و طراحی رابط‌های راست‌چین.</p>
                 </div>
-
-                <div class="intl-layout">
-                    <div class="intl-tracks">
-                        <div class="intl-track">
-                            <h3 data-i18n="intl_c1_t">توسعه و رفع باگ وب</h3>
-                            <p data-i18n="intl_c1_d">پیاده‌سازی، اصلاح رابط کاربری و دیباگ وب‌سایت‌ها با ارتباط نوشتاری انگلیسی.</p>
-                        </div>
-                        <div class="intl-track">
-                            <h3 data-i18n="intl_c2_t">نرم‌افزار ویندوز و C#</h3>
-                            <p data-i18n="intl_c2_d">توسعه و رفع اشکال برنامه‌های دسکتاپ تحت ویندوز و جریان‌های کاربری حساس.</p>
-                        </div>
-                        <div class="intl-track">
-                            <h3 data-i18n="intl_c3_t">ویدیو و موشن‌گرافی</h3>
-                            <p data-i18n="intl_c3_d">تدوین ویدیو و تولید موشن‌گرافی به‌عنوان مهارت تکمیلی در پروژه‌های بین‌المللی.</p>
-                        </div>
-                    </div>
-
-                    <article class="a11y-case">
-                        <span class="a11y-badge" data-i18n="a11y_badge">مطالعه موردی مهندسی · محرمانگی مشتری رعایت شده</span>
-                        <h3 data-i18n="a11y_title">رفع باگ سامانه رأی‌گیری صوتی ویژه نابینایان (C#)</h3>
-                        <p data-i18n="a11y_desc">در قالب یک سفارش فریلنسری بین‌المللی، مسئولیت دیباگ و تحویل بخشی از یک نرم‌افزار دسکتاپ C# مرتبط با فرایند رأی‌دهی دسترس‌پذیر (هم‌راستا با یک طرح مرتبط با دولت فدرال آمریکا) بر عهده من بود. تمرکز فنی بر پایداری جریان راهنمای صوتی و ثبت رأی مستقل با دو کلیک ماوس بود.</p>
-                        <p class="a11y-note" data-i18n="a11y_note">توضیح شفاف: این تجربه به‌معنای استخدام مستقیم یا قرارداد رسمی با دولت فدرال آمریکا نیست؛ صرفاً انجام وظیفه فنی دیباگ و تحویل در چارچوب همکاری فریلنسری است و به‌دلیل محرمانگی کارفرما، تصویر یا کد داخلی نمایش داده نمی‌شود.</p>
-                    </article>
-                </div>
+                <details class="portfolio-details">
+                    <summary data-i18n="skills_expand">جزئیات مهارت‌ها و پروژه‌های مرتبط</summary>
+                    <div class="skills-grid" id="skills-grid"></div>
+                </details>
             </div>
         </section>
 
-        <!-- 6. COMPREHENSIVE FILTERABLE PROJECT ARCHIVE -->
-        <section id="archive" class="section section-frost" data-section="archive">
-            <div class="ambient-glow glow-archive" aria-hidden="true"></div>
-            <div class="wrap" data-content-zone>
-                <div class="section-head archive-head-row">
-                    <div>
-                        <span class="section-kicker" data-i18n="arch_kicker">Comprehensive Archive</span>
-                        <h2 class="section-title" data-i18n="arch_title">آرشیو کامل پروژه‌ها</h2>
-                        <p class="section-desc" data-i18n="arch_desc">تمام پروژه‌های تاییدشده و عمومی — شامل ابزارهای مهندسی، ربات‌ها، افزونه‌های هوش مصنوعی، فروشگاه‌های اینترنتی و نمونه‌های آزمایشی.</p>
-                    </div>
-                    <p class="archive-count" id="archive-count" aria-live="polite"></p>
-                </div>
-
-                <div class="filter-bar" id="archive-filters" role="tablist" aria-label="فیلتر آرشیو پروژه‌ها"></div>
-                <div class="archive-grid" id="archive-grid"></div>
-                <div class="archive-empty" id="archive-empty" hidden>
-                    <p data-i18n="arch_empty">در این فیلتر پروژه‌ای یافت نشد.</p>
-                    <button type="button" class="btn btn-secondary" id="archive-reset" data-i18n="arch_reset">نمایش همه</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. ABOUT ME -->
-        <section id="about" class="section section-surface" data-section="about">
-            <div class="wrap about-grid" data-content-zone>
-                <div class="about-copy">
-                    <span class="section-kicker" data-i18n="about_kicker">About</span>
-                    <h2 class="section-title" data-i18n="about_title">درباره من و مسیر فنی</h2>
-                    <p data-i18n="about_p1_txt">من دانشجوی کارشناسی مهندسی برق در دانشگاه شهید چمران اهواز هستم و طی چند سال گذشته مسیر حرفه‌ای‌ام از طراحی گرافیک و وب به سمت مهندسی نرم‌افزار، اتوماسیون و سیستم‌های هوش مصنوعی گسترش پیدا کرده است.</p>
-                    <p data-i18n="about_p2_txt">در پروژه‌ها به‌جای پیچیدگی ظاهری، روی ساختار تمیز، مستندسازی شفاف، پایداری روی موبایل و تفکیک درست داده‌های حساس تمرکز می‌کنم. این دیدگاه باعث شده هم در پیاده‌سازی ارکستراتور چندایجنتی و ربات‌های پایتونی راحت باشم و هم در طراحی سیستم رابط کاربری RTL و فروشگاه‌های وردپرسی.</p>
-                    <p data-i18n="about_p3_txt">در حال حاضر مسیر اصلی من توسعه نرم‌افزار، ابزارهای AI و طراحی محصولات دیجیتال است و مهارت‌هایی مانند گرافیک، موشن‌گرافی و تدوین ویدیو را به‌عنوان توانمندی‌های تکمیلی حفظ کرده‌ام.</p>
-                </div>
-                <aside class="about-panel">
-                    <h3 data-i18n="about_hierarchy_title">سلسله‌مراتب تخصص‌ها</h3>
-                    <div class="hierarchy-block primary">
-                        <span class="h-label" data-i18n="about_primary_lbl">حوزه‌های اصلی</span>
-                        <p data-i18n="about_primary_val">توسعه نرم‌افزار و وب · هوش مصنوعی و اتوماسیون · UI/UX و معماری محصول</p>
-                    </div>
-                    <div class="hierarchy-block">
-                        <span class="h-label" data-i18n="about_secondary_lbl">توانمندی‌های تکمیلی</span>
-                        <p data-i18n="about_secondary_val">فروشگاه‌سازهای ووکامرس · طراحی گرافیک · موشن‌گرافی · تدوین ویدیو · همکاری بین‌المللی</p>
-                    </div>
-                </aside>
-            </div>
-        </section>
-
-        <!-- 8. SERVICES & COLLABORATION (Condensed secondary section) -->
-        <section id="services" class="section section-frost" data-section="services">
-            <div class="wrap" data-content-zone>
-                <div class="section-head compact">
-                    <span class="section-kicker" data-i18n="srv_kicker">Collaboration</span>
-                    <h2 class="section-title" data-i18n="srv_title">خدمات و نحوه همکاری</h2>
-                    <p class="section-desc" data-i18n="srv_desc">بخش جانبی برای کسب‌وکارها و تیم‌هایی که به دنبال همکاری پروژه‌ای یا فنی هستند.</p>
-                </div>
-
-                <div class="services-list" id="services-list"></div>
-
-                <div class="collab-lower">
-                    <div class="process-compact">
-                        <h3 class="sub-heading" data-i18n="srv_process_title">روند کار</h3>
-                        <ol class="process-row" id="process-row"></ol>
-                    </div>
-                    <div class="faq-compact">
-                        <h3 class="sub-heading" data-i18n="srv_faq_title">پرسش‌های پرتکرار</h3>
-                        <div class="faq-list" id="faq-list"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 9. CONTACT -->
         <section id="contact" class="section section-surface contact-section" data-section="contact">
             <div class="ambient-glow glow-contact" aria-hidden="true"></div>
             <div class="wrap contact-grid" data-content-zone>
                 <div class="contact-info">
-                    <span class="section-kicker" data-i18n="contact_kicker">Contact</span>
                     <h2 class="section-title" data-i18n="contact_title">ارتباط و شروع گفتگو</h2>
-                    <p class="section-desc" data-i18n="contact_desc">برای فرصت‌های شغلی، همکاری تیمی یا بررسی یک پروژه فنی/محصولی، از یکی از کانال‌های مستقیم زیر در ارتباط باشید.</p>
+                    <p class="section-desc" data-i18n="contact_desc">برای فرصت شغلی یا همکاری پروژه‌ای در تماس باش.</p>
 
                     <div class="contact-channels">
                         <a href="mailto:mmhhss1384@gmail.com" class="channel-row">
@@ -439,30 +259,68 @@
                     <div class="contact-spirit-stage" id="contact-spirit-stage" data-spirit-anchor="contact" aria-hidden="true"></div>
                 </div>
 
-                <form class="brief-builder" id="brief-form">
-                    <h3 data-i18n="brief_title">سازنده سریع پیش‌نویس پیام (اختیاری)</h3>
+                <details class="portfolio-details" id="services">
+                    <summary data-i18n="srv_title">خدمات و همکاری پروژه‌ای</summary>
+                    <div class="services-list" id="services-list"></div>
 
-                    <div class="brief-field">
-                        <span class="brief-lbl" data-i18n="brief_type_lbl">حوزه:</span>
-                        <div class="brief-chips" id="brief-type-chips"></div>
+                    <div class="collab-lower">
+                        <div class="process-compact">
+                            <h3 class="sub-heading" data-i18n="srv_process_title">روند کار</h3>
+                            <ol class="process-row" id="process-row"></ol>
+                        </div>
+                        <div class="faq-compact">
+                            <h3 class="sub-heading" data-i18n="srv_faq_title">پرسش‌های پرتکرار</h3>
+                            <div class="faq-list" id="faq-list"></div>
+                        </div>
                     </div>
 
-                    <div class="brief-field">
-                        <span class="brief-lbl" data-i18n="brief_stage_lbl">وضعیت:</span>
-                        <div class="brief-chips" id="brief-stage-chips"></div>
-                    </div>
+                    <form class="brief-builder" id="brief-form">
+                        <h3 data-i18n="brief_title">سازنده سریع پیش‌نویس پیام (اختیاری)</h3>
 
-                    <div class="brief-field">
-                        <label class="brief-lbl" for="brief-note" data-i18n="brief_note_lbl">توضیح کوتاه یا لینک</label>
-                        <textarea id="brief-note" rows="3" placeholder="لینک مخزن، سایت فعلی یا هدف همکاری..."></textarea>
-                    </div>
+                        <div class="brief-field">
+                            <span class="brief-lbl" data-i18n="brief_type_lbl">حوزه:</span>
+                            <div class="brief-chips" id="brief-type-chips"></div>
+                        </div>
 
-                    <div class="brief-preview" id="brief-preview" aria-live="polite"></div>
+                        <div class="brief-field">
+                            <span class="brief-lbl" data-i18n="brief_stage_lbl">وضعیت:</span>
+                            <div class="brief-chips" id="brief-stage-chips"></div>
+                        </div>
 
-                    <div class="brief-actions">
-                        <button type="submit" class="btn btn-primary btn-block" data-i18n="brief_send_wa">باز کردن در واتساپ</button>
+                        <div class="brief-field">
+                            <label class="brief-lbl" for="brief-note" data-i18n="brief_note_lbl">توضیح کوتاه یا لینک</label>
+                            <textarea id="brief-note" rows="3" placeholder="لینک مخزن، سایت فعلی یا هدف همکاری..."></textarea>
+                        </div>
+
+                        <div class="brief-preview" id="brief-preview" aria-live="polite"></div>
+
+                        <div class="brief-actions">
+                            <button type="submit" class="btn btn-primary btn-block" data-i18n="brief_send_wa">باز کردن در واتساپ</button>
+                        </div>
+                    </form>
+                </details>
+            </div>
+        </section>
+
+        <section id="archive" class="section section-frost" data-section="archive">
+            <div class="ambient-glow glow-archive" aria-hidden="true"></div>
+            <div class="wrap" data-content-zone>
+                <div class="section-head archive-head-row">
+                    <div>
+                        <h2 class="section-title" tabindex="-1" data-i18n="arch_title">آرشیو کامل پروژه‌ها</h2>
                     </div>
-                </form>
+                    <p class="archive-count" id="archive-count" aria-live="polite"></p>
+                </div>
+
+                <div class="archive-toolbar">
+                    <label for="archive-filters" data-i18n="arch_filter_label">دسته‌بندی پروژه‌ها</label>
+                    <select id="archive-filters"></select>
+                </div>
+                <div class="archive-grid" id="archive-grid"></div>
+                <div class="archive-empty" id="archive-empty" hidden>
+                    <p data-i18n="arch_empty">در این فیلتر پروژه‌ای یافت نشد.</p>
+                    <button type="button" class="btn btn-secondary" id="archive-reset" data-i18n="arch_reset">نمایش همه</button>
+                </div>
             </div>
         </section>
     </main>
@@ -470,7 +328,7 @@
     <footer class="site-footer">
         <div class="wrap footer-row">
             <p data-i18n="footer_copy">© ۲۰۲۶ محمدحسین صبور — اهواز، ایران (دورکاری)</p>
-            <nav class="footer-nav" aria-label="لینک‌های فوتر">
+            <nav class="footer-nav" aria-label="لینک‌های فوتر" data-i18n-aria="footer_nav_label">
                 <a href="#hero" data-i18n="footer_top">بالای صفحه</a>
                 <a href="#archive" data-i18n="nav_archive">آرشیو</a>
                 <a href="https://github.com/MohamadHoseinSabour" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -479,7 +337,7 @@
     </footer>
 
     <!-- Back to Top -->
-    <button type="button" class="back-top-btn" id="back-top-btn" aria-label="بازگشت به بالای صفحه" hidden>
+    <button type="button" class="back-top-btn" id="back-top-btn" aria-label="بازگشت به بالای صفحه" data-i18n-aria="back_top" hidden>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
     </button>
 
@@ -493,10 +351,10 @@
                     <h2 id="case-modal-title"></h2>
                     <p class="modal-subtitle" id="case-modal-subtitle"></p>
                 </div>
-                <button type="button" class="icon-close" id="case-modal-close" aria-label="بستن پنجره">&times;</button>
+                <button type="button" class="icon-close" id="case-modal-close" aria-label="بستن پنجره" data-i18n-aria="modal_close">&times;</button>
             </div>
-            <div class="modal-tabs" id="case-modal-tabs" role="tablist"></div>
-            <div class="modal-body" id="case-modal-body"></div>
+            <div class="modal-tabs" id="case-modal-tabs" role="tablist" aria-label="بخش‌های پروژه" data-i18n-aria="modal_tabs_label"></div>
+            <div class="modal-body" id="case-modal-body" role="tabpanel" tabindex="0"></div>
             <div class="modal-footer" id="case-modal-footer"></div>
         </div>
     </div>
@@ -507,16 +365,16 @@
         <div class="lightbox-dialog" role="document">
             <div class="modal-header">
                 <h2 id="lightbox-title" class="lightbox-title">پیش‌نمایش تصویر</h2>
-                <button type="button" class="icon-close" id="lightbox-close" aria-label="بستن پنجره">&times;</button>
+                <button type="button" class="icon-close" id="lightbox-close" aria-label="بستن پنجره" data-i18n-aria="modal_close">&times;</button>
             </div>
             <div class="lightbox-scroll">
-                <img id="lightbox-img" src="" alt="">
+                <img id="lightbox-img" alt="">
             </div>
         </div>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/app.js?v=2026.12.3"></script>
+    <script type="module" src="./js/app.js?v=2026.12.4"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <div align="center">
 
 # محمدحسین صبور | MohamadHosein Sabour
-### توسعه‌دهنده محصولات دیجیتال و نرم‌افزار • Digital Product & Software Developer
+### توسعه‌دهنده وب و اتوماسیون • Web & Automation Developer
 
 [![Portfolio](https://img.shields.io/badge/مشاهده_پورتفولیو_آنلاین-Live_Portfolio-0F5BB5?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mohamadhoseinsabour.github.io/myResume/)
 [![GitHub](https://img.shields.io/badge/GitHub-MohamadHoseinSabour-181717?style=for-the-badge&logo=github)](https://github.com/MohamadHoseinSabour)
@@ -14,9 +14,9 @@
 
 ## درباره این وب‌سایت
 
-پورتفولیوی شخصی **دوزبانه (فارسی / انگلیسی)** با طراحی روشن، یخی و همراه سه‌بعدی تعاملی (**Frosted Spirit**)، شامل:
-- ۴ مطالعه موردی منتخب (`PhaseHerd`، پروژه دسترسی‌پذیری `C#`، `ChatNegar`، `Varno MVP`)
-- آرشیو فیلترپذیر **۲۴ پروژه** با فیلتر پیش‌فرض **توسعه وب**
+پورتفولیوی شخصی **دوزبانه (فارسی / انگلیسی)** با اولویت نسخه موبایل و همراه سه‌بعدی **Frosted Spirit** در دسکتاپ، شامل:
+- سه پروژه منتخب با لینک مستقیم (`PhaseHerd`، `ChatNegar` و `HIMU`)
+- آرشیو فیلترپذیر **۲۴ پروژه** با نمایش همه پروژه‌ها در حالت پیش‌فرض
 - ماتریس دسته‌بندی‌شده مهارت‌های فنی متصل به پروژه‌های واقعی
 - تایم‌لاین ساختاریافته سوابق حرفه‌ای و بخش مستقل تحصیلات و زبان‌ها
 - رزومه‌های قابل دانلود [فارسی (PDF)](./assets/docs/cv-fa.pdf) و [انگلیسی (PDF)](./assets/docs/cv-en.pdf)

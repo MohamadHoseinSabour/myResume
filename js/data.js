@@ -19,49 +19,40 @@ export const SITE_META = {
 
 export const UI_COPY = {
     fa: {
-        doc_title: 'محمدحسین صبور | توسعه‌دهنده محصولات دیجیتال و نرم‌افزار',
-        doc_desc: 'پورتفولیو شخصی محمدحسین صبور — توسعه نرم‌افزار و وب، هوش مصنوعی و اتوماسیون، طراحی رابط کاربری و محصولات دیجیتال.',
+        doc_title: "محمدحسین صبور | توسعه‌دهنده وب و اتوماسیون",
+        doc_desc: "نمونه‌کارهای محمدحسین صبور در توسعه وب، اتوماسیون و محصولات وردپرسی.",
         skip_link: 'رفتن به محتوای اصلی',
         brand_name: 'محمدحسین صبور',
         nav_work: 'پروژه‌ها',
         nav_skills: 'مهارت‌ها',
         nav_experience: 'سوابق',
         nav_archive: 'آرشیو',
-        nav_about: 'درباره من',
         nav_contact: 'تماس',
         nav_menu_open: 'باز کردن منو',
         nav_menu_close: 'بستن منو',
 
-        hero_kicker: 'پورتفولیو شخصی · اهواز، ایران (دورکاری)',
+        hero_kicker: "اهواز، ایران · آماده همکاری دورکاری",
         hero_name: 'محمدحسین صبور',
-        hero_role: 'توسعه‌دهنده محصولات دیجیتال و نرم‌افزار',
-        hero_lead: 'نرم‌افزار، ابزارهای اتوماسیون و رابط‌های کاربری وب می‌سازم؛ از ارکستراتور چندایجنتی و ربات‌های پردازش داده تا پلتفرم‌های وردپرس و طراحی سیستم‌های محصول.',
-        hero_p1: 'توسعه نرم‌افزار و وب',
-        hero_p2: 'هوش مصنوعی و اتوماسیون',
-        hero_p3: 'UI/UX و طراحی محصول',
-        hero_cta_call: 'تماس با من',
-        hero_wa_aria: 'تماس در واتساپ',
-        hero_tg_aria: 'پیام در تلگرام',
-        hero_cta_work: 'مشاهده پروژه‌های منتخب',
-        hero_cta_cv: 'دانلود رزومه (PDF)',
-        hero_cv_fa: 'نسخه فارسی',
-        hero_cv_en: 'English',
-        hero_spirit_note: 'همراه تعاملی سه‌بعدی در حاشیه صفحه همراه شما می‌ماند و روی محتوا نمی‌افتد.',
+        hero_role: "توسعه‌دهنده وب و اتوماسیون",
+        hero_lead: "ابزارهای اتوماسیون و محصولات وردپرسی می‌سازم، از ابزار اجرای چند ایجنت برنامه‌نویسی تا فروشگاه و افزونه پشتیبانی هوشمند.",
+        hero_cta_work: "نمونه‌کارها",
+        hero_cta_cv: "رزومه PDF",
         hero_stage_label: 'فضای نمایش همراه سه‌بعدی Frosted Spirit',
 
-        meta_strip_1_k: 'مخازن عمومی گیت‌هاب',
-        meta_strip_1_v: '۲۸ مخزن',
-        meta_strip_2_k: 'پروژه‌های مستند در این صفحه',
-        meta_strip_2_v: '۲۴ پروژه',
-        meta_strip_3_k: 'زبان‌های کاری',
-        meta_strip_3_v: 'فارسی و انگلیسی',
-        meta_strip_4_k: 'وضعیت همکاری',
-        meta_strip_4_v: 'ریموت · پروژه‌ای و تیمی',
 
-        sel_kicker: 'Selected Case Studies',
-        sel_title: 'پروژه‌های منتخب مهندسی و محصول',
-        sel_desc: 'چهار پروژه منتخب بر اساس عمق فنی، تجربه بین‌المللی، هوش مصنوعی و طراحی محصول — شامل ارکستراتور چندایجنتی PhaseHerd، پروژه دسترسی‌پذیری C#، افزونه هوش مصنوعی چت‌نگار و نمونه اولیه Varno MVP.',
-        btn_case_study: 'مطالعه موردی و جزئیات فنی',
+        sel_archive: "آرشیو همه پروژه‌ها",
+        skills_expand: "جزئیات مهارت‌ها و پروژه‌های مرتبط",
+        about_brief: "از طراحی گرافیک و وب شروع کردم و امروز روی ساخت ابزارهای اتوماسیون و محصولات وب کار می‌کنم.",
+        arch_filter_label: "دسته‌بندی پروژه‌ها",
+        modal_tabs_label: "بخش‌های پروژه",
+        experience_case: "سامانه رأی‌گیری صوتی C#",
+        menu_label: "منوی ناوبری",
+        nav_label: "ناوبری اصلی",
+        mobile_nav_label: "منوی موبایل",
+        footer_nav_label: "لینک‌های فوتر",
+        back_top: "بازگشت به بالای صفحه",
+        sel_title: "پروژه‌های منتخب",
+        btn_case_study: "مشاهده پروژه",
         btn_open_repo: 'مخزن گیت‌هاب',
         btn_open_live: 'مشاهده آنلاین',
         btn_open_demo: 'مشاهده نسخه دمو',
@@ -71,61 +62,30 @@ export const UI_COPY = {
         lbl_role: 'نقش',
         lbl_stack: 'فناوری‌ها',
 
-        skills_kicker: 'Technical Stack',
-        skills_title: 'مهارت‌های فنی و ابزارها',
-        skills_desc: 'دسته‌بندی واقعی فناوری‌ها متصل به پروژه‌های مستند — بدون نمودار درصدی دلخواه.',
+        skills_title: "مهارت‌های کلیدی",
+        skills_desc: "توسعه وب با WordPress و React، اتوماسیون با Node.js و Python، و طراحی رابط‌های راست‌چین.",
         skills_used_in: 'کاربرد در:',
 
-        exp_kicker: 'Career Timeline',
         exp_title: 'سوابق حرفه‌ای',
-        exp_desc: 'تجربه‌های کاری و همکاری‌های تخصصی در توسعه وب، نرم‌افزار، هوش مصنوعی و طراحی بصری.',
         edu_title: 'تحصیلات و زبان‌ها',
         edu_label: 'تحصیلات دانشگاهی',
         lang_label: 'زبان‌های ارتباطی',
 
-        intl_kicker: 'International Experience',
-        intl_title: 'تجربه همکاری بین‌المللی و دسترسی‌پذیری',
-        intl_intro: 'در کنار پروژه‌های داخلی، تجربه یک سال همکاری از طریق Freelancer.com در تحویل پروژه‌های وب، نرم‌افزار ویندوز، رفع باگ و تدوین/موشن‌گرافی برای کارفرماهای بین‌المللی.',
-        intl_c1_t: 'توسعه و رفع باگ وب',
-        intl_c1_d: 'پیاده‌سازی، اصلاح رابط کاربری و دیباگ وب‌سایت‌ها با ارتباط نوشتاری انگلیسی.',
-        intl_c2_t: 'نرم‌افزار ویندوز و C#',
-        intl_c2_d: 'توسعه و رفع اشکال برنامه‌های دسکتاپ تحت ویندوز و جریان‌های کاربری حساس.',
-        intl_c3_t: 'ویدیو و موشن‌گرافی',
-        intl_c3_d: 'تدوین ویدیو و تولید موشن‌گرافی به‌عنوان مهارت تکمیلی در پروژه‌های بین‌المللی.',
-        a11y_badge: 'مطالعه موردی مهندسی · محرمانگی مشتری رعایت شده',
-        a11y_title: 'رفع باگ سامانه رأی‌گیری صوتی ویژه نابینایان (C#)',
-        a11y_desc: 'در قالب یک سفارش فریلنسری بین‌المللی، مسئولیت دیباگ و تحویل بخشی از یک نرم‌افزار دسکتاپ C# مرتبط با فرایند رأی‌دهی دسترس‌پذیر (هم‌راستا با یک طرح مرتبط با دولت فدرال آمریکا) بر عهده من بود. تمرکز فنی بر پایداری جریان راهنمای صوتی و ثبت رأی مستقل با دو کلیک ماوس بود.',
-        a11y_note: 'توضیح شفاف: این تجربه به‌معنای استخدام مستقیم یا قرارداد رسمی با دولت فدرال آمریکا نیست؛ صرفاً انجام وظیفه فنی دیباگ و تحویل در چارچوب همکاری فریلنسری است و به‌دلیل محرمانگی کارفرما، تصویر یا کد داخلی نمایش داده نمی‌شود.',
 
-        arch_kicker: 'Comprehensive Archive',
         arch_title: 'آرشیو کامل پروژه‌ها',
-        arch_desc: 'تمام پروژه‌های تاییدشده و عمومی — شامل ابزارهای مهندسی، ربات‌ها، افزونه‌های هوش مصنوعی، فروشگاه‌های اینترنتی و نمونه‌های آزمایشی.',
         arch_count_prefix: 'نمایش',
         arch_count_of: 'از',
         arch_count_suffix: 'پروژه',
         arch_empty: 'در این فیلتر پروژه‌ای یافت نشد.',
         arch_reset: 'نمایش همه',
 
-        about_kicker: 'About',
-        about_title: 'درباره من و مسیر فنی',
-        about_p1_txt: 'من دانشجوی کارشناسی مهندسی برق در دانشگاه شهید چمران اهواز هستم و طی چند سال گذشته مسیر حرفه‌ای‌ام از طراحی گرافیک و وب به سمت مهندسی نرم‌افزار، اتوماسیون و سیستم‌های هوش مصنوعی گسترش پیدا کرده است.',
-        about_p2_txt: 'در پروژه‌ها به‌جای پیچیدگی ظاهری، روی ساختار تمیز، مستندسازی شفاف، پایداری روی موبایل و تفکیک درست داده‌های حساس تمرکز می‌کنم. این دیدگاه باعث شده هم در پیاده‌سازی ارکستراتور چندایجنتی و ربات‌های پایتونی راحت باشم و هم در طراحی سیستم رابط کاربری RTL و فروشگاه‌های وردپرسی.',
-        about_p3_txt: 'در حال حاضر مسیر اصلی من توسعه نرم‌افزار، ابزارهای AI و طراحی محصولات دیجیتال است و مهارت‌هایی مانند گرافیک، موشن‌گرافی و تدوین ویدیو را به‌عنوان توانمندی‌های تکمیلی حفظ کرده‌ام.',
-        about_hierarchy_title: 'سلسله‌مراتب تخصص‌ها',
-        about_primary_lbl: 'حوزه‌های اصلی',
-        about_primary_val: 'توسعه نرم‌افزار و وب · هوش مصنوعی و اتوماسیون · UI/UX و معماری محصول',
-        about_secondary_lbl: 'توانمندی‌های تکمیلی',
-        about_secondary_val: 'فروشگاه‌سازهای ووکامرس · طراحی گرافیک · موشن‌گرافی · تدوین ویدیو · همکاری بین‌المللی',
 
-        srv_kicker: 'Collaboration',
-        srv_title: 'خدمات و نحوه همکاری',
-        srv_desc: 'بخش جانبی برای کسب‌وکارها و تیم‌هایی که به دنبال همکاری پروژه‌ای یا فنی هستند.',
+        srv_title: "خدمات و همکاری پروژه‌ای",
         srv_process_title: 'روند کار',
         srv_faq_title: 'پرسش‌های پرتکرار',
 
-        contact_kicker: 'Contact',
-        contact_title: 'ارتباط و شروع گفتگو',
-        contact_desc: 'برای فرصت‌های شغلی، همکاری تیمی یا بررسی یک پروژه فنی/محصولی، از یکی از کانال‌های مستقیم زیر در ارتباط باشید.',
+        contact_title: "تماس",
+        contact_desc: "برای فرصت شغلی یا همکاری پروژه‌ای در تماس باش.",
         lbl_email: 'ایمیل',
         lbl_github: 'گیت‌هاب',
         lbl_whatsapp: 'واتساپ',
@@ -141,9 +101,9 @@ export const UI_COPY = {
         brief_note_ph: 'لینک مخزن، سایت فعلی یا هدف همکاری...',
         brief_send_wa: 'باز کردن در واتساپ',
 
-        modal_tab_overview: 'نمای کلی و نقش',
-        modal_tab_tech: 'رویکرد فنی و چالش‌ها',
-        modal_tab_visuals: 'شواهد تصویری',
+        modal_tab_overview: "معرفی",
+        modal_tab_tech: "فنی",
+        modal_tab_visuals: "تصاویر",
         modal_tab_arch: 'معماری',
         modal_close: 'بستن پنجره',
         modal_problem: 'مسئله',
@@ -161,49 +121,40 @@ export const UI_COPY = {
         spirit_toggle_lbl: 'تعامل با همراه سه‌بعدی'
     },
     en: {
-        doc_title: 'MohamadHosein Sabour | Digital Product & Software Developer',
-        doc_desc: 'Personal portfolio of MohamadHosein Sabour — software and web engineering, AI automation, and digital product UI/UX.',
+        doc_title: "MohamadHosein Sabour | Web & Automation Developer",
+        doc_desc: "Web development, automation tools, and WordPress projects by MohamadHosein Sabour.",
         skip_link: 'Skip to main content',
         brand_name: 'MohamadHosein Sabour',
         nav_work: 'Work',
         nav_skills: 'Skills',
         nav_experience: 'Experience',
         nav_archive: 'Archive',
-        nav_about: 'About',
         nav_contact: 'Contact',
         nav_menu_open: 'Open menu',
         nav_menu_close: 'Close menu',
 
-        hero_kicker: 'Personal Portfolio · Ahvaz, Iran (Remote)',
+        hero_kicker: "Ahvaz, Iran · Available for remote work",
         hero_name: 'MohamadHosein Sabour',
-        hero_role: 'Digital Product & Software Developer',
-        hero_lead: 'I build software systems, automation tools, and web interfaces — from multi-agent orchestration and data-parsing bots to WordPress architecture and product UI/UX.',
-        hero_p1: 'Software & Web Development',
-        hero_p2: 'AI & Automation',
-        hero_p3: 'UI/UX & Product Design',
-        hero_cta_call: 'Call me',
-        hero_wa_aria: 'Chat on WhatsApp',
-        hero_tg_aria: 'Message on Telegram',
-        hero_cta_work: 'View selected work',
-        hero_cta_cv: 'Download CV (PDF)',
-        hero_cv_fa: 'فارسی',
-        hero_cv_en: 'English',
-        hero_spirit_note: 'The 3D Frosted Spirit stays safely outside content zones and pauses when dialogs open.',
+        hero_role: "Web & Automation Developer",
+        hero_lead: "I build automation tools and WordPress products, from coordinating coding agents to building storefronts and AI support plugins.",
+        hero_cta_work: "View projects",
+        hero_cta_cv: "CV (PDF)",
         hero_stage_label: 'Frosted Spirit 3D companion stage',
 
-        meta_strip_1_k: 'Public GitHub repos',
-        meta_strip_1_v: '28 repos',
-        meta_strip_2_k: 'Verified projects here',
-        meta_strip_2_v: '24 projects',
-        meta_strip_3_k: 'Working languages',
-        meta_strip_3_v: 'Persian & English',
-        meta_strip_4_k: 'Availability',
-        meta_strip_4_v: 'Remote · Contract & Teams',
 
-        sel_kicker: 'Selected Case Studies',
-        sel_title: 'Selected Engineering & Product Work',
-        sel_desc: 'Four selected projects spanning multi-agent engineering, international accessibility debugging, AI WordPress tooling, and product UI design — PhaseHerd, the C# blind-voter app, ChatNegar, and Varno MVP.',
-        btn_case_study: 'Read case study',
+        sel_archive: "Browse all projects",
+        skills_expand: "Detailed skills and related projects",
+        about_brief: "I started in graphic and web design and now build automation tools and web products.",
+        arch_filter_label: "Project category",
+        modal_tabs_label: "Project sections",
+        experience_case: "C# voice-guided voting app",
+        menu_label: "Navigation menu",
+        nav_label: "Main navigation",
+        mobile_nav_label: "Mobile navigation",
+        footer_nav_label: "Footer navigation",
+        back_top: "Back to top",
+        sel_title: "Selected projects",
+        btn_case_study: "View project",
         btn_open_repo: 'GitHub repo',
         btn_open_live: 'Open live site',
         btn_open_demo: 'Open demo',
@@ -213,61 +164,30 @@ export const UI_COPY = {
         lbl_role: 'Role',
         lbl_stack: 'Stack',
 
-        skills_kicker: 'Technical Stack',
-        skills_title: 'Technical Skills & Tools',
-        skills_desc: 'Verified technologies mapped directly to documented projects — without arbitrary percentage bars.',
+        skills_title: "Key skills",
+        skills_desc: "Web development with WordPress and React, automation with Node.js and Python, and right-to-left interface design.",
         skills_used_in: 'Used in:',
 
-        exp_kicker: 'Career Timeline',
         exp_title: 'Professional Experience',
-        exp_desc: 'Roles and collaborations across software engineering, web platforms, AI workflows, and visual design.',
         edu_title: 'Education & Languages',
         edu_label: 'Education',
         lang_label: 'Languages',
 
-        intl_kicker: 'International Experience',
-        intl_title: 'Global Freelancing & Accessibility Engineering',
-        intl_intro: 'One year collaborating with international clients through Freelancer.com across web development, Windows desktop software, debugging, and video/motion graphics.',
-        intl_c1_t: 'Web Development & Fixes',
-        intl_c1_d: 'Building, fixing, and refining websites with written English client communication.',
-        intl_c2_t: 'Windows & C# Software',
-        intl_c2_d: 'Desktop engineering and targeted debugging on accessibility-sensitive workflows.',
-        intl_c3_t: 'Video & Motion Graphics',
-        intl_c3_d: 'Video editing and motion graphics as a complementary international delivery track.',
-        a11y_badge: 'Engineering Highlight · Client Confidentiality Respected',
-        a11y_title: 'Debugging a Voice-Guided Blind-Voter Desktop App (C#)',
-        a11y_desc: 'As part of an international freelance engagement, I debugged and delivered fixes for a C# Windows application supporting accessible voting (associated with a U.S. federal-related initiative). The engineering focus was stabilizing voice prompts and enabling independent voting with two mouse clicks.',
-        a11y_note: 'Transparency note: This does not imply direct employment or an official contract with the U.S. federal government. It was a scoped freelance debugging and delivery task; no confidential code or screenshots are shown.',
 
-        arch_kicker: 'Comprehensive Archive',
         arch_title: 'Project Archive',
-        arch_desc: 'Every verified public and documented project — covering engineering tools, automation bots, AI WordPress plugins, e-commerce builds, and experiments.',
         arch_count_prefix: 'Showing',
         arch_count_of: 'of',
         arch_count_suffix: 'projects',
         arch_empty: 'No projects match this filter.',
         arch_reset: 'Show all',
 
-        about_kicker: 'About',
-        about_title: 'About Me & Engineering Approach',
-        about_p1_txt: 'I am studying for a B.Sc. in Electrical Engineering at Shahid Chamran University of Ahvaz. Over the past few years my work expanded from graphic and web design into software engineering, automation pipelines, and AI-assisted systems.',
-        about_p2_txt: 'I prioritize clear architecture, practical documentation, reliable mobile behavior, and strict separation of sensitive data over superficial polish. That balance lets me move smoothly between multi-agent Node.js orchestrators, Python parsers, clean PHP WordPress plugins, and RTL product interfaces.',
-        about_p3_txt: 'My primary focus is software development, AI automation, and digital product design — while keeping graphic design, motion graphics, and video editing as complementary capabilities.',
-        about_hierarchy_title: 'Capability Hierarchy',
-        about_primary_lbl: 'Primary Focus',
-        about_primary_val: 'Software & Web Development · AI & Automation · UI/UX & Product Systems',
-        about_secondary_lbl: 'Complementary',
-        about_secondary_val: 'WooCommerce Storefronts · Graphic Design · Motion Graphics · Video Editing · International Freelancing',
 
-        srv_kicker: 'Collaboration',
-        srv_title: 'Services & Collaboration',
-        srv_desc: 'A concise secondary section for businesses and product teams looking to collaborate on a project.',
+        srv_title: "Services & project inquiries",
         srv_process_title: 'Workflow',
         srv_faq_title: 'FAQ',
 
-        contact_kicker: 'Contact',
-        contact_title: 'Start a Conversation',
-        contact_desc: 'For engineering roles, team collaboration, or a scoped product/software build, reach out directly through any channel below.',
+        contact_title: "Contact",
+        contact_desc: "Get in touch about a role or a project.",
         lbl_email: 'Email',
         lbl_github: 'GitHub',
         lbl_whatsapp: 'WhatsApp',
@@ -283,9 +203,9 @@ export const UI_COPY = {
         brief_note_ph: 'Repo link, current site, or role details...',
         brief_send_wa: 'Open in WhatsApp',
 
-        modal_tab_overview: 'Overview & Role',
-        modal_tab_tech: 'Technical Approach',
-        modal_tab_visuals: 'Visual Evidence',
+        modal_tab_overview: "Overview",
+        modal_tab_tech: "Technical",
+        modal_tab_visuals: "Images",
         modal_tab_arch: 'Architecture',
         modal_close: 'Close dialog',
         modal_problem: 'Problem',
@@ -307,6 +227,7 @@ export const UI_COPY = {
 export const STATUS_LABELS = {
     oss: { fa: 'متن‌باز · منتشرشده', en: 'Open Source · Released', cls: 'st-oss' },
     active: { fa: 'فعال / آنلاین', en: 'Active / Live', cls: 'st-live' },
+    delivered: { fa: 'تحویل‌شده · محرمانه', en: 'Delivered · Confidential', cls: 'st-off' },
     demo: { fa: 'نسخه دمو', en: 'Demo Build', cls: 'st-demo' },
     offline: { fa: 'آفلاین · پیش‌لانچ', en: 'Offline · Pre-launch', cls: 'st-off' },
     prototype: { fa: 'نمونه اولیه · در حال توسعه', en: 'Prototype · In Development', cls: 'st-proto' },
@@ -315,8 +236,8 @@ export const STATUS_LABELS = {
 };
 
 export const ARCHIVE_FILTERS = [
-    { id: 'web', fa: 'توسعه وب', en: 'Web Development' },
     { id: 'all', fa: 'همه', en: 'All' },
+    { id: 'web', fa: 'توسعه وب', en: 'Web Development' },
     { id: 'software', fa: 'مهندسی نرم‌افزار', en: 'Software Engineering' },
     { id: 'ai', fa: 'هوش مصنوعی و اتوماسیون', en: 'AI & Automation' },
     { id: 'ecommerce', fa: 'فروشگاهی', en: 'E-Commerce' },
@@ -326,7 +247,6 @@ export const ARCHIVE_FILTERS = [
 ];
 
 export const PROJECTS = [
-    /* ---------- 4 FLAGSHIP SELECTED PROJECTS ---------- */
     {
         id: 'phaseherd',
         featured: true,
@@ -340,8 +260,8 @@ export const PROJECTS = [
             en: 'Local-first, provider-agnostic multi-agent software orchestrator'
         },
         summary: {
-            fa: 'کنترل‌کننده قطعی محلی بدون وابستگی خارجی (Node.js 24+ و node:sqlite) برای هدایت ایجنت‌های Codex، Antigravity، Claude Code و OpenCode روی Git Worktreeهای ایزوله با گیت بازبینی مستقل.',
-            en: 'Zero-dependency Node.js 24+ deterministic controller built around Herdr to orchestrate Codex, Antigravity, Claude Code, and OpenCode across isolated Git worktrees with independent review gates.'
+            fa: "طراحی و ساخت ابزاری متن‌باز که اجرای موازی ایجنت‌های برنامه‌نویسی، بازبینی تغییرات و بازیابی بعد از وقفه را مدیریت می‌کند.",
+            en: "I designed and built an open-source tool that runs coding agents in parallel, coordinates code reviews, and recovers interrupted work."
         },
         role: {
             fa: 'طراحی معماری، پیاده‌سازی کنترل‌کننده، تست‌ها و مستندات (مخزن عمومی Unlicense)',
@@ -402,9 +322,8 @@ export const PROJECTS = [
     },
     {
         id: 'accessibility-voting',
-        featured: true,
-        featuredOrder: 2,
-        status: 'active',
+        featured: false,
+        status: 'delivered',
         categories: ['software', 'devtools'],
         year: '2025',
         title: { fa: 'سامانه رأی‌گیری صوتی نابینایان (C#)', en: 'Voice-Guided Accessible Voting App (C#)' },
@@ -611,8 +530,7 @@ export const PROJECTS = [
     },
     {
         id: 'varno',
-        featured: true,
-        featuredOrder: 4,
+        featured: false,
         status: 'prototype',
         categories: ['design', 'web', 'experimental'],
         year: '2026',
@@ -688,15 +606,16 @@ export const PROJECTS = [
     /* ---------- ADDITIONAL ARCHIVE PROJECTS ---------- */
     {
         id: 'himu',
-        featured: false,
+        featured: true,
+        featuredOrder: 3,
         status: 'demo',
         categories: ['web', 'ecommerce', 'design', 'ai'],
         year: '—',
         title: { fa: 'هایمو (HIMU)', en: 'HIMU' },
         subtitle: { fa: 'دموی فروشگاه بازی و لوازم گیمینگ با المنتور', en: 'Gaming storefront demo built with Elementor' },
         summary: {
-            fa: 'طراحی هویت بصری، لوگو، رنگ‌بندی، بنرها و محتوای فروشگاه هایمو و اجرای صفحات آن با المنتور؛ همراه با پشتیبانی هوشمند متصل به اطلاعات سایت و سفارش‌ها.',
-            en: 'Visual identity, logo, colors, banners and content for a gaming store, with Elementor-built pages and intelligent support connected to site and order information.'
+            fa: "از لوگو و بنر تا صفحات فروشگاه را طراحی و با المنتور پیاده کردم. دمو، کاتالوگ گیمینگ و رابط چت پشتیبانی را نشان می‌دهد.",
+            en: "I designed the logo, banners, and store pages and built the site in Elementor. The demo shows the gaming catalog and support chat."
         },
         role: { fa: 'طراحی هویت بصری، لوگو، بنر و محتوا و پیاده‌سازی صفحات فروشگاه با المنتور', en: 'Visual identity, logo, banners and content design, plus Elementor storefront implementation' },
         stack: ['WordPress', 'Elementor', 'WooCommerce', 'AI Support', 'Visual Identity'],
@@ -713,6 +632,7 @@ export const PROJECTS = [
         thumbAlt: { fa: 'نمای صفحه اصلی فروشگاه هایمو با بنر دسته بازی', en: 'HIMU storefront homepage with gaming controller banner' },
         visuals: [
             { src: './assets/images/himu-home.webp', preview: './assets/images/thumbs/himu-home.webp', caption: { fa: 'صفحه اصلی و بنر اصلاح‌شده هایمو', en: 'HIMU homepage with corrected hero banner' } },
+            { src: './assets/images/himu-mobile.webp', portrait: true, caption: { fa: 'صفحه اصلی هایمو در موبایل', en: 'HIMU homepage on mobile' } },
             { src: './assets/images/himu-shop.webp', preview: './assets/images/thumbs/himu-shop.webp', caption: { fa: 'صفحه فروشگاه و فهرست محصولات', en: 'Shop and product listing' } },
             { src: './assets/images/himu-product.webp', preview: './assets/images/thumbs/himu-product.webp', caption: { fa: 'صفحه جزئیات محصول', en: 'Product detail page' } },
             { src: './assets/images/himu-blog.webp', preview: './assets/images/thumbs/himu-blog.webp', caption: { fa: 'صفحه مقالات و وبلاگ', en: 'Blog and article listing' } },
@@ -842,15 +762,15 @@ export const PROJECTS = [
     {
         id: 'chatnegar',
         featured: true,
-        featuredOrder: 3,
+        featuredOrder: 2,
         status: 'active',
         categories: ['ai', 'web'],
         year: '2026',
         title: { fa: 'چت‌نگار (ChatNegar)', en: 'ChatNegar' },
         subtitle: { fa: 'افزونه چت‌بات هوش مصنوعی وردپرس و لندینگ React 19 + TypeScript', en: 'WordPress AI chatbot plugin & React 19 + TypeScript landing site' },
         summary: {
-            fa: 'افزونه چت پشتیبان هوشمند وردپرس و ووکامرس همراه با لندینگ‌پیج پیاده‌سازی‌شده با React 19، TypeScript، Vite 6 و Framer Motion (سورس اصلی افزونه خصوصی است).',
-            en: 'AI customer-support chat plugin for WordPress/WooCommerce paired with a React 19, TypeScript, Vite 6, and Framer Motion landing page (plugin repo is private).'
+            fa: "در توسعه محصول پشتیبانی هوشمند ووکامرس همکاری کردم و سایت معرفی و دموی تعاملی چت را با React ساختم.",
+            en: "I contributed to the WooCommerce support product and built its React landing page and interactive chat demo."
         },
         role: { fa: 'توسعه لندینگ‌پیج React/TS و همکاری در محصول چت‌نگار', en: 'React/TS landing engineering and ChatNegar product development' },
         stack: ['React 19', 'TypeScript', 'Vite 6', 'Framer Motion', 'WordPress AI'],
@@ -1292,18 +1212,9 @@ export const EXPERIENCE = [
         trackLabel: { fa: 'بین‌المللی · دلاری', en: 'International · USD' },
         period: { fa: '۱۴۰۴ تا اکنون', en: '2025 – Present' },
         org: { fa: 'Freelancer.com', en: 'Freelancer.com' },
-        role: { fa: 'فریلنسر بین‌المللی — توسعه‌دهنده وب و نرم‌افزار، ادیتور و موشن‌گرافیست', en: 'International Freelancer — Web/Software Developer, Editor & Motion Designer' },
-        details: {
-            fa: [
-                'یک سال فعالیت پیوسته در پروژه‌های بین‌المللی و دلاری شامل چندین وب‌سایت، چند برنامه دسکتاپ تحت ویندوز و تدوین/موشن‌گرافی.',
-                'پروژه شاخص: دیباگ و تحویل یک نرم‌افزار دسترس‌پذیری C# ویژه رأی‌دهندگان نابینا (راهنمای صوتی و ثبت رأی دو کلیکی؛ مرتبط با یک طرح دولت فدرال آمریکا، بدون ادعای استخدام مستقیم دولتی).'
-            ],
-            en: [
-                'One continuous year delivering international USD projects across websites, Windows desktop applications, and video/motion graphics.',
-                'Highlight: scoped debugging and delivery of a C# voice-guided accessibility voting app for blind voters (two-click flow; associated with a U.S. federal-related initiative, not direct federal employment).'
-            ]
-        },
-        projectTags: ['Web Fixes', 'Windows C#', 'Accessibility', 'Video & Motion']
+        role: { fa: 'فریلنسر توسعه وب و نرم‌افزار', en: 'Freelance web and software developer' },
+        description: { fa: "تحویل پروژه‌های وب و ویندوز و همکاری در تدوین و موشن‌گرافیک برای کارفرماهای بین‌المللی.", en: "Delivered web and Windows projects and contributed video and motion work for international clients." },
+        caseProject: 'accessibility-voting'
     },
     {
         track: 'web',
@@ -1312,17 +1223,7 @@ export const EXPERIENCE = [
         period: { fa: '۱۴۰۳ تا اکنون', en: '2024 – Present' },
         org: { fa: 'فعالیت مستقل و پروژه‌ای', en: 'Independent & Contract Projects' },
         role: { fa: 'طراح و توسعه‌دهنده وب (فریلنسر تخصصی)', en: 'Web Designer & Developer (Specialized Freelancer)' },
-        details: {
-            fa: [
-                'طراحی و پیاده‌سازی وب‌سایت‌های اختصاصی، فروشگاه‌های ووکامرسی (بختیاری کالا، پوستا پیش‌لانچ، نگار شاپ) و همکاری تیمی در UI و المنتور (جی وست).',
-                'توسعه ابزارهای مهندسی، اتوماسیون و هوش مصنوعی شامل PhaseHerd، چت‌نگار، مقاله‌نگار، بله‌نگار، SCU Schedule Generator، ClubCoreWP و نمونه اولیه Varno MVP.'
-            ],
-            en: [
-                'Designed and built custom websites, WooCommerce storefronts (Bakhtiari Kala demo, Poosta pre-launch, Negar Shop), and team UI/Elementor work (Gvest Gold).',
-                'Built engineering, automation, and AI products including PhaseHerd, ChatNegar, MaghaleNegar, BaleNegar, SCU Schedule Generator, ClubCoreWP, and Varno MVP prototype.'
-            ]
-        },
-        projectTags: ['PhaseHerd', 'ChatNegar', 'Varno MVP', 'Negar Shop', 'ClubCoreWP']
+        description: { fa: "ساخت ابزارهای اتوماسیون، افزونه‌های وردپرس و فروشگاه‌های ووکامرس، از طراحی تا پیاده‌سازی.", en: "Designed and built automation tools, WordPress plugins, and WooCommerce storefronts." }
     },
     {
         track: 'team',
@@ -1331,15 +1232,7 @@ export const EXPERIENCE = [
         period: { fa: '۱۴۰۳ تا ۱۴۰۴', en: '2024 – 2025' },
         org: { fa: 'نخل مارکت (Nakhl Market)', en: 'Nakhl Market' },
         role: { fa: 'گرافیست وب (عضو تیم طراحی)', en: 'Web Graphic Designer (Design Team)' },
-        details: {
-            fa: [
-                'طراحی المان‌های گرافیکی، بنرهای کمپین و حفظ یکپارچگی بصری صفحات پرمخاطب فروشگاه کنسول و تجهیزات گیمینگ.'
-            ],
-            en: [
-                'Designed visual elements, campaign banners, and cohesive high-traffic page layouts for a gaming e-commerce storefront.'
-            ]
-        },
-        projectTags: ['Nakhl Market', 'Web Graphics', 'E-Commerce UI']
+        description: { fa: "طراحی بنرهای کمپین و المان‌های گرافیکی برای فروشگاه تجهیزات گیمینگ.", en: "Designed campaign banners and web graphics for a gaming equipment retailer." }
     },
     {
         track: 'ai',
@@ -1348,26 +1241,13 @@ export const EXPERIENCE = [
         period: { fa: '۱۴۰۱ تا ۱۴۰۴', en: '2022 – 2025' },
         org: { fa: 'مجموعه اینتاپاسو (Intapaso)', en: 'Intapaso' },
         role: { fa: 'متخصص محتوای بصری و هوش مصنوعی', en: 'Visual Content & AI Specialist' },
-        details: {
-            fa: [
-                '۳ سال همکاری در تولید محتوای بصری مبتنی بر هوش مصنوعی، طراحی چیدمان شبکه‌های اجتماعی و تدوین ویدیو.'
-            ],
-            en: [
-                'Three years collaborating on AI-assisted visual content, social media layouts, and video post-production.'
-            ]
-        },
-        projectTags: ['AI Visuals', 'Social Layouts', 'Video Editing']
+        description: { fa: "تولید محتوای بصری با هوش مصنوعی، طراحی شبکه‌های اجتماعی و تدوین ویدیو.", en: "Created AI-assisted visuals, social media layouts, and video edits." }
     }
 ];
 
 export const EDUCATION = {
-    period: { fa: '۱۴۰۲ تا اکنون', en: '2023 – Present' },
-    degree: { fa: 'کارشناسی مهندسی برق', en: 'B.Sc. in Electrical Engineering' },
-    school: { fa: 'دانشگاه شهید چمران اهواز', en: 'Shahid Chamran University of Ahvaz' },
-    note: {
-        fa: 'بستر تقویت تفکر تحلیلی، مدل‌سازی سیستم و حل مسئله در پروژه‌های نرم‌افزاری. (وضعیت دقیق فارغ‌التحصیلی جهت تایید در CONTENT-REVIEW.md ثبت شده است.)',
-        en: 'Foundation for analytical reasoning, systems thinking, and structured engineering problem-solving. (Exact graduation status flagged in CONTENT-REVIEW.md for owner confirmation.)'
-    }
+    degree: { fa: 'مهندسی برق', en: 'Electrical Engineering' },
+    school: { fa: 'دانشگاه شهید چمران اهواز', en: 'Shahid Chamran University of Ahvaz' }
 };
 
 export const LANGUAGES = [
