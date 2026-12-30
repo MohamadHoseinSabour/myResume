@@ -19,7 +19,7 @@ import {
     FAQS,
     BRIEF_CHIPS,
     SPIRIT_TIPS
-} from './data.js?v=2026.12.2';
+} from './data.js?v=2026.12.3';
 import { renderDiagram } from './diagrams.js?v=2026.12.2';
 
 let lang = localStorage.getItem('portfolio_lang') || 'fa';
@@ -538,7 +538,7 @@ function renderCaseModalContent() {
                 ${p.visuals.map((v) => `
                     <figure class="modal-fig">
                         <button type="button" data-open-lightbox="${esc(v.src)}" data-lb-title="${esc(v.caption[lang])}" aria-label="${esc(v.caption[lang])}">
-                            <img src="${esc(v.src)}" alt="${esc(v.caption[lang])}" loading="lazy">
+                            <img src="${esc(v.preview || v.src)}" alt="${esc(v.caption[lang])}" loading="lazy">
                         </button>
                         <figcaption>${esc(v.caption[lang])}</figcaption>
                     </figure>

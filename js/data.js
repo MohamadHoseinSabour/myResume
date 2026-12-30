@@ -52,7 +52,7 @@ export const UI_COPY = {
         meta_strip_1_k: 'مخازن عمومی گیت‌هاب',
         meta_strip_1_v: '۲۸ مخزن',
         meta_strip_2_k: 'پروژه‌های مستند در این صفحه',
-        meta_strip_2_v: '۲۳ پروژه',
+        meta_strip_2_v: '۲۴ پروژه',
         meta_strip_3_k: 'زبان‌های کاری',
         meta_strip_3_v: 'فارسی و انگلیسی',
         meta_strip_4_k: 'وضعیت همکاری',
@@ -194,7 +194,7 @@ export const UI_COPY = {
         meta_strip_1_k: 'Public GitHub repos',
         meta_strip_1_v: '28 repos',
         meta_strip_2_k: 'Verified projects here',
-        meta_strip_2_v: '23 projects',
+        meta_strip_2_v: '24 projects',
         meta_strip_3_k: 'Working languages',
         meta_strip_3_v: 'Persian & English',
         meta_strip_4_k: 'Availability',
@@ -685,7 +685,41 @@ export const PROJECTS = [
         ]
     },
 
-    /* ---------- ADDITIONAL ARCHIVE PROJECTS (10 VERIFIED ENTRIES) ---------- */
+    /* ---------- ADDITIONAL ARCHIVE PROJECTS ---------- */
+    {
+        id: 'himu',
+        featured: false,
+        status: 'demo',
+        categories: ['web', 'ecommerce', 'design', 'ai'],
+        year: '—',
+        title: { fa: 'هایمو (HIMU)', en: 'HIMU' },
+        subtitle: { fa: 'دموی فروشگاه بازی و لوازم گیمینگ با المنتور', en: 'Gaming storefront demo built with Elementor' },
+        summary: {
+            fa: 'طراحی هویت بصری، لوگو، رنگ‌بندی، بنرها و محتوای فروشگاه هایمو و اجرای صفحات آن با المنتور؛ همراه با پشتیبانی هوشمند متصل به اطلاعات سایت و سفارش‌ها.',
+            en: 'Visual identity, logo, colors, banners and content for a gaming store, with Elementor-built pages and intelligent support connected to site and order information.'
+        },
+        role: { fa: 'طراحی هویت بصری، لوگو، بنر و محتوا و پیاده‌سازی صفحات فروشگاه با المنتور', en: 'Visual identity, logo, banners and content design, plus Elementor storefront implementation' },
+        stack: ['WordPress', 'Elementor', 'WooCommerce', 'AI Support', 'Visual Identity'],
+        problem: { fa: 'ساخت تجربه‌ای یکپارچه برای معرفی و خرید محصولات گیمینگ، از هویت برند تا صفحات فروشگاه و پشتیبانی.', en: 'Creating a cohesive gaming retail experience, from brand identity to storefront and customer support.' },
+        approach: { fa: 'تعریف زبان بصری بنفش هایمو و طراحی صفحات، بنرها و محتوا با وردپرس، ووکامرس و المنتور؛ همراه با اتصال چت پشتیبانی هوشمند به اطلاعات سایت.', en: 'Creating HIMU’s purple visual language, storefront pages, banners and content with WordPress, WooCommerce and Elementor, alongside intelligent support connected to site information.' },
+        features: {
+            fa: ['هویت بصری، لوگو، رنگ‌بندی و بنرهای اختصاصی', 'صفحات خانه، فروشگاه، محصول و مقالات', 'چت پشتیبانی هوشمند با دسترسی به اطلاعات سایت، محصولات، مقالات و وضعیت و پیگیری سفارش‌ها', 'صفحات و مسیرهای خرید فروشگاه'],
+            en: ['Custom visual identity, logo, color palette and banners', 'Home, shop, product and article pages', 'Intelligent support chat with access to site information, products, articles and order status and tracking', 'Store purchase pages and flows']
+        },
+        challenges: { fa: ['هماهنگ‌کردن هویت برند، محتوای فروشگاهی و مسیر پشتیبانی در یک تجربه واحد.'], en: ['Bringing the brand identity, store content and support experience together.'] },
+        results: { fa: 'نسخه دمو روی لوکال‌هاست، با تصاویر ثبت‌شده از صفحات اصلی و رابط پشتیبانی.', en: 'A locally hosted demo documented with screenshots of its main pages and support interface.' },
+        honesty: { fa: 'پروژه فعلاً روی لوکال‌هاست است و لینک عمومی ندارد. قابلیت‌های پشتیبانی و پیگیری سفارش بر اساس توضیح صاحب پروژه ثبت شده‌اند و با سفارش واقعی آزمایش نشده‌اند.', en: 'The demo is hosted locally and has no public URL. Support and order-tracking capabilities are described by the project owner and were not tested with a real order.' },
+        thumb: './assets/images/thumbs/himu.webp',
+        thumbAlt: { fa: 'نمای صفحه اصلی فروشگاه هایمو با بنر دسته بازی', en: 'HIMU storefront homepage with gaming controller banner' },
+        visuals: [
+            { src: './assets/images/himu-home.webp', preview: './assets/images/thumbs/himu-home.webp', caption: { fa: 'صفحه اصلی و بنر اصلاح‌شده هایمو', en: 'HIMU homepage with corrected hero banner' } },
+            { src: './assets/images/himu-shop.webp', preview: './assets/images/thumbs/himu-shop.webp', caption: { fa: 'صفحه فروشگاه و فهرست محصولات', en: 'Shop and product listing' } },
+            { src: './assets/images/himu-product.webp', preview: './assets/images/thumbs/himu-product.webp', caption: { fa: 'صفحه جزئیات محصول', en: 'Product detail page' } },
+            { src: './assets/images/himu-blog.webp', preview: './assets/images/thumbs/himu-blog.webp', caption: { fa: 'صفحه مقالات و وبلاگ', en: 'Blog and article listing' } },
+            { src: './assets/images/himu-chat.webp', caption: { fa: 'رابط شروع گفت‌وگوی پشتیبانی', en: 'Support chat start interface' } }
+        ],
+        links: []
+    },
     {
         id: 'omid-real-estate',
         featured: false,
@@ -1416,7 +1450,7 @@ export const SPIRIT_TIPS = {
         skills: 'مهارت‌ها مستقیماً به پروژه‌های واقعی متصل هستند.',
         experience: 'سوابق کاری جدا از تحصیلات چیده شده است.',
         international: 'تجربه بین‌المللی با شفاف‌سازی کامل نقش.',
-        archive: 'می‌توانید آرشیو ۲۳ پروژه را فیلتر کنید.',
+        archive: 'می‌توانید آرشیو ۲۴ پروژه را فیلتر کنید.',
         about: 'نگاهی کوتاه به مسیر از گرافیک تا مهندسی نرم‌افزار.',
         services: 'بخش جانبی خدمات و سوالات رایج.',
         contact: 'خوشحال می‌شوم درباره پروژه یا همکاری گفتگو کنیم.'
@@ -1427,7 +1461,7 @@ export const SPIRIT_TIPS = {
         skills: 'Skills map directly to verified repositories.',
         experience: 'Career timeline separated cleanly from education.',
         international: 'Global collaboration with transparent scoping.',
-        archive: 'Filter all 23 verified projects consistently.',
+        archive: 'Filter all 24 documented projects consistently.',
         about: 'A concise look at the path from design to engineering.',
         services: 'Secondary overview of services and FAQs.',
         contact: 'Happy to discuss roles or scoped product builds.'
